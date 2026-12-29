@@ -1,0 +1,43 @@
+{
+  "name": "rank_my_malls",
+  "version": "1.0.0",
+  "description": "City Malls 3D Compass",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/layout.test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rzy0901/rank_my_malls.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/rzy0901/rank_my_malls/issues"
+  },
+  "homepage": "https://github.com/rzy0901/rank_my_malls#readme",
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}

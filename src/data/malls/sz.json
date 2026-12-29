@@ -1,0 +1,422 @@
+[
+  {
+    "id": "sz_mixc_bay",
+    "city": "sz",
+    "name_zh": "深圳湾万象城",
+    "name_en": "MixC Shenzhen Bay",
+    "district": "南山·后海",
+    "logo_url": "/logos/sz/mixc_bay.png",
+    "ai_default": {
+      "big": 56,
+      "rich": 100,
+      "chill": 89
+    },
+    "ai_note": "看完人才公园的日落再来逛橱窗，风景和价签都很有冲击力。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_mixc_world",
+    "city": "sz",
+    "name_zh": "万象天地",
+    "name_en": "MixC World",
+    "district": "南山·高新园",
+    "logo_url": "/logos/sz/mixc_world.png",
+    "ai_default": {
+      "big": 70,
+      "rich": 89,
+      "chill": 41
+    },
+    "ai_note": "从大象一路逛到里巷，潮牌浓度和周末人流一起拉满。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_upperhills",
+    "city": "sz",
+    "name_zh": "深业上城",
+    "name_en": "UpperHills",
+    "district": "福田·莲花山",
+    "logo_url": "/logos/sz/upperhills.png",
+    "ai_default": {
+      "big": 81,
+      "rich": 81,
+      "chill": 85
+    },
+    "ai_note": "彩色小镇拍完照，走天桥去公园才是隐藏的下半场。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_uniwalk",
+    "city": "sz",
+    "name_zh": "壹方城",
+    "name_en": "Uniwalk",
+    "district": "宝安中心",
+    "logo_url": "/logos/sz/uniwalk.png",
+    "ai_default": {
+      "big": 100,
+      "rich": 59,
+      "chill": 19
+    },
+    "ai_note": "中庭开阔也架不住饭点的人，找一家店先确认在哪个区。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_one_avenue",
+    "city": "sz",
+    "name_zh": "卓悦中心",
+    "name_en": "One Avenue",
+    "district": "福田·岗厦",
+    "logo_url": "/logos/sz/one_avenue.png",
+    "ai_default": {
+      "big": 89,
+      "rich": 74,
+      "chill": 56
+    },
+    "ai_note": "地上街区适合饭后散步，地下通道则考验方向感。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_coco_park",
+    "city": "sz",
+    "name_zh": "星河 COCO Park",
+    "name_en": "COCO Park",
+    "district": "福田·购物公园",
+    "logo_url": "/logos/sz/coco_park.png",
+    "ai_default": {
+      "big": 48,
+      "rich": 63,
+      "chill": 26
+    },
+    "ai_note": "白天逛店晚上微醺，越靠近酒吧街越难安静聊天。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_k11_ecoast",
+    "city": "sz",
+    "name_zh": "K11 ECOAST",
+    "name_en": "K11 Ecoast",
+    "district": "南山·太子湾",
+    "logo_url": "/logos/sz/k11_ecoast.png",
+    "ai_default": {
+      "big": 63,
+      "rich": 93,
+      "chill": 100
+    },
+    "ai_note": "看展走到海滨长廊，吹一阵风连赶船都显得浪漫。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_luohu_mixc",
+    "city": "sz",
+    "name_zh": "罗湖万象城",
+    "name_en": "The MixC",
+    "district": "罗湖·大剧院",
+    "logo_url": "/logos/sz/luohu_mixc.png",
+    "ai_default": {
+      "big": 78,
+      "rich": 96,
+      "chill": 63
+    },
+    "ai_note": "老牌奢场依旧镇得住场子，冰场边倒很有烟火气。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_kkmall",
+    "city": "sz",
+    "name_zh": "京基百纳空间",
+    "name_en": "KK Mall",
+    "district": "罗湖·大剧院",
+    "logo_url": "/logos/sz/kkmall.png",
+    "ai_default": {
+      "big": 37,
+      "rich": 78,
+      "chill": 74
+    },
+    "ai_note": "紧邻地标高楼，绕一圈买衣服看电影不费腿。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_kkone",
+    "city": "sz",
+    "name_zh": "京基滨河时代",
+    "name_en": "KK ONE",
+    "district": "福田·下沙",
+    "logo_url": "/logos/sz/kkone.png",
+    "ai_default": {
+      "big": 33,
+      "rich": 41,
+      "chill": 37
+    },
+    "ai_note": "下沙年轻人的饭堂，工作日晚饭也能吃出周末气氛。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_kingglory",
+    "city": "sz",
+    "name_zh": "金光华广场",
+    "name_en": "King Glory Plaza",
+    "district": "罗湖·国贸",
+    "logo_url": "/logos/sz/kingglory.png",
+    "ai_default": {
+      "big": 44,
+      "rich": 52,
+      "chill": 30
+    },
+    "ai_note": "从地铁直达的老朋友，过关后约饭总有人提名这里。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_coastal_city",
+    "city": "sz",
+    "name_zh": "海岸城",
+    "name_en": "Coastal City",
+    "district": "南山·后海",
+    "logo_url": "/logos/sz/coastal_city.png",
+    "ai_default": {
+      "big": 74,
+      "rich": 48,
+      "chill": 15
+    },
+    "ai_note": "二楼步行街四通八达，碰上饭点每家门口都在叫号。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_sea_world",
+    "city": "sz",
+    "name_zh": "海上世界",
+    "name_en": "Sea World",
+    "district": "南山·蛇口",
+    "logo_url": "/logos/sz/sea_world.png",
+    "ai_default": {
+      "big": 59,
+      "rich": 67,
+      "chill": 81
+    },
+    "ai_note": "围着明华轮散步再找家露天餐厅，慢慢吃到夜景亮灯。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_oct_bay",
+    "city": "sz",
+    "name_zh": "欢乐海岸",
+    "name_en": "OCT Harbour",
+    "district": "南山·华侨城",
+    "logo_url": "/logos/sz/oct_bay.png",
+    "ai_default": {
+      "big": 93,
+      "rich": 70,
+      "chill": 96
+    },
+    "ai_note": "水边绕一大圈才发现，今天最值得逛的是商店外面。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_yitian",
+    "city": "sz",
+    "name_zh": "益田假日广场",
+    "name_en": "Yitian Holiday Plaza",
+    "district": "南山·世界之窗",
+    "logo_url": "/logos/sz/yitian.png",
+    "ai_default": {
+      "big": 52,
+      "rich": 85,
+      "chill": 59
+    },
+    "ai_note": "窗外是景区的人山人海，里面喝杯咖啡反而清静。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_raffles",
+    "city": "sz",
+    "name_zh": "来福士广场",
+    "name_en": "Raffles City",
+    "district": "南山·南油",
+    "logo_url": "/logos/sz/raffles.png",
+    "ai_default": {
+      "big": 30,
+      "rich": 44,
+      "chill": 70
+    },
+    "ai_note": "店铺好找、绕路不多，平日下班顺路吃饭很省心。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_uniworld",
+    "city": "sz",
+    "name_zh": "壹方天地",
+    "name_en": "Uniworld",
+    "district": "龙华·龙华街道",
+    "logo_url": "/logos/sz/uniworld.png",
+    "ai_default": {
+      "big": 96,
+      "rich": 30,
+      "chill": 48
+    },
+    "ai_note": "从一个区走到下一个区，本来只想买奶茶却逛完半天。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_maxland",
+    "city": "sz",
+    "name_zh": "大仟里",
+    "name_en": "Maxland",
+    "district": "宝安·坪洲",
+    "logo_url": "/logos/sz/maxland.png",
+    "ai_default": {
+      "big": 67,
+      "rich": 22,
+      "chill": 33
+    },
+    "ai_note": "地铁出来吃喝玩乐全包，周末亲子客把电梯排满。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_eastpacific",
+    "city": "sz",
+    "name_zh": "东海缤纷天地",
+    "name_en": "East Pacific Mall",
+    "district": "福田·车公庙",
+    "logo_url": "/logos/sz/eastpacific.png",
+    "ai_default": {
+      "big": 11,
+      "rich": 37,
+      "chill": 67
+    },
+    "ai_note": "藏在写字楼之间的小天地，错开工作餐就好走许多。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_linkcity",
+    "city": "sz",
+    "name_zh": "连城新天地",
+    "name_en": "Link City",
+    "district": "福田·会展中心",
+    "logo_url": "/logos/sz/linkcity.png",
+    "ai_default": {
+      "big": 26,
+      "rich": 11,
+      "chill": 11
+    },
+    "ai_note": "地下长街躲雨一流，逆着通勤人潮走得有点技术。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_luohu_city",
+    "city": "sz",
+    "name_zh": "罗湖商业城",
+    "name_en": "Luohu Commercial City",
+    "district": "罗湖口岸",
+    "logo_url": "/logos/sz/luohu_city.png",
+    "ai_default": {
+      "big": 19,
+      "rich": 7,
+      "chill": 7
+    },
+    "ai_note": "小档口从裁缝排到皮具，刚出关就得切换到讲价模式。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_maoye",
+    "city": "sz",
+    "name_zh": "茂业天地",
+    "name_en": "Maoye Mall",
+    "district": "福田·华强北",
+    "logo_url": "/logos/sz/maoye.png",
+    "ai_default": {
+      "big": 41,
+      "rich": 15,
+      "chill": 22
+    },
+    "ai_note": "老百货按层慢慢淘，碰上促销日扶梯口尤其热闹。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_seg",
+    "city": "sz",
+    "name_zh": "赛格电子市场",
+    "name_en": "SEG Electronics",
+    "district": "福田·华强北",
+    "logo_url": "/logos/sz/seg.png",
+    "ai_default": {
+      "big": 22,
+      "rich": 4,
+      "chill": 0
+    },
+    "ai_note": "柜台挨着柜台，几步路就能凑齐一套电脑配件。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_dongmen",
+    "city": "sz",
+    "name_zh": "东门町广场",
+    "name_en": "Dongmen Town",
+    "district": "罗湖·东门",
+    "logo_url": "/logos/sz/dongmen.png",
+    "ai_default": {
+      "big": 0,
+      "rich": 0,
+      "chill": 4
+    },
+    "ai_note": "举着小吃穿过人群，预算压力比通行压力小得多。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_cococity",
+    "city": "sz",
+    "name_zh": "星河龙华 COCO City",
+    "name_en": "COCO City",
+    "district": "龙华·白石龙",
+    "logo_url": "/logos/sz/cococity.png",
+    "ai_default": {
+      "big": 15,
+      "rich": 19,
+      "chill": 52
+    },
+    "ai_note": "住附近会常来的社区场，买杯饮料再去超市刚好。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_garden",
+    "city": "sz",
+    "name_zh": "汇港购物中心",
+    "name_en": "Gateway One",
+    "district": "南山·蛇口",
+    "logo_url": "/logos/sz/garden.png",
+    "ai_default": {
+      "big": 4,
+      "rich": 56,
+      "chill": 93
+    },
+    "ai_note": "从地铁站走出来喝杯咖啡，比船边少几分喧闹。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_haiya",
+    "city": "sz",
+    "name_zh": "海雅缤纷城",
+    "name_en": "Haiya Mega Mall",
+    "district": "宝安·新安",
+    "logo_url": "/logos/sz/haiya.png",
+    "ai_default": {
+      "big": 85,
+      "rich": 26,
+      "chill": 44
+    },
+    "ai_note": "从看剧到聚餐都能安排，逛全场记得穿双好走的鞋。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_central_walk",
+    "city": "sz",
+    "name_zh": "怡景中心城",
+    "name_en": "Central Walk",
+    "district": "福田·会展中心",
+    "logo_url": "/logos/sz/central_walk.png",
+    "ai_default": {
+      "big": 7,
+      "rich": 33,
+      "chill": 78
+    },
+    "ai_note": "趁写字楼还没下班去下沉广场，能偷到一段悠闲午后。",
+    "updated_at": "2026-12-29"
+  }
+]

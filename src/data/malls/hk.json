@@ -1,0 +1,422 @@
+[
+  {
+    "id": "hk_festival_walk",
+    "city": "hk",
+    "name_zh": "又一城",
+    "name_en": "Festival Walk",
+    "district": "九龙塘",
+    "logo_url": "/logos/hk/festival_walk.png",
+    "ai_default": {
+      "big": 67,
+      "rich": 70,
+      "chill": 74
+    },
+    "ai_note": "穿过玻璃天幕下的长扶梯，最后总会停在冰场边看两眼。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_harbour_city",
+    "city": "hk",
+    "name_zh": "海港城",
+    "name_en": "Harbour City",
+    "district": "尖沙咀",
+    "logo_url": "/logos/hk/harbour_city.png",
+    "ai_default": {
+      "big": 100,
+      "rich": 85,
+      "chill": 33
+    },
+    "ai_note": "从码头走到广东道，买没买到东西另说，今天的步数够了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_elements",
+    "city": "hk",
+    "name_zh": "圆方",
+    "name_en": "Elements",
+    "district": "西九龙",
+    "logo_url": "/logos/hk/elements.png",
+    "ai_default": {
+      "big": 74,
+      "rich": 93,
+      "chill": 85
+    },
+    "ai_note": "金木水火土分区慢慢绕，连等高铁都能等出度假感。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_ifc",
+    "city": "hk",
+    "name_zh": "国际金融中心",
+    "name_en": "ifc mall",
+    "district": "中环",
+    "logo_url": "/logos/hk/ifc.png",
+    "ai_default": {
+      "big": 59,
+      "rich": 96,
+      "chill": 59
+    },
+    "ai_note": "午休时和西装大军抢电梯，上到露台又是另一种生活。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_k11_musea",
+    "city": "hk",
+    "name_zh": "K11 MUSEA",
+    "name_en": "K11 Musea",
+    "district": "尖沙咀",
+    "logo_url": "/logos/hk/k11_musea.png",
+    "ai_default": {
+      "big": 52,
+      "rich": 81,
+      "chill": 52
+    },
+    "ai_note": "中庭抬头看金球，低头看价签，两个都很震撼。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_airside",
+    "city": "hk",
+    "name_zh": "AIRSIDE",
+    "name_en": "Airside",
+    "district": "启德",
+    "logo_url": "/logos/hk/airside.png",
+    "ai_default": {
+      "big": 70,
+      "rich": 59,
+      "chill": 93
+    },
+    "ai_note": "天光、绿植和大台阶，逛累了也有地方把节奏调慢。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_langham_place",
+    "city": "hk",
+    "name_zh": "朗豪坊",
+    "name_en": "Langham Place",
+    "district": "旺角",
+    "logo_url": "/logos/hk/langham_place.png",
+    "ai_default": {
+      "big": 44,
+      "rich": 44,
+      "chill": 19
+    },
+    "ai_note": "通天梯一口气送上高层，螺旋小店再让你慢慢绕下来。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_stanley_plaza",
+    "city": "hk",
+    "name_zh": "赤柱广场",
+    "name_en": "Stanley Plaza",
+    "district": "赤柱",
+    "logo_url": "/logos/hk/stanley_plaza.png",
+    "ai_default": {
+      "big": 15,
+      "rich": 48,
+      "chill": 100
+    },
+    "ai_note": "体量不靠楼层取胜，吹着海风坐半天才是正经玩法。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_dragon_centre",
+    "city": "hk",
+    "name_zh": "西九龙中心",
+    "name_en": "Dragon Centre",
+    "district": "深水埗",
+    "logo_url": "/logos/hk/dragon_centre.png",
+    "ai_default": {
+      "big": 48,
+      "rich": 4,
+      "chill": 26
+    },
+    "ai_note": "天台飞龙是回忆，苹果商场的小格铺才是钱包的快乐。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_landmark",
+    "city": "hk",
+    "name_zh": "置地广场",
+    "name_en": "Landmark",
+    "district": "中环",
+    "logo_url": "/logos/hk/landmark.png",
+    "ai_default": {
+      "big": 33,
+      "rich": 100,
+      "chill": 89
+    },
+    "ai_note": "橱窗间距很从容，价格和工资的间距更从容。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_pacific_place",
+    "city": "hk",
+    "name_zh": "太古广场",
+    "name_en": "Pacific Place",
+    "district": "金钟",
+    "logo_url": "/logos/hk/pacific_place.png",
+    "ai_default": {
+      "big": 63,
+      "rich": 89,
+      "chill": 96
+    },
+    "ai_note": "弧形木饰和柔光把脚步放慢，顺路上香港公园刚刚好。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_hysan_place",
+    "city": "hk",
+    "name_zh": "希慎广场",
+    "name_en": "Hysan Place",
+    "district": "铜锣湾",
+    "logo_url": "/logos/hk/hysan_place.png",
+    "ai_default": {
+      "big": 37,
+      "rich": 63,
+      "chill": 41
+    },
+    "ai_note": "楼层叠得高，穿过逛街人潮才找到安静翻书的角落。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_times_square",
+    "city": "hk",
+    "name_zh": "时代广场",
+    "name_en": "Times Square",
+    "district": "铜锣湾",
+    "logo_url": "/logos/hk/times_square.png",
+    "ai_default": {
+      "big": 78,
+      "rich": 74,
+      "chill": 30
+    },
+    "ai_note": "大屏幕下总有人等人，进了中庭还得再找一次方向。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_new_town_plaza",
+    "city": "hk",
+    "name_zh": "新城市广场",
+    "name_en": "New Town Plaza",
+    "district": "沙田",
+    "logo_url": "/logos/hk/new_town_plaza.png",
+    "ai_default": {
+      "big": 93,
+      "rich": 37,
+      "chill": 7
+    },
+    "ai_note": "从车站一路连到各期商场，周末像全沙田都约在这里。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_apm",
+    "city": "hk",
+    "name_zh": "创纪之城五期",
+    "name_en": "apm",
+    "district": "观塘",
+    "logo_url": "/logos/hk/apm.png",
+    "ai_default": {
+      "big": 41,
+      "rich": 33,
+      "chill": 15
+    },
+    "ai_note": "放工和晚饭的人流无缝衔接，越夜越有精神。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_plaza_hollywood",
+    "city": "hk",
+    "name_zh": "荷里活广场",
+    "name_en": "Plaza Hollywood",
+    "district": "钻石山",
+    "logo_url": "/logos/hk/plaza_hollywood.png",
+    "ai_default": {
+      "big": 56,
+      "rich": 22,
+      "chill": 56
+    },
+    "ai_note": "圆形中庭好认路，吃完饭顺手把日用品也买齐。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_cityplaza",
+    "city": "hk",
+    "name_zh": "太古城中心",
+    "name_en": "Cityplaza",
+    "district": "太古",
+    "logo_url": "/logos/hk/cityplaza.png",
+    "ai_default": {
+      "big": 85,
+      "rich": 56,
+      "chill": 67
+    },
+    "ai_note": "围着冰场从家品逛到时装，家庭周末一站解决。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_mega_box",
+    "city": "hk",
+    "name_zh": "MegaBox",
+    "name_en": "MegaBox",
+    "district": "九龙湾",
+    "logo_url": "/logos/hk/mega_box.png",
+    "ai_default": {
+      "big": 89,
+      "rich": 19,
+      "chill": 44
+    },
+    "ai_note": "远看是红盒子，进去才知道光找家具就能走几层。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tmtplaza",
+    "city": "hk",
+    "name_zh": "屯门市广场",
+    "name_en": "tmtplaza",
+    "district": "屯门",
+    "logo_url": "/logos/hk/tmtplaza.png",
+    "ai_default": {
+      "big": 96,
+      "rich": 26,
+      "chill": 22
+    },
+    "ai_note": "从这头的餐厅走到那头的超市，差点忘了最初来买什么。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_golden",
+    "city": "hk",
+    "name_zh": "高登电脑中心",
+    "name_en": "Golden Computer Arcade",
+    "district": "深水埗",
+    "logo_url": "/logos/hk/golden.png",
+    "ai_default": {
+      "big": 4,
+      "rich": 11,
+      "chill": 0
+    },
+    "ai_note": "过道窄得要收起背包，配件密度却让装机党狂喜。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sino_centre",
+    "city": "hk",
+    "name_zh": "信和中心",
+    "name_en": "Sino Centre",
+    "district": "旺角",
+    "logo_url": "/logos/hk/sino_centre.png",
+    "ai_default": {
+      "big": 0,
+      "rich": 15,
+      "chill": 11
+    },
+    "ai_note": "小小一层塞满漫画和周边，转过弯就遇到下一个坑。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_isquare",
+    "city": "hk",
+    "name_zh": "国际广场",
+    "name_en": "iSQUARE",
+    "district": "尖沙咀",
+    "logo_url": "/logos/hk/isquare.png",
+    "ai_default": {
+      "big": 30,
+      "rich": 41,
+      "chill": 37
+    },
+    "ai_note": "地铁一出就能钻进来，等升降机是上楼吃饭的前菜。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_fashion_walk",
+    "city": "hk",
+    "name_zh": "名店坊",
+    "name_en": "Fashion Walk",
+    "district": "铜锣湾",
+    "logo_url": "/logos/hk/fashion_walk.png",
+    "ai_default": {
+      "big": 11,
+      "rich": 78,
+      "chill": 70
+    },
+    "ai_note": "沿街看潮牌比逛楼层更自在，下雨时就要拼走位。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_pmq",
+    "city": "hk",
+    "name_zh": "元创方",
+    "name_en": "PMQ",
+    "district": "中环",
+    "logo_url": "/logos/hk/pmq.png",
+    "ai_default": {
+      "big": 7,
+      "rich": 52,
+      "chill": 81
+    },
+    "ai_note": "旧宿舍里逐间探设计小店，走廊上也值得发一会儿呆。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_fortune",
+    "city": "hk",
+    "name_zh": "置富第一城",
+    "name_en": "Fortune City One",
+    "district": "沙田",
+    "logo_url": "/logos/hk/fortune.png",
+    "ai_default": {
+      "big": 26,
+      "rich": 7,
+      "chill": 63
+    },
+    "ai_note": "街坊买菜喝茶的日常路线，没什么打卡队伍。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_kwai_chung",
+    "city": "hk",
+    "name_zh": "葵涌广场",
+    "name_en": "Kwai Chung Plaza",
+    "district": "葵芳",
+    "logo_url": "/logos/hk/kwai_chung.png",
+    "ai_default": {
+      "big": 19,
+      "rich": 0,
+      "chill": 4
+    },
+    "ai_note": "小吃和小铺挤满通道，想停下点单得先靠边。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_olympian",
+    "city": "hk",
+    "name_zh": "奥海城",
+    "name_en": "Olympian City",
+    "district": "大角咀",
+    "logo_url": "/logos/hk/olympian.png",
+    "ai_default": {
+      "big": 81,
+      "rich": 30,
+      "chill": 78
+    },
+    "ai_note": "几期靠天桥串联，推着婴儿车逛也能保持好心情。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_the_peak",
+    "city": "hk",
+    "name_zh": "山顶广场",
+    "name_en": "Peak Galleria",
+    "district": "山顶",
+    "logo_url": "/logos/hk/the_peak.png",
+    "ai_default": {
+      "big": 22,
+      "rich": 67,
+      "chill": 48
+    },
+    "ai_note": "山景给足了情绪价值，旅行团到站时得错峰看景。",
+    "updated_at": "2026-12-29"
+  }
+]

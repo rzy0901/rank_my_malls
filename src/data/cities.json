@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hk",
+    "name": "香港",
+    "code": "HK",
+    "name_en": "Hong Kong"
+  },
+  {
+    "id": "sz",
+    "name": "深圳",
+    "code": "SZ",
+    "name_en": "Shenzhen"
+  }
+]

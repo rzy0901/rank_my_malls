@@ -1,0 +1,391 @@
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
+import { X, RotateCcw, Trash2, Plus, Download, MapPin, Info, Sparkles, Check } from 'lucide-react'
+import { type Dimension, type Mall, type PointMall, type Scores, base, uid } from '../lib/model'
+import { useLogo, swatch, initial } from './Badge'
+
+export function Modal({
+  title,
+  children,
+  close,
+}: {
+  title: string
+  children: ReactNode
+  close: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    dialog.current?.showModal()
+  }, [])
+  return (
+    <dialog
+      ref={dialog}
+      onCancel={close}
+      aria-label={title}
+      onClick={(e) => {
+        if (e.target === dialog.current) close()
+      }}
+    >
+      <div className="modal">
+        <div className="panel-head">
+          <h2>{title}</h2>
+          <button className="icon" aria-label="关闭" onClick={close}>
+            <X />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+
+function Slider({
+  dim,
+  value,
+  set,
+  defaultScore,
+}: {
+  dim: Dimension
+  value: number
+  defaultScore?: number
+  set: (value: number) => void
+}) {
+  return (
+    <label className="slider">
+      <div className="flex justify-between items-center">
+        <b>{dim.name}</b>
+        <div className="flex items-center gap-2">
+          {defaultScore !== undefined && <span>AI {defaultScore}</span>}
+          <output>{value}</output>
+        </div>
+      </div>
+      <input
+        aria-label={dim.name}
+        type="range"
+        min={0}
+        max={100}
+        step="1"
+        value={value}
+        style={{ '--value': value + '%' } as CSSProperties}
+        onChange={(e) => set(e.target.valueAsNumber)}
+      />
+      <div className="flex justify-between">
+        <span>{dim.low}</span>
+        <span>{dim.high}</span>
+      </div>
+    </label>
+  )
+}
+export function Avatar({ m }: { m: Mall }) {
+  const src = useLogo(m)
+  return src ? (
+    <img className="avatar" src={src} alt="" />
+  ) : (
+    <span className="avatar" style={{ background: swatch(m) }}>
+      {initial(m)}
+    </span>
+  )
+}
+export function Details({
+  m,
+  dims,
+  close,
+  edit,
+  reset,
+  remove,
+}: {
+  m: PointMall
+  dims: Dimension[]
+  close: () => void
+  edit: (s: Scores) => void
+  reset: () => void
+  remove: () => void
+}) {
+  const [ask, confirm] = useState(false)
+  return (
+    <aside className="details" aria-label="商场详情">
+      <div className="panel-head">
+        <div className="flex items-center gap-3 min-w-0">
+          <Avatar m={m} />
+          <div>
+            <h2>{m.name_zh}</h2>
+            <span className="sub">{m.name_en}</span>
+          </div>
+        </div>
+        <button className="icon" aria-label="关闭详情" onClick={close}>
+          <X />
+        </button>
+      </div>
+      {m.district && (
+        <div className="district">
+          <MapPin size={14} />
+          {m.district}
+        </div>
+      )}
+      {!m.custom && (
+        <div className="note">
+          <b>
+            <Sparkles size={15} /> AI 点评
+          </b>
+          {m.ai_note}
+        </div>
+      )}
+      <div className="sliders">
+        {dims.map((d) => (
+          <Slider
+            key={d.id}
+            dim={d}
+            value={m.score[d.id]}
+            defaultScore={m.custom ? undefined : m.ai_default[d.id]}
+            set={(v) => edit({ [d.id]: v })}
+          />
+        ))}
+      </div>
+      <p className="fine">调整后自动保存到本机「我的记忆版」。</p>
+      <button className="btn w-full" onClick={reset}>
+        <RotateCcw />
+        {m.custom ? '恢复添加时的评分' : '恢复该商场 AI 默认值'}
+      </button>
+      {m.custom && (
+        <button className="danger btn w-full" onClick={() => (ask ? remove() : confirm(true))}>
+          <Trash2 />
+          {ask ? '再次点击确认删除' : '删除这家商场'}
+        </button>
+      )}
+    </aside>
+  )
+}
+export function AddMall({
+  city,
+  dims,
+  existing,
+  add,
+}: {
+  city: string
+  dims: Dimension[]
+  existing: Mall[]
+  add: (m: Mall) => void
+}) {
+  const [name, setName] = useState(''),
+    [english, setEn] = useState(''),
+    [district, setDistrict] = useState('')
+  const [score, set] = useState<Scores>(() => Object.fromEntries(dims.map((d) => [d.id, 50])))
+  const exists = existing.some((m) => m.name_zh.toLowerCase() === name.trim().toLowerCase())
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (exists || !name.trim()) return
+        const id = uid(city + '_local')
+        add({
+          id,
+          city,
+          name_zh: name.trim(),
+          name_en: english.trim(),
+          district: district.trim(),
+          logo_url: '',
+          ai_default: score,
+          ai_note: '',
+          updated_at: new Date().toISOString().slice(0, 10),
+          custom: true,
+        })
+      }}
+    >
+      <label>
+        商场名称
+        <input
+          autoFocus
+          className="field"
+          placeholder="例如：邻里中心"
+          required
+          maxLength={20}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </label>
+      {exists && <p className="danger">这家商场已经在罗盘上了。</p>}
+      <div className="pair">
+        <label>
+          英文名
+          <input
+            className="field"
+            placeholder="选填"
+            maxLength={40}
+            value={english}
+            onChange={(e) => setEn(e.target.value)}
+          />
+        </label>
+        <label>
+          所在地区
+          <input
+            className="field"
+            placeholder="选填"
+            maxLength={20}
+            value={district}
+            onChange={(e) => setDistrict(e.target.value)}
+          />
+        </label>
+      </div>
+      <div className="sliders">
+        {dims.map((d) => (
+          <Slider key={d.id} dim={d} value={score[d.id]} set={(v) => set({ ...score, [d.id]: v })} />
+        ))}
+      </div>
+      <p className="fine">仅加入本机记忆版。自动使用英文首字母或中文首字作头像。</p>
+      <button className="btn primary w-full" disabled={exists || !name.trim()}>
+        <Plus />
+        添加商场
+      </button>
+    </form>
+  )
+}
+export function Dimensions({
+  dims,
+  add,
+  remove,
+}: {
+  dims: Dimension[]
+  add: (d: Dimension) => void
+  remove: (id: string) => void
+}) {
+  const [name, set] = useState(''),
+    [low, setLow] = useState(''),
+    [high, setHigh] = useState('')
+  const [ask, confirm] = useState('')
+  const valid =
+    name.trim() &&
+    low.trim() &&
+    high.trim() &&
+    low.trim() !== high.trim() &&
+    !dims.some((d) => d.name === name.trim())
+  return (
+    <>
+      <div className="dimlist">
+        {dims.map((d) => (
+          <div key={d.id}>
+            <b>{d.name}</b>
+            <span>
+              {d.low} ↔ {d.high}
+            </span>
+            {!base.includes(d) && (
+              <button
+                aria-label={'删除' + d.name}
+                className="danger icon"
+                onClick={() => {
+                  if (ask === d.id) {
+                    remove(d.id)
+                    confirm('')
+                  } else confirm(d.id)
+                }}
+              >
+                {ask === d.id ? '确认删除评分' : <Trash2 size={15} />}
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (valid) add({ id: uid('dim'), name: name.trim(), low: low.trim(), high: high.trim() })
+        }}
+      >
+        <label>
+          新维度名称
+          <input
+            className="field"
+            value={name}
+            onChange={(e) => set(e.target.value)}
+            required
+            maxLength={6}
+            placeholder="例如：美食"
+          />
+        </label>
+        <div className="pair">
+          <label>
+            0 分
+            <input
+              className="field"
+              placeholder="选择少"
+              required
+              maxLength={9}
+              value={low}
+              onChange={(e) => setLow(e.target.value)}
+            />
+          </label>
+          <label>
+            100 分
+            <input
+              className="field"
+              placeholder="选择多"
+              required
+              maxLength={9}
+              value={high}
+              onChange={(e) => setHigh(e.target.value)}
+            />
+          </label>
+        </div>
+        <p className="fine">
+          新维度会放到 X 轴，初始分为 50，香港和深圳都能用。自定义评分不计入 AI 共识度。
+        </p>
+        <button className="btn primary w-full" disabled={!valid}>
+          <Plus />
+          添加维度
+        </button>
+      </form>
+    </>
+  )
+}
+export function Help({ json }: { json: () => void }) {
+  return (
+    <div className="help">
+      <h3>
+        <Info />
+        怎样调整评分
+      </h3>
+      <p>
+        在 2D
+        拖动商场，或点击商场用滑块精调。彩点显示第三维，虚线连回实际分数。选中已占用的维度，两轴会自动交换。
+      </p>
+      <p>拖动空白处平移，双指或滚轮缩放。3D 中拖动旋转，点击卡片查看三轴投影。搜索可定位商场。</p>
+      <h3>
+        <Sparkles />
+        AI 评分与共识度
+      </h3>
+      <p>
+        商场特色参考
+        <a
+          href="https://www.discoverhongkong.com/tc/shopping.html?categories=dhkv2%3Acore-experience%2Fshopping%2Fmalls-and-outlets"
+          target="_blank"
+          rel="noreferrer"
+        >
+          香港旅发局
+        </a>
+        和
+        <a
+          href="https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          深圳前海管理局
+        </a>
+        等公开介绍。体量、消费门槛和逛街舒适度由 AI 估计，在每个城市内分别按排名换算为 0 到 100
+        分，并非实测客流或价格。图标为简化示意。
+      </p>
+      <p>
+        共识度 = 100% −
+        本城所有默认商场三项分数的平均绝对差值（百分点）。未修改的商场按一致计算。分歧最大取三项平均差最高的商场。
+      </p>
+      <h3>
+        <Check />
+        你的数据留在本机
+      </h3>
+      <p>
+        修改自动存入记忆版。换设备或网址时，可导出 JSON 后在新设备上导入。合并仅补充缺失的记录，保留本机已有评分。文件不会上传。
+      </p>
+      <button onClick={json} className="btn w-full">
+        <Download />
+        导出个人记录 JSON
+      </button>
+    </div>
+  )
+}
