@@ -2,6 +2,12 @@
 
 香港、深圳各 28 家商场。拖动卡片给商场打分，在 2D 和 3D 间切换，生成一张可以发群的白底 PNG。网页无需账号和后端，个人记录保存在当前浏览器。
 
+[腾讯云网页版](https://renzhenyu.site/malls/) · [GitHub Pages 备用入口](https://rzy0901.github.io/rank_my_malls/)
+
+手机可扫描下图打开腾讯云网页版。两个入口独立存储，可在页面的问号菜单中导出、导入 JSON。
+
+<img src="docs/open-on-phone.png" alt="手机扫码打开商场罗盘" width="176"/>
+
 ## 目录
 
 ```text
