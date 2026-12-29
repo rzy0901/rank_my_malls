@@ -37,11 +37,13 @@ export async function readNames(img: HTMLImageElement, signal: AbortSignal, repo
     corePath: corePath + '#core.js',
     langPath: import.meta.env.BASE_URL + 'assets',
     workerBlobURL: false,
-    cacheMethod: 'none',
+    cachePath: 'mall-compass-language-v1',
     errorHandler: () => {},
     logger: ({ status, progress }) => {
-      if (status === 'recognizing text' && !signal.aborted)
-        report('正在本机识别商场名 · ' + Math.round(progress * 100) + '%')
+      if (signal.aborted) return
+      if (status === 'loading language traineddata')
+        report('正在准备中英文识别数据 · ' + Math.round(progress * 100) + '%')
+      if (status === 'recognizing text') report('正在本机识别商场名 · ' + Math.round(progress * 100) + '%')
     },
   })
   const stop = () => void worker.terminate()

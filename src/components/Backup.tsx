@@ -83,6 +83,19 @@ export function Backup({
       if (signal.aborted) return
       if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 64e6)
         throw Error()
+      setMessage('正在本机匹配商场图标…')
+      // Native PNGs never reach here. Recognizable screenshots need only the
+      // tiny local icon samples; other images fall through to offline OCR.
+      const compressed = f.type === 'image/webp' || new Uint8Array(data)[0] === 0xff
+      const names = await import('../lib/iconScan')
+        .then((m) => m.readBadges(image, city, compressed))
+        .catch(() => '')
+      if (signal.aborted) return
+      if (names) {
+        setReview({ text: names, source, failed: false })
+        setMessage('')
+        return
+      }
       setMessage('正在加载本机文字识别，首次约 8 MB…')
       timer = window.setTimeout(() => {
         if (signal.aborted) return

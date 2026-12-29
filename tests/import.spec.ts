@@ -132,3 +132,48 @@ test('plain screenshot is recognized locally, reviewed and corrected before savi
   expect(requests.filter((r) => r.method !== 'GET' || new URL(r.url).origin !== origin)).toEqual([])
   expect(requests.some((r) => r.url.includes('chi_sim.traineddata'))).toBe(true)
 })
+test('phone and desktop screenshots match local icons in both cities without the OCR download', async ({
+  page: p,
+}) => {
+  await open(p)
+  const downloads: string[] = []
+  p.on('request', (r) => {
+    if (/traineddata|worker.min|tesseract-core/.test(r.url())) downloads.push(r.url())
+  })
+  for (const [city, width, height, format] of [
+    ['hk', 390, 790, 'png'],
+    ['hk', 390, 780, 'jpeg'],
+    ['sz', 1366, 850, 'png'],
+  ] as const) {
+    await p.setViewportSize({ width, height })
+    if (city === 'sz') {
+      await p.locator('.citybtn').click()
+      await p.locator('.city .popup button').nth(1).click()
+    }
+    await expect(p.locator('[data-mall] image')).toHaveCount(28)
+    const expected = await p.locator('[data-mall] text:first-of-type').allTextContents()
+    const screenshot = await p.screenshot({
+      type: format,
+      quality: format === 'jpeg' ? 86 : undefined,
+      animations: 'disabled',
+    })
+    if (city === 'sz') {
+      await p.locator('.citybtn').click()
+      await p.locator('.city .popup button').first().click()
+    }
+    await p.locator('.bring-in').click()
+    await input(p).setInputFiles({
+      name: 'screenshot.' + format,
+      mimeType: 'image/' + format,
+      buffer: screenshot,
+    })
+    await expect(p.locator('.review-info')).toBeVisible()
+    await expect(p.getByLabel('图片中的城市')).toHaveValue(city)
+    const names = await p.locator('.review-list input:checked + b').allTextContents()
+    expect(names.length).toBeGreaterThanOrEqual(22)
+    expect(names.filter((n) => !expected.includes(n))).toEqual([])
+    await p.locator('dialog .icon').click()
+  }
+  expect(downloads).toEqual([])
+  expect(await p.evaluate(() => localStorage.getItem('mall-compass.v1.selection'))).toBeNull()
+})
