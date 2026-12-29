@@ -143,7 +143,15 @@ async function record(name, run, limited = false) {
   await p.close()
 }
 try {
-  await record('pick', async ({ tap, L }) => {
+  await record('pick', async ({ tap, fill, L }) => {
+    await tap('[data-scope=large]')
+    await tap('[data-scope=popular]')
+    await tap('.pick-btn')
+    await fill('.picker input[type=search]', '东港城')
+    await tap('.choices input')
+    await tap('.picker .primary')
+    await tap(L('.versions button').nth(1))
+    await tap('.empty .primary')
     await tap('.pick-btn')
     await tap('.quick button:last-of-type')
     for (const i of [0, 1, 2, 4]) await tap(L('.choices input').nth(i), 3)
@@ -229,10 +237,39 @@ try {
       await tap(L('dialog .seg button').last())
       await tap(L('dialog .seg button').first())
       await tap('.clear-profile')
-      await p.waitForSelector('[data-mall=hk_east_point_city]')
+      await p.waitForSelector('.empty')
+      await tap(L('.versions button').first())
+      await p.waitForSelector('[data-scope=popular][aria-pressed=true]')
     },
     true,
   )
+  await record('import', async ({ p, tap, frame, L }) => {
+    await tap('[data-scope=large]')
+    await tap('.head-actions .primary')
+    const preview = L('.picture-window img')
+    await preview.waitFor()
+    await frame(7)
+    const base64 = await preview.evaluate(async (img) => {
+      const blob = await (await fetch(img.src)).blob()
+      return new Promise((ok) => {
+        const reader = new FileReader()
+        reader.onload = () => ok(reader.result.split(',')[1])
+        reader.readAsDataURL(blob)
+      })
+    })
+    await tap('dialog .icon')
+    await tap('[data-scope=popular]')
+    await tap('.bring-in')
+    await frame(6)
+    await p.locator('.import-box input').setInputFiles({
+      name: '香港商场罗盘.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(base64, 'base64'),
+    })
+    await p.waitForSelector('.import-box .primary')
+    await frame(8)
+    await tap('.import-box .primary')
+  })
 } finally {
   await browser.close()
 }

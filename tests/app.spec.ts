@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 async function start(p: Page) {
   await p.goto('./')
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
+  await p.locator('[data-scope=all]').click()
   await expect(p.locator('svg[data-plot] [data-box]')).toHaveCount(100)
 }
 async function axis(p: Page, i: number, name: string) {
@@ -85,6 +87,7 @@ test('2D all ordered axes and implicit swaps in both cities', async ({ page: p }
     if (city === 'sz') {
       await p.locator('.citybtn').click()
       await p.getByText('深圳', { exact: false }).first().click()
+      await p.locator('[data-scope=all]').click()
     }
     for (const [i, name, x, y] of [
       [0, '消费', 'rich', 'big'],
@@ -250,8 +253,9 @@ test('transfer JSON between browsers, reject invalid data and preserve local rec
     await other.getByText('导出与换设备', { exact: false }).first().click()
     const input = other.locator('input[type=file]')
     await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
-    await expect(other.locator('dialog')).toContainText('无法读取')
+    await expect(other.locator('.import-status')).toContainText('无法读取')
     await input.setInputFiles(await file.path())
+    await expect(other.locator('.import-status')).toContainText('可合并')
     await other.getByRole('button', { name: '确认合并', exact: true }).click()
     await expect(other.locator('aside output').first()).toHaveText('100')
     await other.locator('[data-mall=hk_airside]').click()

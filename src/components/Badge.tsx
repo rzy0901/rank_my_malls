@@ -58,6 +58,7 @@ export const Badge = memo(function Badge({
   return (
     <g
       data-mall={mall.id}
+      data-lit={active || undefined}
       transform={`translate(${label.x - label.w / 2},${label.y - label.h / 2}) scale(${scale})`}
       tabIndex={0}
       role="button"

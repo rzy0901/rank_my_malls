@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
 import { X, RotateCcw, Trash2, Plus, Download, Info, Sparkles, Check, EyeOff, Pencil } from 'lucide-react'
-import { type Dimension, type Mall, type PointMall, type Scores, builtins, uid } from '../lib/model'
+import {
+  type Dimension,
+  type Mall,
+  type PointMall,
+  type Scores,
+  builtins,
+  uid,
+  matches,
+} from '../lib/model'
 import { MapLinks } from './MapLinks'
 import { useLogo, swatch, initial } from './Badge'
 
@@ -92,6 +100,9 @@ export function Details({
   close,
   edit,
   editInfo,
+  personal,
+  peek,
+  keep,
   reset,
   hide,
   remove,
@@ -101,6 +112,9 @@ export function Details({
   close: () => void
   edit: (s: Scores) => void
   editInfo: () => void
+  personal: boolean
+  peek: boolean
+  keep: () => void
   reset: () => void
   hide: () => void
   remove: () => void
@@ -121,7 +135,13 @@ export function Details({
         </button>
       </div>
       <MapLinks key={m.name_zh + '|' + m.address + '|' + m.district} mall={m} />
-      {m.custom && (
+      {peek && (
+        <button className="btn w-full keep-mall" onClick={keep}>
+          <Plus />
+          加到当前 AI 图
+        </button>
+      )}
+      {m.custom && personal && (
         <button className="btn w-full" onClick={editInfo}>
           <Pencil /> 修改名称与地址
         </button>
@@ -145,16 +165,24 @@ export function Details({
           />
         ))}
       </div>
-      <p className="fine">调整后自动保存到本机「我的记忆版」。</p>
-      <button className="btn w-full" onClick={reset}>
-        <RotateCcw />
-        {m.custom ? '恢复添加时的评分' : '恢复该商场 AI 默认值'}
-      </button>
-      <button className="btn w-full" onClick={hide}>
-        <EyeOff />
-        在记忆版暂时隐藏
-      </button>
-      {m.custom && (
+      <p className="fine">
+        {personal
+          ? '评分已在本机记忆版中，调整后自动保存。'
+          : '拖动评分将切换至「我的记忆版」，AI 默认分不变。'}
+      </p>
+      {personal && (
+        <button className="btn w-full" onClick={reset}>
+          <RotateCcw />
+          {m.custom ? '恢复添加时的评分' : '恢复该商场 AI 默认值'}
+        </button>
+      )}
+      {!peek && (
+        <button className="btn w-full" onClick={hide}>
+          <EyeOff />
+          {personal ? '在记忆版暂时隐藏' : '从当前 AI 图移除'}
+        </button>
+      )}
+      {m.custom && personal && (
         <button className="danger btn w-full" onClick={() => (ask ? remove() : confirm(true))}>
           <Trash2 />
           {ask ? '再次点击确认删除' : '删除这家商场'}
@@ -169,6 +197,8 @@ export function MallForm({
   dims,
   existing,
   original,
+  personal,
+  pick,
   submit,
 }: {
   city: string
@@ -176,13 +206,18 @@ export function MallForm({
   dims: Dimension[]
   existing: Mall[]
   original?: Mall
-  submit: (m: Mall) => void
+  personal: boolean
+  pick: (m: Mall) => void
+  submit: (m: Mall, rated?: boolean) => void
 }) {
   const [name, setName] = useState(original?.name_zh ?? initialName),
     [english, setEn] = useState(original?.name_en ?? ''),
     [address, setAddress] = useState(original?.address ?? ''),
     [district, setDistrict] = useState(original?.district ?? '')
   const [score, set] = useState<Scores>(() => Object.fromEntries(dims.map((d) => [d.id, 50])))
+  const rated = Object.values(score).some((n) => n !== 50)
+  const suggestions =
+    !original && name.trim() ? existing.filter((m) => matches(m, name.trim())).slice(0, 4) : []
   const exists = existing.some(
     (m) => m.id !== original?.id && m.name_zh.toLowerCase() === name.trim().toLowerCase(),
   )
@@ -191,19 +226,22 @@ export function MallForm({
       onSubmit={(e) => {
         e.preventDefault()
         if (exists || !name.trim()) return
-        submit({
-          id: original?.id ?? uid(city + '_local'),
-          city,
-          name_zh: name.trim(),
-          name_en: english.trim(),
-          district: district.trim(),
-          address: address.trim(),
-          logo_url: '',
-          ai_default: original?.ai_default ?? score,
-          ai_note: '',
-          updated_at: new Date().toISOString().slice(0, 10),
-          custom: true,
-        })
+        submit(
+          {
+            id: original?.id ?? uid(city + '_local'),
+            city,
+            name_zh: name.trim(),
+            name_en: english.trim(),
+            district: district.trim(),
+            address: address.trim(),
+            logo_url: '',
+            ai_default: original?.ai_default ?? score,
+            ai_note: '',
+            updated_at: new Date().toISOString().slice(0, 10),
+            custom: true,
+          },
+          rated,
+        )
       }}
     >
       <label>
@@ -218,7 +256,22 @@ export function MallForm({
           onChange={(e) => setName(e.target.value)}
         />
       </label>
-      {exists && <p className="danger">这家商场已经在罗盘上了。</p>}
+      {!!suggestions.length && (
+        <div className="suggestions">
+          {suggestions.map((m) => (
+            <button key={m.id} type="button" onClick={() => pick(m)}>
+              <Avatar m={m} />
+              <b>{m.name_zh}</b>
+              <span>{personal ? '加入记忆版' : '加到 AI 图'}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {exists && (
+        <p className="fine">
+          {original ? '已有同名商场，请换一个名字。' : '点上面的商场即可使用已有资料。'}
+        </p>
+      )}
       <div className="pair">
         <label>
           英文名
@@ -261,11 +314,13 @@ export function MallForm({
       <p className="fine">
         {original
           ? '保存后地图链接会更新，现有评分和初始评分都会保留。'
-          : '仅加入本机记忆版。自动使用英文首字母或中文首字作头像。'}
+          : personal || rated
+            ? '保存到本机记忆版。头像使用英文首字母或中文首字。'
+            : '未评分时以 50 分临时放到 AI 图。调整评分或加入记忆版后保存。'}
       </p>
       <button className="btn primary w-full" disabled={exists || !name.trim()}>
         {original ? <Check /> : <Plus />}
-        {original ? '保存修改' : '添加商场'}
+        {original ? '保存修改' : personal || rated ? '添加到记忆版' : '添加到 AI 图'}
       </button>
     </form>
   )
@@ -440,8 +495,8 @@ export function Help({ json }: { json: () => void }) {
         分。美食侧重餐饮选择的丰富程度、特色和就餐便利性，分数不代表口味或食品安全评价。图标为简化示意。
       </p>
       <p>
-        共识度 = 100% −
-        本城记忆版已选默认商场的体量、消费和舒适度的平均绝对差值（百分点）。未修改的商场按一致计算。美食、自定义维度和自建商场不参与对比，分歧最大取三项平均差最高的商场。
+        共识度 = 100% − 本城记忆版已选内置商场的体量、消费和舒适度的平均绝对差值（百分点）。在 AI
+        版只比较两张图共有的商场。未修改的商场按一致计算。美食、自定义维度和自建商场不参与对比，分歧最大取三项平均差最高的商场。
       </p>
       <h3>
         <Check />

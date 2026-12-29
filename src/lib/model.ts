@@ -21,6 +21,13 @@ export type Mall = {
   custom?: boolean
 }
 export type PointMall = Mall & { score: Scores }
+// Presets are stable while a user drags a point. They never write to Profile.selection.
+export type Scope = 'popular' | 'large' | 'all'
+export const isPopular = (mall: Mall) => !!mall.featured
+export const isLarge = (mall: Mall) => mall.ai_default.big > 75
+export function mallGroups(malls: Mall[]) {
+  return { popular: malls.filter(isPopular), large: malls.filter(isLarge), all: malls }
+}
 export type Dimension = { id: string; name: string; low: string; high: string }
 export const base: Dimension[] = [
   { id: 'big', name: '体量', low: 'tiny', high: 'big' },
@@ -59,9 +66,24 @@ export function validOrder(order: string[], dims: Dimension[]) {
     order.length === 3 && new Set(order).size === 3 && order.every((id) => dims.some((d) => d.id === id))
   )
 }
-export function include(p: Profile, m: Mall) {
-  const ids = p.selection[m.city]
-  return ids && !ids.includes(m.id) ? { ...p, selection: { ...p.selection, [m.city]: [...ids, m.id] } } : p
+// Earlier backups used a missing selection to mean every store. Carry actual ratings
+// and personal malls forward without filling an untouched city with 100 entries.
+export function memoryIds(p: Profile, city: string) {
+  if (p.selection[city]) return p.selection[city]
+  return [...catalog, ...p.malls]
+    .filter((m) => m.city === city && (m.custom || p.memory[m.id] || p.extra[m.id]))
+    .map((m) => m.id)
+}
+export function withRoster(p: Profile, city: string, ids: string[], drafts: Mall[] = []) {
+  const unique = new Set(ids)
+  const added = drafts.filter(
+    (m) => m.city === city && unique.has(m.id) && !p.malls.some((x) => x.id === m.id),
+  )
+  return {
+    ...p,
+    malls: added.length ? [...p.malls, ...added] : p.malls,
+    selection: { ...p.selection, [city]: [...unique] },
+  }
 }
 export const limit = (v: number, min = 0, max = 100) => Math.min(max, Math.max(min, v))
 export function reassign(axes: string[], slot: number, value: string) {

@@ -21,6 +21,7 @@ type Drag = {
   mall?: PointMall
   origin?: Pt
   offset?: Pt
+  lastScores?: Pt
   moved: boolean
   multi: boolean
 }
@@ -114,22 +115,44 @@ export function Board({
     const r = surface!.getBoundingClientRect()
     return { x: e.clientX - r.x, y: e.clientY - r.y }
   }
-  const getId = (e: PointerEvent) =>
-    (e.target as Element).closest('[data-mall]')?.getAttribute('data-mall') || ''
+  const getId = (e: PointerEvent) => {
+    const el = (e.target as Element).closest<SVGElement>('[data-mall],[data-hit]')
+    if (!el?.hasAttribute('data-hit')) return el?.dataset.mall || ''
+    // The invisible tap areas of two exposed dots can intersect in 3D.
+    // Resolve by distance, independent of the order of the cards in the SVG.
+    let id = el.dataset.hit || ''
+    let best = Infinity
+    const p = point(e)
+    for (const dot of el.ownerSVGElement!.querySelectorAll<SVGCircleElement>('[data-hit]')) {
+      const dx = dot.cx.baseVal.value - p.x,
+        dy = dot.cy.baseVal.value - p.y
+      const distance = dx * dx + dy * dy
+      if (distance < best) {
+        best = distance
+        id = dot.dataset.hit!
+      }
+    }
+    return id
+  }
   function down(e: PointerEvent) {
     if (e.button !== 0) return
-    onHover('')
+    if (e.pointerType === 'touch') e.preventDefault()
+    const id = getId(e)
+    onHover(id)
     if (!three) surface!.setPointerCapture(e.pointerId)
     const p = point(e)
     touches.current.set(e.pointerId, p)
     if (touches.current.size > 1) {
+      onHover('')
       pinTo('')
       gesture.current = { start: p, frame, moved: true, multi: true }
       return
     }
-    const id = getId(e)
     const mall = malls.find((m) => m.id === id)
-    const a = plot?.anchors.find((t) => t.mall.id === id)
+    // Dots are tap targets too. Only dragging the actual card should change a score.
+    const a = (e.target as Element).hasAttribute('data-hit')
+      ? undefined
+      : plot?.anchors.find((t) => t.mall.id === id)
     const rect = (e.target as Element)
       .closest('[data-mall]')
       ?.querySelector('[data-box]')
@@ -147,7 +170,7 @@ export function Board({
     const d = gesture.current,
       t = touches.current
     if (!d || !t.has(e.pointerId)) {
-      if (e.pointerType === 'mouse' && !e.buttons) onHover(getId(e))
+      if (e.pointerType !== 'touch' && !e.buttons) onHover(getId(e))
       return
     }
     const prev = [...t.values()],
@@ -167,16 +190,22 @@ export function Board({
     }
     const dx = p.x - d.start.x,
       dy = p.y - d.start.y
-    if (!d.moved && Math.hypot(dx, dy) < 4) return
+    if (!d.moved && Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 7 : 4)) return
     d.moved = true
+    onHover('')
     if (three || !plot) return
     if (d.mall && d.origin) {
-      pinTo(d.mall.id)
       const [x, y] = dims
-      onEdit(d.mall, {
-        [x.id]: limit(Math.round(d.mall.score[x.id] + dx / plot.scaleX)),
-        [y.id]: limit(Math.round(d.mall.score[y.id] - dy / plot.scaleY)),
-      })
+      const start = { x: d.mall.score[x.id], y: d.mall.score[y.id] }
+      const next = {
+        x: limit(Math.round(start.x + dx / plot.scaleX)),
+        y: limit(Math.round(start.y - dy / plot.scaleY)),
+      }
+      const previous = d.lastScores ?? start
+      pinTo(d.mall.id)
+      if (next.x === previous.x && next.y === previous.y) return
+      d.lastScores = next
+      onEdit(d.mall, { [x.id]: next.x, [y.id]: next.y })
     } else setFrame({ ...frame, x: d.frame.x + dx, y: d.frame.y + dy })
   }
   function end(e: PointerEvent) {
@@ -184,10 +213,11 @@ export function Board({
     touches.current.delete(e.pointerId)
     if (touches.current.size) return
     gesture.current = null
+    onHover('')
     pinTo('')
     if (e.type === 'pointerup' && d && !d.moved && d.mall) onSelect(d.mall)
   }
-  const focus = malls.find((m) => m.id === (pin || hover || (three ? active : '')))
+  const focus = malls.find((m) => m.id === (pin || hover || active))
   const k = three ? zoom : frame.k
   function changeZoom(factor: number) {
     if (three) actions.current?.zoom(k * factor)
@@ -274,7 +304,7 @@ export function Board({
           !measure(space).compact && (
             <span className="hint">
               <Hand size={15} />
-              拖动商场调整评分，点击查看详情
+              悬停看真实位置，拖动改分，点击看详情
             </span>
           )
         )}

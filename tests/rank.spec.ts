@@ -2,10 +2,13 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 async function start(p: Page) {
   await p.goto('./')
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
+  await p.locator('[data-scope=all]').click()
   await expect(p.locator('[data-mall]')).toHaveCount(100)
 }
 test('pick only visited malls by city, hide without deleting scores, and undo', async ({ page: p }) => {
   await start(p)
+  await p.locator('.versions button').nth(1).click()
   await p.locator('.pick-btn').click()
   await p.getByText('清空选择').click()
   await p.getByText('应用到记忆版').click()
@@ -24,11 +27,13 @@ test('pick only visited malls by city, hide without deleting scores, and undo', 
   await p.reload()
   await expect(p.locator('[data-mall]')).toHaveCount(1)
   await p.locator('.versions button').first().click()
-  await expect(p.locator('[data-mall]')).toHaveCount(100)
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
   await p.locator('.versions button').nth(1).click()
   await p.locator('.citybtn').click()
   await p.locator('.city .popup button').nth(1).click()
-  await expect(p.locator('[data-mall]')).toHaveCount(100)
+  await expect(p.locator('.empty')).toBeVisible()
+  await p.locator('.empty .primary').click()
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
   await p.locator('.citybtn').click()
   await p.locator('.city .popup button').first().click()
   await p.locator('.pick-btn').click()
@@ -79,7 +84,6 @@ test('number of active axes selects 1D, 2D or 3D. Drag then sort, export all row
 })
 test('management panel swaps slots, creates Z dimension and remembers it', async ({ page: p }) => {
   await start(p)
-  await p.locator('.versions button').nth(1).click()
   await p.locator('.settings').click()
   await p.locator('.axis-editor select').nth(2).selectOption('big')
   await expect(p.locator('.axis-editor select').first()).toHaveValue('chill')
@@ -104,12 +108,12 @@ test('1D list remains scrollable on mobile, including the final row', async ({ p
   await last.locator('button').click()
   await expect(p.locator('aside')).toBeInViewport()
 })
-test('guide loads eight demonstrations, then opens local backup controls', async ({ page: p }) => {
+test('guide loads nine demonstrations, then opens local backup controls', async ({ page: p }) => {
   await start(p)
   await p.locator('.helpbtn').click()
   const tabs = p.locator('.guide nav button')
   await expect(tabs).toHaveCount(9)
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 9; i++) {
     await tabs.nth(i).click()
     const gif = p.locator('.lesson img')
     await expect(gif).toBeVisible()

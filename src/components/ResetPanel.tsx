@@ -31,8 +31,8 @@ export function ResetPanel({
         </button>
       </div>
       <p>
-        将恢复{all ? '所有城市' : city.name}的 AI 默认分和完整清单，清除 <strong>{changes}</strong>{' '}
-        家商场的个人评分，并删除 <strong>{added}</strong> 家自建商场。
+        将清空{all ? '所有城市' : city.name}的个人清单，让 AI 图回到热门筛选，清除{' '}
+        <strong>{changes}</strong> 家商场的个人评分，并删除 <strong>{added}</strong> 家自建商场。
       </p>
       <p>
         {all

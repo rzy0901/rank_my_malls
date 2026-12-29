@@ -1,4 +1,5 @@
 import { logoData } from './logos'
+import { attachChart, chartData } from './chartFile'
 import { initial, swatch } from '../components/Badge'
 import { type Dimension, type PointMall, colors, tier } from './model'
 import { pack, type Label, type Pt } from './layout'
@@ -169,11 +170,14 @@ export async function snapshot(
   c.fillRect(0, 0, canvas.width, canvas.height)
   c.scale(ratio, ratio)
   c.translate(pad, pad)
+  let included = malls
   if (one) rank(c, s, malls, dims[0], images)
   else {
     if (!build) throw Error('图表尚未加载')
     const plot = build(s)
     const anchors = plot.anchors.filter((a) => a.x >= 0 && a.x <= s.w && a.y >= 0 && a.y <= s.h)
+    included = anchors.map((a) => a.mall)
+    if (!included.length) throw new Error('当前范围没有商场，请先复位。')
     const axisSize = three ? 36 : 49
     c.font = '900 ' + axisSize + 'px ' + family
     const ends = pack(
@@ -251,9 +255,10 @@ export async function snapshot(
     }
   }
   try {
-    return await new Promise<Blob>((resolve, reject) =>
+    const image = await new Promise<Blob>((resolve, reject) =>
       canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error('无法生成图片'))), 'image/png'),
     )
+    return attachChart(image, chartData(included, dims, count))
   } finally {
     // Release the high-resolution backing store promptly on mobile Safari.
     canvas.width = canvas.height = 1

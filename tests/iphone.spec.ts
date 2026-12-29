@@ -1,3 +1,4 @@
+import { crowded, aligned } from './locators'
 import { devices, expect, test, type Page } from '@playwright/test'
 
 test.use({
@@ -70,6 +71,8 @@ test('iPhone WebKit with notch, rotated screen, 3D controls, zoomed preview and 
     if (/\/assets\/icons-hk-.*\.json/.test(request.url())) iconRequests.push(request.url())
   })
   await p.goto('./')
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
+  await p.locator('[data-scope=all]').tap()
   await p.addStyleTag({
     content: `@media (orientation:portrait){.app{--safe-top:59px;--safe-bottom:34px}}
     @media (orientation:landscape){.app{--safe-left:59px;--safe-right:59px;--safe-bottom:21px}}`,
@@ -122,6 +125,8 @@ test('iPhone WebKit with notch, rotated screen, 3D controls, zoomed preview and 
 test('small iPhone can add a mall, find food and open directions from 1D', async ({ page: p }) => {
   await p.setViewportSize({ width: 375, height: 667 })
   await p.goto('./')
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
+  await p.locator('[data-scope=all]').tap()
   await checkScene(p)
   await p.locator('.head-actions .add').tap()
   await p.locator('dialog .field').first().fill('校园商场')
@@ -174,4 +179,22 @@ test('correct a personal mall address on iPhone without losing its pin, name or 
   await p.getByText('恢复添加时的评分').tap()
   await expect(p.locator('aside output').first()).toHaveText('0')
   await expect(p.locator('aside .place')).toContainText('香港西贡海旁街7号')
+})
+test('touch selection survives WebKit synthetic focus after the detail drawer repacks 100 labels', async ({
+  page: p,
+}) => {
+  await crowded(p)
+  for (const mode of ['2D', '3D']) {
+    await p.getByText(mode, { exact: true }).tap()
+    await expect(p.locator('svg.chart')).toHaveAttribute('data-plot', mode.toLowerCase())
+    const card = p.locator('[data-mall=hk_trend]')
+    await card.tap()
+    await expect(p.locator('aside h2')).toHaveText('屯门时代广场')
+    // The compatibility event happens after pointerup and a ResizeObserver pass.
+    await p.waitForTimeout(500)
+    await aligned(p, 'hk_trend')
+    await expect(p.locator('[data-leader]')).toHaveCount(1)
+    await p.locator('aside .icon').tap()
+    await expect(p.locator('[data-locator]')).toHaveCount(0)
+  }
 })

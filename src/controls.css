@@ -256,7 +256,7 @@ dialog:has(.guide) {
   line-height: 1.75;
   margin-bottom: 12px;
 }
-.lesson b {
+.lesson li > b {
   display: inline-flex;
   border-radius: 50%;
   background: #e6eeff;
@@ -268,7 +268,7 @@ dialog:has(.guide) {
   height: 22px;
   flex: none;
 }
-.lesson img {
+.lesson > img {
   width: 100%;
   height: auto;
   box-shadow: 0 3px 16px #1c304c12;

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 
 const open = async (p: Page) => {
   await p.goto('./')
+  await expect(p.locator('[data-mall]')).toHaveCount(28)
+  await p.locator('[data-scope=all]').click()
   await expect(p.locator('[data-mall]')).toHaveCount(100)
 }
 async function city(p: Page, idx: number) {
@@ -91,6 +93,8 @@ test('city reset confirms, backs up, isolates other cities, and global reset pre
   await p.locator('dialog .primary').click()
   await p.locator('aside .icon').click()
   await city(p, 1)
+  await p.locator('.versions button').first().click()
+  await p.locator('[data-scope=all]').click()
   await p.locator('[data-mall=sz_tanglang]').click()
   await p.locator('aside input').first().press('Home')
   await city(p, 0)
@@ -106,10 +110,11 @@ test('city reset confirms, backs up, isolates other cities, and global reset pre
   const m = await memory(p, 'memory')
   expect(Object.keys(m)).toEqual(['sz_tanglang'])
   expect(await memory(p, 'extra')).toEqual({})
-  expect(await memory(p, 'selection')).toEqual({})
+  expect((await memory(p, 'selection')).sz).toHaveLength(100)
+  expect((await memory(p, 'selection')).hk).toBeUndefined()
   expect(await memory(p, 'malls')).toEqual([])
   expect(await memory(p, 'dimensions')).toHaveLength(1)
-  await expect(p.locator('[data-mall=hk_east_point_city]')).toBeVisible()
+  await expect(p.locator('.empty')).toBeVisible()
   await p.locator('.reset-all').click()
   await p.getByRole('button', { name: '所有城市', exact: true }).click()
   await p.getByRole('button', { name: '确认重置所有城市' }).click()
@@ -134,6 +139,7 @@ test('map destinations match HK coordinates, SZ POIs and custom addresses in all
   expect((await destination('apple')).searchParams.get('ll')).toBe('22.316642,114.265225')
   expect((await destination('baidu')).searchParams.get('region')).toBe('香港')
   await city(p, 1)
+  await p.locator('[data-scope=all]').click()
   await p.getByText('1D', { exact: true }).click()
   await p.locator('.rank-row button').filter({ hasText: '塘朗城' }).click()
   expect((await destination('amap')).searchParams.get('poiid')).toBe('B0FFKTT2DP')

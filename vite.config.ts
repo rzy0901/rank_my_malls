@@ -1,4 +1,5 @@
 import { cityIcons } from './build/cityIcons'
+import { ocrAssets } from './build/ocrAssets'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -6,6 +7,7 @@ export default defineConfig({
   base: './',
   plugins: [
     cityIcons(),
+    ocrAssets(),
     react(),
     tailwindcss(),
     {

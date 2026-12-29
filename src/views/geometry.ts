@@ -138,6 +138,11 @@ export function position(plot: Plot, s: Space, pin?: string, offset?: Pt, active
   const inset = <T extends Pt>(p: T) => ({ ...p, x: p.x - 2, y: p.y - 2 })
   const items = labels.map(inset)
   const protectedArea = guards.map(inset)
+  const selected = active ? byId.get(active) : undefined
+  if (selected && !pin) {
+    const p = selected.raw ?? selected
+    protectedArea.push(inset({ x: p.x, y: p.y, w: 24, h: 24 }))
+  }
   // Keep the selected name legible when opening the drawer leaves very little room.
   const index = items.findIndex((l) => l.id === active)
   const focus: Label[] = []

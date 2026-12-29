@@ -21,6 +21,8 @@ import {
   X,
   FileJson,
   RotateCcw,
+  Upload,
+  ListPlus,
 } from 'lucide-react'
 import {
   cities,
@@ -39,28 +41,39 @@ import {
   reassign,
   stats,
   scores,
-  include,
+  mallGroups,
+  memoryIds,
+  withRoster,
+  type Scope,
   validOrder,
 } from './lib/model'
 import { save, load } from './lib/storage'
 import { submitSurvey, download } from './lib/survey'
 import { snapshot } from './lib/export'
+import { chartData, type ImportPlan } from './lib/chartFile'
 import { Board } from './views/Board'
 import { One } from './views/One'
 import type { PlotBuilder } from './views/geometry'
 import { Picker } from './components/Picker'
+import { ScopeBar } from './components/ScopeBar'
 import { ResetPanel } from './components/ResetPanel'
+import { Backup } from './components/Backup'
 import { ImagePreview } from './components/ImagePreview'
 import Guide from './components/Guide'
 import { Details, Dimensions, Modal, MallForm, Avatar } from './components/Dialogs'
 
 const defaults = base.map((d) => d.id)
-type Dialog = 'mall' | 'editMall' | 'dims' | 'help' | 'image' | 'pick' | 'reset' | null
+type Dialog = 'mall' | 'editMall' | 'dims' | 'help' | 'image' | 'pick' | 'copy' | 'reset' | 'import' | null
 export default function App() {
-  const [city, setCity] = useState(cities[0])
   const [initial] = useState(load)
   const [profile, setProfile] = useState(initial.data)
+  const [city, setCity] = useState(
+    () => cities.find((c) => memoryIds(initial.data, c.id).length) ?? cities[0],
+  )
   const [saved, setSaved] = useState(initial.saved)
+  // AI browsing is a scratch space. Only an edit or an explicit copy commits a personal roster.
+  const [views, setViews] = useState<Record<string, Scope | string[]>>({})
+  const [drafts, setDrafts] = useState<Mall[]>([])
   const [personal, personalize] = useState(
       () =>
         !!(
@@ -90,21 +103,33 @@ export default function App() {
   const capture = useRef<PlotBuilder | null>(null)
   const dims = useMemo(() => [...builtins, ...profile.dimensions], [profile.dimensions])
   const chosen = useMemo(() => axes.map((id) => dims.find((d) => d.id === id)!), [axes, dims])
+  const groups = useMemo(() => mallGroups(catalog.filter((m) => m.city === city.id)), [city])
   const all = useMemo(
-    () => [...catalog, ...profile.malls].filter((m) => m.city === city.id),
-    [city, profile.malls],
+    () => [
+      ...groups.all,
+      ...profile.malls.filter((m) => m.city === city.id),
+      ...drafts.filter((m) => m.city === city.id && !profile.malls.some((x) => x.id === m.id)),
+    ],
+    [city, groups, profile.malls, drafts],
+  )
+  const scope = views[city.id] ?? (groups.popular.length ? 'popular' : 'all')
+  const ai = useMemo(
+    () => (Array.isArray(scope) ? all.filter((m) => scope.includes(m.id)) : groups[scope]),
+    [scope, all, groups],
   )
   const selected = useMemo(() => {
-    const ids = profile.selection[city.id]
-    return ids ? all.filter((m) => ids.includes(m.id)) : all
-  }, [profile.selection, city.id, all])
+    const ids = new Set(memoryIds(profile, city.id))
+    return all.filter((m) => ids.has(m.id))
+  }, [profile, city.id, all])
+  const roster = personal ? selected : ai
+  const peek = !personal && !!active && !ai.some((m) => m.id === active) && all.find((m) => m.id === active)
   const malls = useMemo(
     () =>
-      (personal ? selected : all.filter((m) => !m.custom)).map((m) => ({
+      (peek ? [...roster, peek] : roster).map((m) => ({
         ...m,
         score: scores(m, profile, personal),
       })),
-    [all, selected, personal, profile],
+    [peek, roster, personal, profile],
   )
   const changed = useMemo(
     () =>
@@ -118,19 +143,24 @@ export default function App() {
     [personal, malls, dims],
   )
   const current = malls.find((m) => m.id === active)
-  const { percent, worst } = stats(selected, profile)
+  const { percent, worst } = stats(
+    personal ? selected : selected.filter((m) => ai.some((s) => s.id === m.id)),
+    profile,
+  )
   const results = menu === 'search' ? malls.filter((m) => matches(m, query)) : []
   const hiddenResults =
     menu === 'search' && query.trim()
       ? all.filter((m) => matches(m, query) && !malls.some((x) => x.id === m.id))
       : []
   const [newName, prefill] = useState('')
+  const [pendingIds, setPendingIds] = useState<string[]>()
   const toggle = (m: string) => open((v) => (m === v ? '' : m))
   function close() {
     show(null)
     prefill('')
     setImage(undefined)
     setError('')
+    setPendingIds(undefined)
   }
   useEffect(() => {
     if (profile !== initial.data) setSaved(save(profile))
@@ -153,18 +183,34 @@ export default function App() {
       document.removeEventListener('keydown', key)
     }
   }, [menu, active, dialog])
+  function remember(p: Profile, ids: string[], replace = false, additions: Mall[] = drafts) {
+    return withRoster(p, city.id, replace ? ids : [...memoryIds(p, city.id), ...ids], additions)
+  }
+  function startEditing(p: Profile, id?: string) {
+    const ids = !personal && !memoryIds(p, city.id).length ? ai.map((m) => m.id) : []
+    if (id) ids.push(id)
+    return remember({ ...p, order: axes }, ids)
+  }
   function editMall(m: Mall, s: Scores) {
     personalize(true)
-    setProfile((p) => edit(include({ ...p, order: axes }, m), m, s))
+    if (!personal && drafts.length) {
+      const used = new Set([...(!selected.length ? ai.map((x) => x.id) : []), m.id])
+      setDrafts((old) => old.filter((x) => !used.has(x.id)))
+    }
+    setProfile((p) => edit(startEditing(p, m.id), m, s))
   }
   function apply(p: Profile) {
     setProfile(p)
+    setDrafts((old) => old.filter((m) => !p.malls.some((x) => x.id === m.id)))
     personalize(true)
     close()
   }
   function resetProfile(everywhere: boolean) {
     apply(everywhere ? empty() : resetCity(profile, city.id))
+    setDrafts((old) => (everywhere ? [] : old.filter((m) => m.city !== city.id)))
+    setViews((old) => (everywhere ? {} : { ...old, [city.id]: 'popular' }))
     if (everywhere) {
+      personalize(false)
       setAxes(defaults)
       setCount(2)
     }
@@ -173,21 +219,36 @@ export default function App() {
     search('')
     refresh((g) => g + 1)
   }
-  function add(m: Mall) {
-    apply(include({ ...profile, malls: [...profile.malls, m] }, m))
-    locate(m.id)
+  function showAI(set: Scope | string[]) {
+    setViews((v) => ({ ...v, [city.id]: set }))
+    select('')
+    close()
+    search('')
+    open('')
+    refresh((g) => g + 1)
   }
-  function saveSelection(ids: string[]) {
-    const selection = { ...profile.selection, [city.id]: ids }
-    if (ids.length === all.length) delete selection[city.id]
-    apply({ ...profile, selection })
+  function saveSelection(ids: string[], toMemory = true) {
+    if (!toMemory) return showAI(ids)
+    apply(remember({ ...profile, order: axes }, ids, personal && dialog !== 'copy'))
     select('')
     refresh((g) => g + 1)
+  }
+  function add(m: Mall, rated = false) {
+    const fresh = !all.some((x) => x.id === m.id)
+    const ids = [...new Set([...(pendingIds ?? roster.map((x) => x.id)), m.id])]
+    if (!personal && !rated) {
+      if (fresh) setDrafts((old) => [...old, m])
+      showAI(ids)
+    } else {
+      const members = personal || !selected.length ? ids : [m.id]
+      apply(remember({ ...profile, order: axes }, members, personal, fresh ? [...drafts, m] : drafts))
+    }
+    locate(m.id)
   }
   function addDim(d: Dimension, slot: number) {
     if (slot + 1 > count) setCount(slot + 1)
     const order = reassign(axes, slot, d.id)
-    apply({ ...profile, order, dimensions: [...profile.dimensions, d] })
+    apply({ ...startEditing(profile), order, dimensions: [...profile.dimensions, d] })
     setAxes(order)
   }
   function removeDim(id: string) {
@@ -219,16 +280,15 @@ export default function App() {
     search('')
   }
   function choose(i: number, d: Dimension) {
-    if (!builtins.includes(d)) personalize(true)
     const order = reassign(axes, i, d.id)
-    if (personal || !builtins.includes(d)) setProfile((p) => ({ ...p, order }))
+    if (personal) setProfile((p) => ({ ...p, order }))
     setAxes(order)
     open('')
   }
   function version(v: boolean) {
     personalize(v)
     if (!v) {
-      if (current?.custom) select('')
+      if (!ai.some((m) => m.id === active)) select('')
       if (axes.some((id) => !builtins.some((d) => d.id === id))) setAxes(defaults)
     } else {
       if (!selected.some((m) => m.id === active)) select('')
@@ -244,15 +304,40 @@ export default function App() {
         setImage(new File([blob], city.name + '商场罗盘-' + count + 'D.png', { type: 'image/png' }))
         show('image')
       } else download(blob, city.name + '商场罗盘-' + count + 'D.png')
-    } catch {
-      setError('图片生成失败，请等待图表加载后重试。')
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message.startsWith('当前范围')
+          ? err.message
+          : '图片生成失败，请等待图表加载后重试。',
+      )
       show('image')
     } finally {
       wait(false)
     }
   }
   const json = () =>
-    submitSurvey({ ...profile, version: 1, city: city.id, exportedAt: new Date().toISOString(), axes })
+    submitSurvey({
+      ...profile,
+      version: 1,
+      city: city.id,
+      exportedAt: new Date().toISOString(),
+      axes,
+      chart:
+        !personal && malls.length && !cities.some((c) => memoryIds(profile, c.id).length)
+          ? chartData(malls, chosen, count)
+          : undefined,
+    })
+  function importPlan({ profile: p, city: where, mode }: ImportPlan) {
+    const to = cities.find((c) => c.id === where) ?? city
+    apply(p)
+    setCity(to)
+    if (validOrder(p.order, [...builtins, ...p.dimensions])) setAxes(p.order)
+    if (mode) setCount(mode)
+    if (!memoryIds(p, to.id).includes(active)) select('')
+    refresh((g) => g + 1)
+    search('')
+    open('')
+  }
   return (
     <main className={'app ' + (full ? 'full' : '')}>
       <header>
@@ -322,6 +407,15 @@ export default function App() {
           <button className="btn add" aria-label="添加商场" onClick={() => show('mall')}>
             <Plus />
             <span>添加商场</span>
+          </button>
+          <button
+            className="btn bring-in"
+            aria-label="导入图片或 JSON"
+            title="导入图片或 JSON"
+            onClick={() => show('import')}
+          >
+            <Upload />
+            <span>导入</span>
           </button>
           <button
             className="btn primary"
@@ -456,17 +550,27 @@ export default function App() {
             >
               <SlidersHorizontal />
             </button>
+            {!personal || !!selected.length ? (
+              <ScopeBar
+                groups={groups}
+                value={Array.isArray(scope) ? 'custom' : scope}
+                set={showAI}
+                personal={personal}
+                aiCount={ai.length}
+                fromAI={() => show('copy')}
+              />
+            ) : (
+              <div className="scope-bar" />
+            )}
             <button
-              className={'pick-btn btn ' + (selected.length !== all.length ? 'picking' : '')}
+              className={'pick-btn btn ' + (!personal && Array.isArray(scope) ? 'picking' : '')}
               aria-label="选择商场"
-              title="选择商场"
+              title={personal ? '编辑我的商场清单' : '自选 AI 图上的商场'}
               onClick={() => show('pick')}
             >
               <ListFilter />
-              <span>选择商场</span>
-              <b>
-                {selected.length}/{all.length}
-              </b>
+              <span>{personal ? '我的清单' : '自选'}</span>
+              {(personal || Array.isArray(scope)) && <b>{roster.length}</b>}
             </button>
             <div className={'dropdown finder ' + (menu === 'search' ? 'searching' : '')}>
               <div className="searchbox">
@@ -493,7 +597,12 @@ export default function App() {
                   onFocus={() => open('search')}
                   onClick={() => open('search')}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && results[0]) locate(results[0].id)
+                    if (e.nativeEvent.isComposing || e.key !== 'Enter') return
+                    if (results[0]) locate(results[0].id)
+                    else if (hiddenResults[0]) {
+                      if (personal) add(hiddenResults[0])
+                      else locate(hiddenResults[0].id)
+                    }
                   }}
                 />
                 {(query || menu === 'search') && (
@@ -522,15 +631,13 @@ export default function App() {
                     <button
                       key={m.id}
                       onClick={() => {
-                        apply(include(profile, m))
-                        locate(m.id)
+                        if (personal) add(m)
+                        else locate(m.id)
                       }}
                     >
                       <Avatar m={m} />
                       <b>{m.name_zh}</b>
-                      <span className="reveal">
-                        {selected.some((a) => a.id === m.id) ? '查看记忆版' : '加入记忆版'}
-                      </span>
+                      <span className="reveal">{personal ? '加入记忆版' : '临时查看'}</span>
                     </button>
                   ))}
                   {!results.length && !hiddenResults.length && (
@@ -551,19 +658,34 @@ export default function App() {
           {!malls.length ? (
             <div className="empty">
               <Store size={38} />
-              <h2>从去过的商场开始</h2>
-              <p>勾选已有商场，也可以添加自己的新发现。</p>
+              <h2>{personal ? '从去过的商场开始' : '选几家商场来比较'}</h2>
+              <p>
+                {personal
+                  ? '沿用当前 AI 图，或自己挑选几家。之后可以随时增减。'
+                  : '点击上面的热门、大商场或全部，或自己勾选。'}
+              </p>
               <div>
-                <button className="btn primary" onClick={() => show('pick')}>
+                {personal && !!ai.length && (
+                  <button className="btn primary" onClick={() => saveSelection(ai.map((m) => m.id))}>
+                    <ListPlus /> 从 AI 图加入 {ai.length} 家
+                  </button>
+                )}
+                <button
+                  className={'btn ' + (personal && ai.length ? '' : 'primary')}
+                  onClick={() => show('pick')}
+                >
                   打开商场清单
                 </button>
-                <button className="btn" onClick={() => show('mall')}>
-                  添加商场
-                </button>
+                {(!personal || !ai.length) && (
+                  <button className="btn" onClick={() => show('mall')}>
+                    添加商场
+                  </button>
+                )}
               </div>
             </div>
           ) : count === 1 ? (
             <One
+              key={city.id + generation}
               malls={malls}
               dim={chosen[0]}
               active={active}
@@ -594,8 +716,16 @@ export default function App() {
             close={() => select('')}
             edit={(s) => editMall(current, s)}
             editInfo={() => show('editMall')}
-            reset={() => apply(include(reset(profile, current.id), current))}
-            hide={() => saveSelection(selected.filter((m) => m.id !== current.id).map((m) => m.id))}
+            personal={personal}
+            peek={!!peek}
+            keep={() => add(current)}
+            reset={() => apply(reset(profile, current.id))}
+            hide={() =>
+              saveSelection(
+                roster.filter((m) => m.id !== current.id).map((m) => m.id),
+                personal,
+              )
+            }
             remove={() => {
               apply({
                 ...reset(profile, current.id),
@@ -613,8 +743,8 @@ export default function App() {
       <footer>
         <button className="metric count-pick" title="商场清单" onClick={() => show('pick')}>
           <Store />
-          <span>商场清单</span>
-          <b>{malls.length}</b>
+          <span>当前显示</span>
+          <b aria-live="polite">{malls.length}</b>
         </button>
         <div className="divider" />
         <button className="metric" title="查看共识度计算方式" onClick={() => show('help')}>
@@ -629,8 +759,8 @@ export default function App() {
           <b>{worst?.name_zh || '暂无'}</b>
         </button>
         <div className="save">
-          {saved ? <CheckCheck /> : <InfoIcon />}
-          {saved ? '已保存到本机' : '本机存储不可用'}
+          {saved ? personal && <CheckCheck /> : <InfoIcon />}
+          {saved ? (personal ? '已保存到本机' : 'AI 预览 · 调分后保存') : '本机存储不可用'}
         </div>
         <button
           className="icon json"
@@ -649,7 +779,9 @@ export default function App() {
               editMall: '修改名称与地址',
               dims: '管理维度',
               help: '操作指南',
-              pick: '选择商场 · ' + city.name,
+              pick: (personal ? '我的清单 · ' : '自选 AI 图 · ') + city.name,
+              copy: '从 AI 图加入 · ' + city.name,
+              import: '导入图片或 JSON',
               reset: '重置我的记忆版',
               image: '保存罗盘图片',
             }[dialog]
@@ -663,6 +795,8 @@ export default function App() {
               dims={dims}
               existing={all}
               original={dialog === 'editMall' ? current : undefined}
+              personal={personal}
+              pick={(m) => add(m)}
               submit={
                 dialog === 'mall'
                   ? add
@@ -687,25 +821,23 @@ export default function App() {
               target={target}
             />
           )}
-          {dialog === 'pick' && (
+          {(dialog === 'pick' || dialog === 'copy') && (
             <Picker
-              all={all}
+              target={dialog === 'copy' ? 'copy' : personal ? 'memory' : 'ai'}
+              all={dialog === 'copy' ? ai : all}
               profile={profile}
-              chosen={selected}
+              chosen={roster}
               save={saveSelection}
-              add={() => show('mall')}
+              add={(ids) => {
+                setPendingIds(ids)
+                show('mall')
+              }}
             />
           )}
+          {dialog === 'import' && <Backup profile={profile} apply={importPlan} city={city.id} />}
           {dialog === 'help' && (
             <>
-              <Guide
-                json={json}
-                profile={profile}
-                apply={(p) => {
-                  apply(p)
-                  if (validOrder(p.order, [...builtins, ...p.dimensions])) setAxes(p.order)
-                }}
-              />
+              <Guide json={json} profile={profile} apply={importPlan} city={city.id} />
             </>
           )}
           {dialog === 'image' && (error ? <p>{error}</p> : image && <ImagePreview file={image} />)}

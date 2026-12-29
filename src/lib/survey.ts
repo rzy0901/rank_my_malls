@@ -1,5 +1,12 @@
 import type { Profile } from './model'
-export type Survey = Profile & { version: 1; exportedAt: string; city: string; axes: string[] }
+import type { chartData } from './chartFile'
+export type Survey = Profile & {
+  version: 1
+  exportedAt: string
+  city: string
+  axes: string[]
+  chart?: ReturnType<typeof chartData>
+}
 export type SurveyWriter = (payload: Survey) => Promise<void>
 export function download(blob: Blob, filename: string) {
   const link = document.createElement('a')

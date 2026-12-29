@@ -1,4 +1,4 @@
-import { base, builtins, catalog, cities, validOrder, type Profile, type Scores } from './model'
+import { base, builtins, catalog, cities, validOrder, memoryIds, type Profile, type Scores } from './model'
 import type { Survey } from './survey'
 
 function check(ok: unknown): asserts ok {
@@ -100,10 +100,19 @@ export function mergeBackup(raw: string, current: Profile) {
   }
   for (const city of cities) {
     const ids = input.selection?.[city.id]
-    if (!Array.isArray(ids) || merged.selection[city.id]) continue
+    if (ids !== undefined) check(Array.isArray(ids))
     const valid = new Set([...catalog, ...merged.malls].filter((m) => m.city === city.id).map((m) => m.id))
-    merged.selection[city.id] = [...new Set(ids.filter((id) => valid.has(id)))]
-    added++
+    const before = memoryIds(current, city.id)
+    const incoming = ids ?? [
+      ...Object.keys(input.memory),
+      ...Object.keys(input.extra),
+      ...input.malls.map((m) => m.id),
+    ]
+    const combined = [...new Set([...before, ...incoming.filter((id) => valid.has(id))])]
+    if (combined.length > before.length || (ids && !current.selection[city.id])) {
+      merged.selection[city.id] = combined
+      added++
+    }
   }
   if (!merged.order.length && Array.isArray(input.order)) {
     const order = input.order.map((k) => keys.get(k) ?? k)

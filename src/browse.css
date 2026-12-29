@@ -1,0 +1,619 @@
+/* Quick presets change the AI canvas only. Keep the controls reachable in two rows on phones. */
+.chart[data-focused] [data-mall]:not([data-lit]) {
+  opacity: 0.47;
+}
+.chart[data-focused] [data-lit] {
+  filter: drop-shadow(0 2px 4px #2356ef34);
+}
+.chart[data-focused] [data-lit] [data-box] {
+  stroke-width: 2.2;
+}
+.scope-bar,
+.from-ai {
+  margin-left: auto;
+  flex: none;
+}
+.scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.scope-bar button,
+.from-ai {
+  color: #526079;
+  font-size: 13px;
+  height: 34px;
+  font-weight: 550;
+  padding: 0 10px;
+  gap: 5px;
+  border-radius: 9px;
+}
+.scope-bar button:hover,
+.from-ai:hover {
+  background: #f2f5fb;
+}
+.scope-bar small,
+.from-ai small {
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+.scope-bar button[aria-pressed='true'],
+.from-ai,
+.keep-mall,
+.pick-btn.picking {
+  background: #ecf2ff;
+  color: #2553de;
+}
+.scope-bar svg {
+  width: 15px;
+  height: 15px;
+}
+.scope-bar button[aria-pressed='true'] svg {
+  fill: #d1dfff;
+}
+.pick-btn {
+  margin-left: 0;
+}
+.scope-bar + .pick-btn,
+.from-ai + .pick-btn {
+  margin-left: -6px;
+}
+.pick-btn b {
+  font-variant-numeric: tabular-nums;
+}
+.suggestions {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.suggestions button {
+  border-radius: 8px;
+  background: #f4f7fc;
+  padding: 7px 10px;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.suggestions .avatar {
+  width: 23px;
+  height: 23px;
+  font-size: 12px;
+}
+.suggestions b {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.suggestions span {
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 12px;
+}
+.import-box {
+  color: #4b586f;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 4px 0;
+}
+.import-box .btn {
+  font-size: 14px;
+  min-height: 40px;
+}
+.import-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: #364562;
+}
+.import-status svg {
+  width: 17px;
+  height: 17px;
+  color: var(--blue);
+}
+.import-types {
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: #f5f7fb;
+  margin-top: 13px;
+  font-size: 12px;
+}
+.import-types p {
+  margin: 5px 0;
+}
+.import-types b {
+  display: inline-block;
+  min-width: 79px;
+  color: #252f42;
+}
+.review-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.review-info img {
+  width: 74px;
+  height: 76px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.review-info strong {
+  display: block;
+  color: #172038;
+  margin-bottom: 4px;
+}
+.review-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.review-fields {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+}
+.review-fields .field {
+  min-width: 0;
+  width: 100%;
+}
+.review-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(32dvh, 290px);
+  margin: 8px 0 14px;
+}
+.review-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border-bottom: 1px solid #edf0f6;
+  cursor: pointer;
+}
+.review-list input {
+  accent-color: var(--blue);
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.review-list b {
+  color: #192036;
+  font-weight: 600;
+}
+.review-list span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.review-list small {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.empty {
+  min-height: 0;
+  overflow: auto;
+}
+.empty div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.empty p {
+  font-size: 13px;
+}
+.keep-mall {
+  margin-bottom: 6px;
+  height: 32px;
+  border: none;
+  font-size: 13px;
+}
+@media (max-width: 1280px) {
+  .head-actions .add span,
+  .head-actions .bring-in span {
+    display: none;
+  }
+  .head-actions .add,
+  .head-actions .bring-in {
+    width: 36px;
+    padding: 0;
+  }
+}
+@media (min-width: 731px) and (max-width: 980px) {
+  .head-actions .btn.primary {
+    width: 36px;
+    padding: 0;
+  }
+  .head-actions .btn.primary span {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  header {
+    gap: 7px;
+    padding-inline: 11px;
+  }
+  .head-actions {
+    gap: 5px;
+  }
+  .head-actions .btn {
+    width: 32px;
+    height: 32px;
+  }
+  .helpbtn {
+    width: 24px;
+  }
+  .citybtn {
+    padding-inline: 2px;
+  }
+  .empty {
+    gap: 10px;
+  }
+  .empty .btn {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 379px) {
+  .head-actions {
+    gap: 4px;
+  }
+  .head-actions .btn {
+    width: 30px;
+    height: 31px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  h1 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .brand img {
+    display: none;
+  }
+  .head-actions .btn {
+    width: 29px;
+  }
+  .citybtn > svg:first-child {
+    display: none;
+  }
+}
+@container (max-width:1355px) {
+  .toolbar {
+    gap: 12px;
+    padding-inline: 15px;
+  }
+  .mode button {
+    padding: 0 10px;
+  }
+  .axisbtn {
+    padding: 0 8px;
+    gap: 7px;
+  }
+  .axisbtn em,
+  .mode-div {
+    display: none;
+  }
+  .settings {
+    margin-left: -5px;
+  }
+  .scope-bar button,
+  .from-ai {
+    padding-inline: 7px;
+  }
+  .searchbox {
+    width: clamp(118px, 13cqw, 176px);
+  }
+  .scope-bar + .pick-btn,
+  .from-ai + .pick-btn {
+    margin-left: 0;
+  }
+}
+@container (max-width:1125px) {
+  .toolbar {
+    gap: 7px;
+    padding-inline: 11px;
+  }
+  .mode button {
+    padding: 0 8px;
+  }
+  .mode button svg {
+    display: none;
+  }
+  .axisbtn {
+    gap: 5px;
+    padding: 0 7px;
+  }
+  .axisbtn b {
+    max-width: 61px;
+  }
+  .settings {
+    margin-left: 0;
+  }
+  .pick-btn {
+    padding: 0 8px;
+  }
+  .scope-bar button,
+  .from-ai {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .scope-bar {
+    gap: 1px;
+  }
+  .extend {
+    padding: 0 7px;
+    margin-left: 5px;
+  }
+  .axes .axis + .axis:not(:has(.swap)) {
+    margin-left: 5px;
+  }
+}
+@container (max-width:995px) {
+  .scope-bar small {
+    display: none;
+  }
+  .scope-bar svg {
+    display: none;
+  }
+}
+@container (max-width:930px) {
+  .searchbox {
+    width: 34px;
+  }
+  .pick-btn b {
+    display: inline;
+  }
+  .pick-btn svg {
+    display: none;
+  }
+  .swap {
+    width: 23px;
+    margin: 0;
+  }
+}
+@container (max-width:790px) {
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .mode {
+    order: 0;
+  }
+  .scope-bar,
+  .from-ai {
+    order: 1;
+  }
+  .scope-bar {
+    flex: auto;
+    justify-content: center;
+    gap: 3px;
+    margin-left: 0;
+  }
+  .scope-bar button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .scope-bar small,
+  .scope-bar svg {
+    display: block;
+  }
+  .from-ai {
+    margin-inline: auto;
+    font-size: 12px;
+  }
+  .finder {
+    order: 2;
+  }
+  .axes {
+    order: 3;
+    flex: 1 0 calc(100% - 158px);
+    min-width: 0;
+    max-width: none;
+    justify-content: flex-start;
+    margin: 0;
+    gap: 4px;
+    width: auto;
+  }
+  .axes .axis {
+    min-width: 0;
+    position: static;
+  }
+  .axes .axisbtn {
+    min-width: 0;
+  }
+  .axes .extend {
+    margin-left: 1px;
+    padding-inline: 7px;
+  }
+  .settings {
+    order: 4;
+    margin-left: 0;
+  }
+  .pick-btn {
+    order: 5;
+    padding-inline: 9px;
+    height: 31px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .pick-btn svg {
+    display: block;
+    width: 14px;
+  }
+  .pick-btn span {
+    display: inline;
+  }
+  .views {
+    top: 84px;
+  }
+  .axisoptions {
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@container (max-width:540px) {
+  .toolbar {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .scope-bar {
+    gap: 1px;
+  }
+  .scope-bar button {
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .scope-bar small {
+    font-size: 10.5px;
+  }
+  .axisbtn {
+    height: 31px;
+    font-size: 12px;
+  }
+  .axisbtn b {
+    max-width: 51px;
+  }
+  .axes .axis + .axis:not(:has(.swap)) {
+    margin-left: 0;
+  }
+  .axisbtn,
+  .toolbar:has(.axis:nth-child(3)) .axisbtn {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .settings,
+  .searchbox,
+  .searchbox .icon {
+    width: 27px;
+  }
+  .mode button {
+    padding-inline: 7px;
+  }
+  .finder.searching {
+    z-index: 3;
+  }
+}
+@container (max-width:385px) {
+  .scope-bar button {
+    padding-inline: 5px;
+  }
+  .pick-btn {
+    padding-inline: 7px;
+  }
+  .axisbtn,
+  .toolbar:has(.axis:nth-child(3)) .axisbtn {
+    padding-inline: 5px;
+  }
+  .axisbtn b {
+    max-width: 44px;
+  }
+  .axes .extend {
+    padding-inline: 5px;
+  }
+  .toolbar:has(.axis:nth-child(3)) .pick-btn svg {
+    display: none;
+  }
+}
+@container (max-width:360px) {
+  .scope-bar svg,
+  .pick-btn svg {
+    display: none;
+  }
+  .pick-btn b {
+    display: none;
+  }
+  .toolbar:has(.axis:nth-child(3)) .axisbtn {
+    padding-inline: 4px;
+  }
+  .toolbar:has(.axis:nth-child(3)) .axisbtn svg {
+    display: none;
+  }
+  .mode button {
+    padding-inline: 6px;
+  }
+}
+@container (max-width:327px) {
+  .scope-bar small {
+    display: none;
+  }
+  .toolbar {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .scope-bar button {
+    padding-inline: 7px;
+  }
+  .axes .axisbtn svg {
+    display: none;
+  }
+  .pick-btn {
+    padding-inline: 5px;
+  }
+  .axes {
+    flex-basis: calc(100% - 104px);
+  }
+  .from-ai {
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .toolbar {
+    padding-block: 4px;
+  }
+  .empty {
+    gap: 6px;
+    padding: 6px;
+  }
+  .empty > svg {
+    display: none;
+  }
+  .empty h2 {
+    font-size: 16px;
+  }
+  .empty .btn {
+    height: 31px;
+  }
+}
+/* Give selected points room when the phone's bottom sheet is open.
+   Axis controls stay available. Dismissing the sheet restores filters and camera presets. */
+@media (max-width: 730px) and (orientation: portrait) {
+  .app:has(.details) :is(.scope-bar, .from-ai, .pick-btn, .finder, .views, footer) {
+    display: none;
+  }
+  .app:has(.details) .toolbar,
+  .app:has(.details) .toolbar:has(.axis:nth-child(3)) {
+    padding-block: 5px;
+    flex-wrap: nowrap;
+  }
+  .app:has(.details) .toolbar .axes {
+    flex: 1;
+    justify-content: center;
+  }
+  .app:has(.details) .axisoptions {
+    top: 43px;
+  }
+  .app:has(.details) .toolbar .axisbtn svg {
+    display: none;
+  }
+  .app:has(.details) .details {
+    height: min(38dvh, 295px);
+  }
+}
+@media (max-width: 366px) and (orientation: portrait) {
+  .app:has(.details) .toolbar:has(.axis:nth-child(3)) .settings {
+    display: none;
+  }
+  .app:has(.details) .mode button {
+    padding-inline: 5px;
+  }
+}
