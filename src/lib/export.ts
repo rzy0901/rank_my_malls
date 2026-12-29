@@ -86,9 +86,10 @@ function icon(c: Ctx, m: PointMall, img: HTMLImageElement | undefined, x: number
 function rank(c: Ctx, s: Space, malls: PointMall[], dim: Dimension, images: Map<string, HTMLImageElement>) {
   const a = { x: 304, y: 84 },
     b = { x: s.w - 75, y: 84 }
+  const endpointWidth = (b.x - a.x - 22) / 2
   text(c, dim.name, 15, 57, 33, 258, ink, 800, 'left')
-  text(c, dim.low, a.x, 40, 32, 155, ink, 900, 'left')
-  text(c, dim.high, b.x, 40, 32, 155, ink, 900, 'right')
+  text(c, dim.low, a.x, 40, 32, endpointWidth, ink, 900, 'left')
+  text(c, dim.high, b.x, 40, 32, endpointWidth, ink, 900, 'right')
   line(c, a, b, ink, 4)
   arrow(c, a, b, 17)
   arrow(c, b, a, 17)

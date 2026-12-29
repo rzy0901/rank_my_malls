@@ -327,6 +327,9 @@ dialog:has(.guide) {
   white-space: nowrap;
   font-weight: 850;
 }
+.rank-head[data-dimension='food'] strong {
+  max-width: none;
+}
 .rank-axis {
   height: 2px;
   background: #161a20;
@@ -575,6 +578,13 @@ dialog:has(.guide) {
   .rank-head > div {
     font-size: 17px;
     gap: 8px;
+  }
+  .rank-head[data-dimension='food'] {
+    grid-template-columns: min(17cqw, 96px) minmax(0, 1fr) 38px;
+  }
+  .rank-head[data-dimension='food'] > div {
+    font-size: clamp(13px, 3.9cqw, 17px);
+    gap: 6px;
   }
   .rank-row .avatar {
     width: 22px;

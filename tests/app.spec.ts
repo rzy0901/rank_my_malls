@@ -96,17 +96,19 @@ test('2D all ordered axes and implicit swaps in both cities', async ({ page: p }
       [1, '体量', 'chill', 'big'],
       [1, '舒适度', 'big', 'chill'],
       [1, '消费', 'big', 'rich'],
-      [0, '美食', '选择多', 'rich'],
-      [1, '美食', 'rich', '选择多'],
-      [0, '舒适度', 'chill', '选择多'],
-      [0, '美食', '选择多', 'chill'],
-      [1, '体量', '选择多', 'big'],
-      [1, '美食', 'big', '选择多'],
+      [0, '美食', 'many options', 'rich'],
+      [1, '美食', 'rich', 'many options'],
+      [0, '舒适度', 'chill', 'many options'],
+      [0, '美食', 'many options', 'chill'],
+      [1, '体量', 'many options', 'big'],
+      [1, '美食', 'big', 'many options'],
       [1, '消费', 'big', 'rich'],
     ] as const) {
       await axis(p, i, name)
       await expect(p.locator('[data-axis=axis1]')).toHaveText(x)
       await expect(p.locator('[data-axis=axis2]')).toHaveText(y)
+      if (x === 'many options') await expect(p.locator('[data-axis=axis0]')).toHaveText('few options')
+      if (y === 'many options') await expect(p.locator('[data-axis=axis3]')).toHaveText('few options')
       await layout(p)
     }
     await p.locator('.swap').click()

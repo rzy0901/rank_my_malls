@@ -27,7 +27,7 @@ export function One({
   }, [dim])
   return (
     <div className="rank">
-      <div className="rank-head">
+      <div className="rank-head" data-dimension={dim.id}>
         <b>{dim.name}</b>
         <div>
           <strong>{dim.low}</strong>

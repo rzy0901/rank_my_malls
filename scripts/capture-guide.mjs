@@ -162,7 +162,7 @@ try {
     async ({ p, tap, L, drag }) => {
       await tap('.mode button:first-child')
       await tap('.axisbtn')
-      await tap(L('.axisoptions button').nth(2))
+      await tap(L('.axisoptions button').filter({ hasText: '美食' }))
       const box = await L('.rank-row input').first().boundingBox()
       await drag('', -95, 0, 12, [box.x + box.width - 9, box.y + box.height / 2])
       await tap(L('.extend').first())

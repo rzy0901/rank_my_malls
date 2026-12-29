@@ -42,6 +42,8 @@ test('the fourth dimension swaps onto each axis, persists independently and reve
   await setAxis(p, 2, '美食')
   await expect(p.locator('.axisbtn').nth(1)).toContainText('舒适度')
   await expect(p.locator('.axisbtn').nth(2)).toContainText('美食')
+  await expect(p.locator('[data-axis="4"]')).toHaveText('few options')
+  await expect(p.locator('[data-axis="5"]')).toHaveText('many options')
   await node.click()
   await expect(score).toHaveValue('0')
   await p.getByText('恢复该商场 AI 默认值').click()

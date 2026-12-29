@@ -138,6 +138,13 @@ test('small iPhone can add a mall, find food and open directions from 1D', async
   await p.locator('.axisbtn').tap()
   await p.locator('.axisoptions b').getByText('美食', { exact: true }).tap()
   await expect(p.locator('.rank-head')).toContainText('美食')
+  await expect(p.locator('.rank-head strong')).toHaveText(['few options', 'many options'])
+  await expect(p.locator('.rank-head span')).toBeInViewport({ ratio: 1 })
+  expect(
+    await p
+      .locator('.rank-head strong')
+      .evaluateAll((labels) => labels.every((label) => label.scrollWidth <= label.clientWidth)),
+  ).toBe(true)
   const row = p.locator('.rank-row button').filter({ hasText: '校园商场' })
   await row.tap()
   await expect(p.locator('.place')).toContainText('香港西贡')

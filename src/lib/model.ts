@@ -34,7 +34,10 @@ export const base: Dimension[] = [
   { id: 'rich', name: '消费', low: 'cheap', high: 'rich' },
   { id: 'chill', name: '舒适度', low: 'chaotic', high: 'chill' },
 ]
-export const builtins: Dimension[] = [...base, { id: 'food', name: '美食', low: '选择少', high: '选择多' }]
+export const builtins: Dimension[] = [
+  ...base,
+  { id: 'food', name: '美食', low: 'few options', high: 'many options' },
+]
 export function matches(m: Mall, value: string) {
   const normalize = (s: string) => s.toLowerCase().replace(/[\s·-]/g, '')
   return normalize(
@@ -162,7 +165,7 @@ export const tiers: Record<string, string[]> = {
   big: ['迷你', '适中', '大型'],
   rich: ['亲民', '适中', '高端'],
   chill: ['拥挤', '适中', '松弛'],
-  food: ['选择少', '适中', '选择多'],
+  food: ['few', 'some', 'many'],
 }
 export const colors = ['#ff7665', '#f8b537', '#25bf94']
 export const tier = (s: number) => (s < 34 ? 0 : s < 67 ? 1 : 2)
