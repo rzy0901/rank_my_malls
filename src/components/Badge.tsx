@@ -2,31 +2,7 @@ import { memo, useEffect, useState } from 'react'
 import { type Dimension, type Mall, type PointMall, colors, tier } from '../lib/model'
 import { wordSize, measure, type Space, cardSize } from '../views/geometry'
 import type { Label } from '../lib/layout'
-const cache = new Map<string, Promise<string>>()
-export function logoData(url: string) {
-  if (!cache.has(url))
-    cache.set(
-      url,
-      fetch(import.meta.env.BASE_URL + url.replace(/^\//, ''))
-        .then(async (r) => {
-          if (!r.ok) throw Error('Missing PNG')
-          const blob = await r.blob()
-          return new Promise<string>((resolve, reject) => {
-            const reader = new FileReader()
-            reader.onload = () => {
-              const image = new Image()
-              image.onload = () => resolve(image.src)
-              image.onerror = reject
-              image.src = String(reader.result)
-            }
-            reader.onerror = reject
-            reader.readAsDataURL(blob)
-          })
-        })
-        .catch(() => ''),
-    )
-  return cache.get(url)!
-}
+import { logoData } from '../lib/logos'
 export function useLogo(mall: Mall) {
   const [src, set] = useState('')
   useEffect(() => {

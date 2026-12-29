@@ -52,10 +52,10 @@ import { Picker } from './components/Picker'
 import { ResetPanel } from './components/ResetPanel'
 import { ImagePreview } from './components/ImagePreview'
 import Guide from './components/Guide'
-import { Details, Dimensions, Modal, AddMall, Avatar } from './components/Dialogs'
+import { Details, Dimensions, Modal, MallForm, Avatar } from './components/Dialogs'
 
 const defaults = base.map((d) => d.id)
-type Dialog = 'mall' | 'dims' | 'help' | 'image' | 'pick' | 'reset' | null
+type Dialog = 'mall' | 'editMall' | 'dims' | 'help' | 'image' | 'pick' | 'reset' | null
 export default function App() {
   const [city, setCity] = useState(cities[0])
   const [initial] = useState(load)
@@ -593,6 +593,7 @@ export default function App() {
             dims={dims}
             close={() => select('')}
             edit={(s) => editMall(current, s)}
+            editInfo={() => show('editMall')}
             reset={() => apply(include(reset(profile, current.id), current))}
             hide={() => saveSelection(selected.filter((m) => m.id !== current.id).map((m) => m.id))}
             remove={() => {
@@ -645,6 +646,7 @@ export default function App() {
           title={
             {
               mall: '添加商场 · ' + city.name,
+              editMall: '修改名称与地址',
               dims: '管理维度',
               help: '操作指南',
               pick: '选择商场 · ' + city.name,
@@ -654,8 +656,23 @@ export default function App() {
           }
           close={close}
         >
-          {dialog === 'mall' && (
-            <AddMall city={city.id} initialName={newName} dims={dims} existing={all} add={add} />
+          {(dialog === 'mall' || (dialog === 'editMall' && current?.custom)) && (
+            <MallForm
+              city={city.id}
+              initialName={newName}
+              dims={dims}
+              existing={all}
+              original={dialog === 'editMall' ? current : undefined}
+              submit={
+                dialog === 'mall'
+                  ? add
+                  : (updated) =>
+                      apply({
+                        ...profile,
+                        malls: profile.malls.map((m) => (m.id === updated.id ? updated : m)),
+                      })
+              }
+            />
           )}
           {dialog === 'reset' && (
             <ResetPanel city={city} profile={profile} backup={json} reset={resetProfile} cancel={close} />

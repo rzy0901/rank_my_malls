@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
-import { X, RotateCcw, Trash2, Plus, Download, Info, Sparkles, Check, EyeOff } from 'lucide-react'
+import { X, RotateCcw, Trash2, Plus, Download, Info, Sparkles, Check, EyeOff, Pencil } from 'lucide-react'
 import { type Dimension, type Mall, type PointMall, type Scores, builtins, uid } from '../lib/model'
 import { MapLinks } from './MapLinks'
 import { useLogo, swatch, initial } from './Badge'
@@ -91,6 +91,7 @@ export function Details({
   dims,
   close,
   edit,
+  editInfo,
   reset,
   hide,
   remove,
@@ -99,6 +100,7 @@ export function Details({
   dims: Dimension[]
   close: () => void
   edit: (s: Scores) => void
+  editInfo: () => void
   reset: () => void
   hide: () => void
   remove: () => void
@@ -118,7 +120,12 @@ export function Details({
           <X />
         </button>
       </div>
-      <MapLinks mall={m} />
+      <MapLinks key={m.name_zh + '|' + m.address + '|' + m.district} mall={m} />
+      {m.custom && (
+        <button className="btn w-full" onClick={editInfo}>
+          <Pencil /> 修改名称与地址
+        </button>
+      )}
       {!m.custom && (
         <div className="note">
           <b>
@@ -156,40 +163,43 @@ export function Details({
     </aside>
   )
 }
-export function AddMall({
+export function MallForm({
   city,
   initialName,
   dims,
   existing,
-  add,
+  original,
+  submit,
 }: {
   city: string
   initialName: string
   dims: Dimension[]
   existing: Mall[]
-  add: (m: Mall) => void
+  original?: Mall
+  submit: (m: Mall) => void
 }) {
-  const [name, setName] = useState(initialName),
-    [english, setEn] = useState(''),
-    [address, setAddress] = useState(''),
-    [district, setDistrict] = useState('')
+  const [name, setName] = useState(original?.name_zh ?? initialName),
+    [english, setEn] = useState(original?.name_en ?? ''),
+    [address, setAddress] = useState(original?.address ?? ''),
+    [district, setDistrict] = useState(original?.district ?? '')
   const [score, set] = useState<Scores>(() => Object.fromEntries(dims.map((d) => [d.id, 50])))
-  const exists = existing.some((m) => m.name_zh.toLowerCase() === name.trim().toLowerCase())
+  const exists = existing.some(
+    (m) => m.id !== original?.id && m.name_zh.toLowerCase() === name.trim().toLowerCase(),
+  )
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault()
         if (exists || !name.trim()) return
-        const id = uid(city + '_local')
-        add({
-          id,
+        submit({
+          id: original?.id ?? uid(city + '_local'),
           city,
           name_zh: name.trim(),
           name_en: english.trim(),
           district: district.trim(),
           address: address.trim(),
           logo_url: '',
-          ai_default: score,
+          ai_default: original?.ai_default ?? score,
           ai_note: '',
           updated_at: new Date().toISOString().slice(0, 10),
           custom: true,
@@ -199,7 +209,7 @@ export function AddMall({
       <label>
         商场名称
         <input
-          autoFocus
+          autoFocus={!original}
           className="field"
           placeholder="例如：邻里中心"
           required
@@ -241,15 +251,21 @@ export function AddMall({
           onChange={(e) => setAddress(e.target.value)}
         />
       </label>
-      <div className="sliders">
-        {dims.map((d) => (
-          <Slider key={d.id} dim={d} value={score[d.id]} set={(v) => set({ ...score, [d.id]: v })} />
-        ))}
-      </div>
-      <p className="fine">仅加入本机记忆版。自动使用英文首字母或中文首字作头像。</p>
+      {!original && (
+        <div className="sliders">
+          {dims.map((d) => (
+            <Slider key={d.id} dim={d} value={score[d.id]} set={(v) => set({ ...score, [d.id]: v })} />
+          ))}
+        </div>
+      )}
+      <p className="fine">
+        {original
+          ? '保存后地图链接会更新，现有评分和初始评分都会保留。'
+          : '仅加入本机记忆版。自动使用英文首字母或中文首字作头像。'}
+      </p>
       <button className="btn primary w-full" disabled={exists || !name.trim()}>
-        <Plus />
-        添加商场
+        {original ? <Check /> : <Plus />}
+        {original ? '保存修改' : '添加商场'}
       </button>
     </form>
   )

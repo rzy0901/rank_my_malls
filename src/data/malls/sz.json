@@ -691,7 +691,8 @@
     "name_en": "Vanke Mall Cloud City",
     "district": "南山·留仙洞",
     "region": "南山",
-    "address": "南山区打石一路万科云城",
+    "address": "南山区打石二路1号万科云城",
+    "aliases": ["万科云城", "打石一路", "西丽万科里"],
     "campus": "南科大周边",
     "logo_url": "/logos/sz/cloud_vanke.png",
     "ai_default": {
@@ -710,7 +711,7 @@
     "name_en": "Fangda City",
     "district": "南山·龙珠",
     "region": "南山",
-    "address": "南山区龙珠四路方大城",
+    "address": "南山区龙珠四路2号",
     "logo_url": "/logos/sz/fangda.png",
     "ai_default": {
       "big": 41,
@@ -889,7 +890,9 @@
     "name_en": "Hongshan 6979",
     "district": "龙华·红山",
     "region": "龙华",
-    "address": "龙华区红木街红山站旁",
+    "address": "龙华区民宝路与民繁路交会处西侧",
+    "amapId": "B0LKPBYYM4",
+    "aliases": ["红山6979商业中心", "红山站"],
     "logo_url": "/logos/sz/hongshan.png",
     "ai_default": {
       "big": 92,
@@ -950,6 +953,7 @@
     "district": "龙华·民治",
     "region": "龙华",
     "address": "龙华区民治大道795号",
+    "aliases": ["绿景佐阾香颂购物中心", "绿景香颂"],
     "logo_url": "/logos/sz/zuoling.png",
     "ai_default": {
       "big": 0,
@@ -1278,6 +1282,7 @@
     "district": "福田·华强北",
     "region": "福田",
     "address": "福田区华发北路23号",
+    "aliases": ["明通数码城", "明通美妆"],
     "logo_url": "/logos/sz/mingtong.png",
     "ai_default": {
       "big": 11,
@@ -1415,6 +1420,8 @@
     "district": "宝安·新安",
     "region": "宝安",
     "address": "宝安区宝民一路256号",
+    "amapId": "B0FFMDR781",
+    "aliases": ["深圳宝安福城万达广场", "万达广场宝安店"],
     "logo_url": "/logos/sz/baoan_wanda.png",
     "ai_default": {
       "big": 71,
@@ -1626,6 +1633,7 @@
     "district": "南山·桂湾",
     "region": "南山",
     "address": "南山区梦海大道5033号",
+    "aliases": ["卓悦INTOWN前海", "卓越前海壹号"],
     "logo_url": "/logos/sz/qianhai_intown.png",
     "ai_default": {
       "big": 25,
@@ -1682,6 +1690,7 @@
     "district": "龙岗·布吉",
     "region": "龙岗",
     "address": "龙岗区龙岗大道1号",
+    "aliases": ["佳兆业广场布吉店"],
     "logo_url": "/logos/sz/kaisa_buji.png",
     "ai_default": {
       "big": 30,
@@ -1779,6 +1788,7 @@
     "district": "龙华·福城",
     "region": "龙华",
     "address": "龙华区福城街道福水路3号",
+    "aliases": ["丰盛大地购物中心", "丰盛懿园"],
     "logo_url": "/logos/sz/guanlan.png",
     "ai_default": {
       "big": 10,
@@ -1834,7 +1844,8 @@
     "name_en": "Linheng Central Plaza",
     "district": "龙岗·横岗",
     "region": "龙岗",
-    "address": "龙岗区横岗埔厦路8号",
+    "address": "龙岗区横岗街道龙岗大道2999号",
+    "aliases": ["iCITY麟恒中心广场", "埔厦路"],
     "logo_url": "/logos/sz/hin.png",
     "ai_default": {
       "big": 42,

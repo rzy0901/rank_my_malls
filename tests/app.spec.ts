@@ -261,6 +261,7 @@ test('transfer JSON between browsers, reject invalid data and preserve local rec
   }
 })
 test('missing and invalid PNGs display a bilingual badge', async ({ page: p }) => {
+  await p.route('**/assets/icons-hk-*.json', (r) => r.fulfill({ status: 503 }))
   await p.route('**/logos/hk/festival_walk.png', (r) => r.fulfill({ status: 404 }))
   await p.route('**/logos/hk/elements.png', (r) => r.fulfill({ contentType: 'image/png', body: 'bad' }))
   await start(p)

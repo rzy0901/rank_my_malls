@@ -7,7 +7,11 @@ function link(base: string, params: Record<string, string>) {
 }
 export function mapLinks(m: Mall) {
   const city = cities.find((c) => c.id === m.city)?.name ?? m.city
-  const street = m.address || m.district.replaceAll('·', ' ')
+  const district = m.district.replaceAll('·', ' ').trim()
+  const street =
+    m.custom && district && m.address && !m.address.includes(district) && !m.address.startsWith(city)
+      ? district + m.address
+      : m.address || district
   const address = street.startsWith(city) ? street : city + street
   const query = address + ' ' + m.name_zh
   const keyword = m.custom && street ? street + ' ' + m.name_zh : m.name_zh

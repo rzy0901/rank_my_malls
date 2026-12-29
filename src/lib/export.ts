@@ -1,4 +1,5 @@
-import { initial, logoData, swatch } from '../components/Badge'
+import { logoData } from './logos'
+import { initial, swatch } from '../components/Badge'
 import { type Dimension, type PointMall, colors, tier } from './model'
 import { pack, type Label, type Pt } from './layout'
 import type { PlotBuilder, Space } from '../views/geometry'
