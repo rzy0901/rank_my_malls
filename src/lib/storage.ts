@@ -9,6 +9,8 @@ export function load() {
       const v = JSON.parse(raw)
       if (v && typeof v === 'object' && Array.isArray(data[key]) === Array.isArray(v)) data[key] = v
     }
+    // Keep pre-existing user scores separate from the new built-in food estimates.
+    for (const dim of data.dimensions) if (dim.name === '美食') dim.name = '我的美食'
     return { data, saved: true }
   } catch {
     return { data, saved: false }

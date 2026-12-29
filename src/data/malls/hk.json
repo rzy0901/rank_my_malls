@@ -5,11 +5,19 @@
     "name_zh": "又一城",
     "name_en": "Festival Walk",
     "district": "九龙塘",
+    "region": "九龙",
+    "address": "九龙塘达之路80号",
+    "location": {
+      "lat": 22.337046,
+      "lon": 114.174875
+    },
+    "featured": true,
     "logo_url": "/logos/hk/festival_walk.png",
     "ai_default": {
-      "big": 67,
-      "rich": 70,
-      "chill": 74
+      "big": 76,
+      "rich": 90,
+      "chill": 87,
+      "food": 76
     },
     "ai_note": "穿过玻璃天幕下的长扶梯，最后总会停在冰场边看两眼。",
     "updated_at": "2026-12-29"
@@ -20,11 +28,19 @@
     "name_zh": "海港城",
     "name_en": "Harbour City",
     "district": "尖沙咀",
+    "region": "九龙",
+    "address": "尖沙咀广东道3至27号",
+    "location": {
+      "lat": 22.295035,
+      "lon": 114.16716
+    },
+    "featured": true,
     "logo_url": "/logos/hk/harbour_city.png",
     "ai_default": {
       "big": 100,
-      "rich": 85,
-      "chill": 33
+      "rich": 96,
+      "chill": 22,
+      "food": 100
     },
     "ai_note": "从码头走到广东道，买没买到东西另说，今天的步数够了。",
     "updated_at": "2026-12-29"
@@ -35,11 +51,23 @@
     "name_zh": "圆方",
     "name_en": "Elements",
     "district": "西九龙",
+    "region": "九龙",
+    "address": "西九龙柯士甸道西1号",
+    "location": {
+      "lat": 22.304056,
+      "lon": 114.16157
+    },
+    "featured": true,
+    "aliases": [
+      "ELEMENTS圆方",
+      "圓方"
+    ],
     "logo_url": "/logos/hk/elements.png",
     "ai_default": {
-      "big": 74,
-      "rich": 93,
-      "chill": 85
+      "big": 83,
+      "rich": 98,
+      "chill": 95,
+      "food": 69
     },
     "ai_note": "金木水火土分区慢慢绕，连等高铁都能等出度假感。",
     "updated_at": "2026-12-29"
@@ -50,11 +78,24 @@
     "name_zh": "国际金融中心",
     "name_en": "ifc mall",
     "district": "中环",
+    "region": "港岛",
+    "address": "中环金融街8号",
+    "location": {
+      "lat": 22.284749,
+      "lon": 114.15802
+    },
+    "featured": true,
+    "aliases": [
+      "国金中心",
+      "中环ifc",
+      "國際金融中心商場(香港站)"
+    ],
     "logo_url": "/logos/hk/ifc.png",
     "ai_default": {
-      "big": 59,
-      "rich": 96,
-      "chill": 59
+      "big": 70,
+      "rich": 99,
+      "chill": 67,
+      "food": 79
     },
     "ai_note": "午休时和西装大军抢电梯，上到露台又是另一种生活。",
     "updated_at": "2026-12-29"
@@ -65,11 +106,23 @@
     "name_zh": "K11 MUSEA",
     "name_en": "K11 Musea",
     "district": "尖沙咀",
+    "region": "九龙",
+    "address": "尖沙咀梳士巴利道18号",
+    "location": {
+      "lat": 22.294277,
+      "lon": 114.174778
+    },
+    "featured": true,
+    "aliases": [
+      "K11人文购物艺术馆",
+      "K11人文購物藝術館"
+    ],
     "logo_url": "/logos/hk/k11_musea.png",
     "ai_default": {
-      "big": 52,
-      "rich": 81,
-      "chill": 52
+      "big": 62,
+      "rich": 95,
+      "chill": 55,
+      "food": 93
     },
     "ai_note": "中庭抬头看金球，低头看价签，两个都很震撼。",
     "updated_at": "2026-12-29"
@@ -80,11 +133,22 @@
     "name_zh": "AIRSIDE",
     "name_en": "Airside",
     "district": "启德",
+    "region": "九龙",
+    "address": "启德协调道2号",
+    "location": {
+      "lat": 22.330922,
+      "lon": 114.198055
+    },
+    "featured": true,
+    "aliases": [
+      "Airside"
+    ],
     "logo_url": "/logos/hk/airside.png",
     "ai_default": {
-      "big": 70,
-      "rich": 59,
-      "chill": 93
+      "big": 80,
+      "rich": 81,
+      "chill": 97,
+      "food": 90
     },
     "ai_note": "天光、绿植和大台阶，逛累了也有地方把节奏调慢。",
     "updated_at": "2026-12-29"
@@ -95,11 +159,19 @@
     "name_zh": "朗豪坊",
     "name_en": "Langham Place",
     "district": "旺角",
+    "region": "九龙",
+    "address": "旺角亚皆老街8号",
+    "location": {
+      "lat": 22.318379,
+      "lon": 114.168527
+    },
+    "featured": true,
     "logo_url": "/logos/hk/langham_place.png",
     "ai_default": {
-      "big": 44,
-      "rich": 44,
-      "chill": 19
+      "big": 54,
+      "rich": 62,
+      "chill": 7,
+      "food": 85
     },
     "ai_note": "通天梯一口气送上高层，螺旋小店再让你慢慢绕下来。",
     "updated_at": "2026-12-29"
@@ -110,11 +182,22 @@
     "name_zh": "赤柱广场",
     "name_en": "Stanley Plaza",
     "district": "赤柱",
+    "region": "港岛",
+    "address": "赤柱佳美道23号",
+    "location": {
+      "lat": 22.218877,
+      "lon": 114.209783
+    },
+    "featured": true,
+    "aliases": [
+      "赤柱廣場"
+    ],
     "logo_url": "/logos/hk/stanley_plaza.png",
     "ai_default": {
-      "big": 15,
-      "rich": 48,
-      "chill": 100
+      "big": 10,
+      "rich": 68,
+      "chill": 100,
+      "food": 33
     },
     "ai_note": "体量不靠楼层取胜，吹着海风坐半天才是正经玩法。",
     "updated_at": "2026-12-29"
@@ -125,11 +208,22 @@
     "name_zh": "西九龙中心",
     "name_en": "Dragon Centre",
     "district": "深水埗",
+    "region": "九龙",
+    "address": "深水埗钦州街37号",
+    "location": {
+      "lat": 22.331202,
+      "lon": 114.159878
+    },
+    "featured": true,
+    "aliases": [
+      "西九龍中心"
+    ],
     "logo_url": "/logos/hk/dragon_centre.png",
     "ai_default": {
-      "big": 48,
-      "rich": 4,
-      "chill": 26
+      "big": 58,
+      "rich": 1,
+      "chill": 11,
+      "food": 66
     },
     "ai_note": "天台飞龙是回忆，苹果商场的小格铺才是钱包的快乐。",
     "updated_at": "2026-12-29"
@@ -140,11 +234,22 @@
     "name_zh": "置地广场",
     "name_en": "Landmark",
     "district": "中环",
+    "region": "港岛",
+    "address": "中环皇后大道中15号",
+    "location": {
+      "lat": 22.281145,
+      "lon": 114.157807
+    },
+    "featured": true,
+    "aliases": [
+      "置地廣場"
+    ],
     "logo_url": "/logos/hk/landmark.png",
     "ai_default": {
-      "big": 33,
+      "big": 40,
       "rich": 100,
-      "chill": 89
+      "chill": 96,
+      "food": 54
     },
     "ai_note": "橱窗间距很从容，价格和工资的间距更从容。",
     "updated_at": "2026-12-29"
@@ -155,11 +260,22 @@
     "name_zh": "太古广场",
     "name_en": "Pacific Place",
     "district": "金钟",
+    "region": "港岛",
+    "address": "金钟金钟道88号",
+    "location": {
+      "lat": 22.277299,
+      "lon": 114.165425
+    },
+    "featured": true,
+    "aliases": [
+      "太古廣場"
+    ],
     "logo_url": "/logos/hk/pacific_place.png",
     "ai_default": {
-      "big": 63,
-      "rich": 89,
-      "chill": 96
+      "big": 74,
+      "rich": 97,
+      "chill": 99,
+      "food": 73
     },
     "ai_note": "弧形木饰和柔光把脚步放慢，顺路上香港公园刚刚好。",
     "updated_at": "2026-12-29"
@@ -170,11 +286,22 @@
     "name_zh": "希慎广场",
     "name_en": "Hysan Place",
     "district": "铜锣湾",
+    "region": "港岛",
+    "address": "铜锣湾轩尼诗道500号",
+    "location": {
+      "lat": 22.279792,
+      "lon": 114.183822
+    },
+    "featured": true,
+    "aliases": [
+      "希慎廣場"
+    ],
     "logo_url": "/logos/hk/hysan_place.png",
     "ai_default": {
-      "big": 37,
-      "rich": 63,
-      "chill": 41
+      "big": 46,
+      "rich": 86,
+      "chill": 35,
+      "food": 82
     },
     "ai_note": "楼层叠得高，穿过逛街人潮才找到安静翻书的角落。",
     "updated_at": "2026-12-29"
@@ -185,11 +312,22 @@
     "name_zh": "时代广场",
     "name_en": "Times Square",
     "district": "铜锣湾",
+    "region": "港岛",
+    "address": "铜锣湾勿地臣街1号",
+    "location": {
+      "lat": 22.278293,
+      "lon": 114.182114
+    },
+    "featured": true,
+    "aliases": [
+      "時代廣場"
+    ],
     "logo_url": "/logos/hk/times_square.png",
     "ai_default": {
-      "big": 78,
-      "rich": 74,
-      "chill": 30
+      "big": 86,
+      "rich": 93,
+      "chill": 16,
+      "food": 84
     },
     "ai_note": "大屏幕下总有人等人，进了中庭还得再找一次方向。",
     "updated_at": "2026-12-29"
@@ -200,11 +338,22 @@
     "name_zh": "新城市广场",
     "name_en": "New Town Plaza",
     "district": "沙田",
+    "region": "新界",
+    "address": "沙田沙田正街18-19号",
+    "location": {
+      "lat": 22.381503,
+      "lon": 114.188265
+    },
+    "featured": true,
+    "aliases": [
+      "新城市廣場"
+    ],
     "logo_url": "/logos/hk/new_town_plaza.png",
     "ai_default": {
-      "big": 93,
-      "rich": 37,
-      "chill": 7
+      "big": 97,
+      "rich": 51,
+      "chill": 2,
+      "food": 99
     },
     "ai_note": "从车站一路连到各期商场，周末像全沙田都约在这里。",
     "updated_at": "2026-12-29"
@@ -215,11 +364,23 @@
     "name_zh": "创纪之城五期",
     "name_en": "apm",
     "district": "观塘",
+    "region": "九龙",
+    "address": "观塘观塘道418号",
+    "location": {
+      "lat": 22.312367,
+      "lon": 114.225188
+    },
+    "featured": true,
+    "aliases": [
+      "观塘apm",
+      "apm創紀之城5期"
+    ],
     "logo_url": "/logos/hk/apm.png",
     "ai_default": {
-      "big": 41,
-      "rich": 33,
-      "chill": 15
+      "big": 51,
+      "rich": 43,
+      "chill": 5,
+      "food": 86
     },
     "ai_note": "放工和晚饭的人流无缝衔接，越夜越有精神。",
     "updated_at": "2026-12-29"
@@ -230,11 +391,22 @@
     "name_zh": "荷里活广场",
     "name_en": "Plaza Hollywood",
     "district": "钻石山",
+    "region": "九龙",
+    "address": "钻石山龙蟠街3号",
+    "location": {
+      "lat": 22.34081,
+      "lon": 114.201784
+    },
+    "featured": true,
+    "aliases": [
+      "荷里活廣場"
+    ],
     "logo_url": "/logos/hk/plaza_hollywood.png",
     "ai_default": {
-      "big": 56,
-      "rich": 22,
-      "chill": 56
+      "big": 65,
+      "rich": 25,
+      "chill": 64,
+      "food": 47
     },
     "ai_note": "圆形中庭好认路，吃完饭顺手把日用品也买齐。",
     "updated_at": "2026-12-29"
@@ -245,11 +417,19 @@
     "name_zh": "太古城中心",
     "name_en": "Cityplaza",
     "district": "太古",
+    "region": "港岛",
+    "address": "太古太古城道18号",
+    "location": {
+      "lat": 22.28591,
+      "lon": 114.216805
+    },
+    "featured": true,
     "logo_url": "/logos/hk/cityplaza.png",
     "ai_default": {
-      "big": 85,
-      "rich": 56,
-      "chill": 67
+      "big": 90,
+      "rich": 78,
+      "chill": 79,
+      "food": 91
     },
     "ai_note": "围着冰场从家品逛到时装，家庭周末一站解决。",
     "updated_at": "2026-12-29"
@@ -260,11 +440,19 @@
     "name_zh": "MegaBox",
     "name_en": "MegaBox",
     "district": "九龙湾",
+    "region": "九龙",
+    "address": "九龙湾宏照道38号",
+    "location": {
+      "lat": 22.320111,
+      "lon": 114.20804
+    },
+    "featured": true,
     "logo_url": "/logos/hk/mega_box.png",
     "ai_default": {
-      "big": 89,
-      "rich": 19,
-      "chill": 44
+      "big": 95,
+      "rich": 21,
+      "chill": 38,
+      "food": 56
     },
     "ai_note": "远看是红盒子，进去才知道光找家具就能走几层。",
     "updated_at": "2026-12-29"
@@ -275,11 +463,22 @@
     "name_zh": "屯门市广场",
     "name_en": "tmtplaza",
     "district": "屯门",
+    "region": "新界",
+    "address": "屯门屯盛街1号",
+    "location": {
+      "lat": 22.392939,
+      "lon": 113.977079
+    },
+    "featured": true,
+    "aliases": [
+      "屯门广场"
+    ],
     "logo_url": "/logos/hk/tmtplaza.png",
     "ai_default": {
-      "big": 96,
-      "rich": 26,
-      "chill": 22
+      "big": 99,
+      "rich": 31,
+      "chill": 9,
+      "food": 89
     },
     "ai_note": "从这头的餐厅走到那头的超市，差点忘了最初来买什么。",
     "updated_at": "2026-12-29"
@@ -290,11 +489,23 @@
     "name_zh": "高登电脑中心",
     "name_en": "Golden Computer Arcade",
     "district": "深水埗",
+    "region": "九龙",
+    "address": "深水埗福华街146至152号",
+    "location": {
+      "lat": 22.332412,
+      "lon": 114.161868
+    },
+    "featured": true,
+    "aliases": [
+      "高登",
+      "高登電腦中心"
+    ],
     "logo_url": "/logos/hk/golden.png",
     "ai_default": {
-      "big": 4,
-      "rich": 11,
-      "chill": 0
+      "big": 1,
+      "rich": 7,
+      "chill": 0,
+      "food": 0
     },
     "ai_note": "过道窄得要收起背包，配件密度却让装机党狂喜。",
     "updated_at": "2026-12-29"
@@ -305,11 +516,19 @@
     "name_zh": "信和中心",
     "name_en": "Sino Centre",
     "district": "旺角",
+    "region": "九龙",
+    "address": "旺角弥敦道582-592号",
+    "location": {
+      "lat": 22.316113,
+      "lon": 114.170284
+    },
+    "featured": true,
     "logo_url": "/logos/hk/sino_centre.png",
     "ai_default": {
       "big": 0,
       "rich": 15,
-      "chill": 11
+      "chill": 4,
+      "food": 1
     },
     "ai_note": "小小一层塞满漫画和周边，转过弯就遇到下一个坑。",
     "updated_at": "2026-12-29"
@@ -320,11 +539,22 @@
     "name_zh": "国际广场",
     "name_en": "iSQUARE",
     "district": "尖沙咀",
+    "region": "九龙",
+    "address": "尖沙咀弥敦道63号",
+    "location": {
+      "lat": 22.297049,
+      "lon": 114.171847
+    },
+    "featured": true,
+    "aliases": [
+      "國際廣場"
+    ],
     "logo_url": "/logos/hk/isquare.png",
     "ai_default": {
-      "big": 30,
-      "rich": 41,
-      "chill": 37
+      "big": 34,
+      "rich": 58,
+      "chill": 29,
+      "food": 71
     },
     "ai_note": "地铁一出就能钻进来，等升降机是上楼吃饭的前菜。",
     "updated_at": "2026-12-29"
@@ -335,11 +565,19 @@
     "name_zh": "名店坊",
     "name_en": "Fashion Walk",
     "district": "铜锣湾",
+    "region": "港岛",
+    "address": "铜锣湾记利佐治街",
+    "location": {
+      "lat": 22.28213,
+      "lon": 114.185908
+    },
+    "featured": true,
     "logo_url": "/logos/hk/fashion_walk.png",
     "ai_default": {
-      "big": 11,
-      "rich": 78,
-      "chill": 70
+      "big": 6,
+      "rich": 94,
+      "chill": 84,
+      "food": 41
     },
     "ai_note": "沿街看潮牌比逛楼层更自在，下雨时就要拼走位。",
     "updated_at": "2026-12-29"
@@ -350,11 +588,22 @@
     "name_zh": "元创方",
     "name_en": "PMQ",
     "district": "中环",
+    "region": "港岛",
+    "address": "中环鸭巴甸街35号",
+    "location": {
+      "lat": 22.283375,
+      "lon": 114.151849
+    },
+    "featured": true,
+    "aliases": [
+      "元創方"
+    ],
     "logo_url": "/logos/hk/pmq.png",
     "ai_default": {
-      "big": 7,
-      "rich": 52,
-      "chill": 81
+      "big": 3,
+      "rich": 74,
+      "chill": 93,
+      "food": 7
     },
     "ai_note": "旧宿舍里逐间探设计小店，走廊上也值得发一会儿呆。",
     "updated_at": "2026-12-29"
@@ -365,11 +614,19 @@
     "name_zh": "置富第一城",
     "name_en": "Fortune City One",
     "district": "沙田",
+    "region": "新界",
+    "address": "沙田银城街1号",
+    "location": {
+      "lat": 22.386378,
+      "lon": 114.203326
+    },
+    "featured": true,
     "logo_url": "/logos/hk/fortune.png",
     "ai_default": {
-      "big": 26,
-      "rich": 7,
-      "chill": 63
+      "big": 29,
+      "rich": 2,
+      "chill": 72,
+      "food": 42
     },
     "ai_note": "街坊买菜喝茶的日常路线，没什么打卡队伍。",
     "updated_at": "2026-12-29"
@@ -380,11 +637,22 @@
     "name_zh": "葵涌广场",
     "name_en": "Kwai Chung Plaza",
     "district": "葵芳",
+    "region": "新界",
+    "address": "葵芳葵富路7-11号",
+    "location": {
+      "lat": 22.358134,
+      "lon": 114.127642
+    },
+    "featured": true,
+    "aliases": [
+      "葵涌廣場"
+    ],
     "logo_url": "/logos/hk/kwai_chung.png",
     "ai_default": {
-      "big": 19,
+      "big": 17,
       "rich": 0,
-      "chill": 4
+      "chill": 1,
+      "food": 94
     },
     "ai_note": "小吃和小铺挤满通道，想停下点单得先靠边。",
     "updated_at": "2026-12-29"
@@ -395,11 +663,22 @@
     "name_zh": "奥海城",
     "name_en": "Olympian City",
     "district": "大角咀",
+    "region": "九龙",
+    "address": "大角咀海庭道18号",
+    "location": {
+      "lat": 22.320266,
+      "lon": 114.157773
+    },
+    "featured": true,
+    "aliases": [
+      "奧海城"
+    ],
     "logo_url": "/logos/hk/olympian.png",
     "ai_default": {
-      "big": 81,
-      "rich": 30,
-      "chill": 78
+      "big": 87,
+      "rich": 37,
+      "chill": 90,
+      "food": 92
     },
     "ai_note": "几期靠天桥串联，推着婴儿车逛也能保持好心情。",
     "updated_at": "2026-12-29"
@@ -410,13 +689,1830 @@
     "name_zh": "山顶广场",
     "name_en": "Peak Galleria",
     "district": "山顶",
+    "region": "港岛",
+    "address": "山顶山顶道118号",
+    "location": {
+      "lat": 22.270533,
+      "lon": 114.149794
+    },
+    "featured": true,
+    "aliases": [
+      "山頂廣場"
+    ],
     "logo_url": "/logos/hk/the_peak.png",
     "ai_default": {
-      "big": 22,
-      "rich": 67,
-      "chill": 48
+      "big": 23,
+      "rich": 89,
+      "chill": 47,
+      "food": 46
     },
     "ai_note": "山景给足了情绪价值，旅行团到站时得错峰看景。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_east_point_city",
+    "city": "hk",
+    "name_zh": "东港城",
+    "name_en": "East Point City",
+    "district": "坑口",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "坑口重华路8号",
+    "location": {
+      "lat": 22.316642,
+      "lon": 114.265225
+    },
+    "aliases": [
+      "将军澳东港城",
+      "EPC",
+      "東港城商場",
+      "東港城",
+      "将军澳"
+    ],
+    "logo_url": "/logos/hk/east_point_city.png",
+    "ai_default": {
+      "big": 53,
+      "rich": 59,
+      "chill": 61,
+      "food": 59
+    },
+    "ai_note": "下了科大小巴先上天桥，聚餐、补货和吹冷气一次搞定。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lane",
+    "city": "hk",
+    "name_zh": "连理街",
+    "name_en": "The Lane",
+    "district": "坑口",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "坑口培成路15号",
+    "location": {
+      "lat": 22.315538,
+      "lon": 114.264682
+    },
+    "aliases": [
+      "連理街"
+    ],
+    "logo_url": "/logos/hk/lane.png",
+    "ai_default": {
+      "big": 13,
+      "rich": 48,
+      "chill": 19,
+      "food": 8
+    },
+    "ai_note": "出站那几步路的含金量，赶回学校时买个面包就懂了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tko_gateway",
+    "city": "hk",
+    "name_zh": "厚德商场",
+    "name_en": "TKO Gateway",
+    "district": "坑口",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "坑口宝宁路厚德邨",
+    "location": {
+      "lat": 22.317222,
+      "lon": 114.264209
+    },
+    "aliases": [
+      "TKO Gateway厚德商场",
+      "厚德商場"
+    ],
+    "logo_url": "/logos/hk/tko_gateway.png",
+    "ai_default": {
+      "big": 35,
+      "rich": 16,
+      "chill": 10,
+      "food": 31
+    },
+    "ai_note": "楼上找平价饭，楼下逛街市，宿舍开伙的实用派。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_nan_fung",
+    "city": "hk",
+    "name_zh": "南丰广场",
+    "name_en": "Nan Fung Plaza",
+    "district": "坑口",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "坑口培成路8号",
+    "location": {
+      "lat": 22.314464,
+      "lon": 114.263876
+    },
+    "aliases": [
+      "南豐廣場"
+    ],
+    "logo_url": "/logos/hk/nan_fung.png",
+    "ai_default": {
+      "big": 32,
+      "rich": 23,
+      "chill": 58,
+      "food": 22
+    },
+    "ai_note": "沿着天桥多走一段，小店和街坊饭堂比大牌更有存在感。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_maritime_bay",
+    "city": "hk",
+    "name_zh": "海悦豪园商场",
+    "name_en": "Maritime Bay",
+    "district": "坑口",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "坑口培成路18号",
+    "location": {
+      "lat": 22.31487,
+      "lon": 114.265603
+    },
+    "aliases": [
+      "海悅豪園購物商場"
+    ],
+    "logo_url": "/logos/hk/maritime_bay.png",
+    "ai_default": {
+      "big": 2,
+      "rich": 18,
+      "chill": 80,
+      "food": 4
+    },
+    "ai_note": "只想买点吃的就回宿舍，这种几分钟逛完的商场最合适。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_metro_city",
+    "city": "hk",
+    "name_zh": "新都城中心",
+    "name_en": "MCP",
+    "district": "宝琳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "宝琳欣景路8号",
+    "location": {
+      "lat": 22.323236,
+      "lon": 114.258193
+    },
+    "aliases": [
+      "宝琳新都城",
+      "MCP Central",
+      "新都城中心二期"
+    ],
+    "logo_url": "/logos/hk/metro_city.png",
+    "ai_default": {
+      "big": 96,
+      "rich": 63,
+      "chill": 12,
+      "food": 98
+    },
+    "ai_note": "几期连着逛，买完生活用品总要再确认一下自己在哪一期。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_po_lam",
+    "city": "hk",
+    "name_zh": "宝林商场",
+    "name_en": "Po Lam Shopping Centre",
+    "district": "宝琳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "宝琳宝林邨",
+    "location": {
+      "lat": 22.325251,
+      "lon": 114.25604
+    },
+    "aliases": [
+      "寶林商場"
+    ],
+    "logo_url": "/logos/hk/po_lam.png",
+    "ai_default": {
+      "big": 16,
+      "rich": 3,
+      "chill": 44,
+      "food": 5
+    },
+    "ai_note": "路过街坊小铺顺便吃饭，每一步都很有生活气。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_popcorn",
+    "city": "hk",
+    "name_zh": "PopCorn",
+    "name_en": "PopCorn",
+    "district": "将军澳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳唐贤街9号",
+    "location": {
+      "lat": 22.307892,
+      "lon": 114.259669
+    },
+    "aliases": [
+      "将军澳PopCorn",
+      "PopCorn 1"
+    ],
+    "logo_url": "/logos/hk/popcorn.png",
+    "ai_default": {
+      "big": 61,
+      "rich": 77,
+      "chill": 18,
+      "food": 74
+    },
+    "ai_note": "一出闸就是餐厅和电影院，约朋友最难的是挑哪个出口。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tko_plaza",
+    "city": "hk",
+    "name_zh": "将军澳广场",
+    "name_en": "TKO Plaza",
+    "district": "将军澳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳唐德街1号",
+    "location": {
+      "lat": 22.308947,
+      "lon": 114.262562
+    },
+    "aliases": [
+      "將軍澳廣場"
+    ],
+    "logo_url": "/logos/hk/tko_plaza.png",
+    "ai_default": {
+      "big": 66,
+      "rich": 47,
+      "chill": 54,
+      "food": 49
+    },
+    "ai_note": "逛百货顺手买菜，购物袋常比出门前预想的多一倍。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_park_central",
+    "city": "hk",
+    "name_zh": "将军澳中心",
+    "name_en": "Park Central",
+    "district": "将军澳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳唐德街9号",
+    "location": {
+      "lat": 22.307108,
+      "lon": 114.257039
+    },
+    "aliases": [
+      "將軍澳中心"
+    ],
+    "logo_url": "/logos/hk/park_central.png",
+    "ai_default": {
+      "big": 72,
+      "rich": 61,
+      "chill": 68,
+      "food": 64
+    },
+    "ai_note": "桥连着桥，晒不到太阳也能散出一整天的步数。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_wings",
+    "city": "hk",
+    "name_zh": "天晋汇",
+    "name_en": "The Wings",
+    "district": "将军澳南",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳南唐俊街12号",
+    "location": {
+      "lat": 22.306609,
+      "lon": 114.260843
+    },
+    "aliases": [
+      "天晉滙"
+    ],
+    "logo_url": "/logos/hk/wings.png",
+    "ai_default": {
+      "big": 27,
+      "rich": 87,
+      "chill": 91,
+      "food": 37
+    },
+    "ai_note": "沿着屋苑底商慢慢选餐厅，适合不想扎进车站人流的晚上。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_monterey",
+    "city": "hk",
+    "name_zh": "MONTEREY Place",
+    "name_en": "Monterey Place",
+    "district": "将军澳南",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳南唐俊街23号",
+    "location": {
+      "lat": 22.302246,
+      "lon": 114.262703
+    },
+    "aliases": [
+      "Monterey"
+    ],
+    "logo_url": "/logos/hk/monterey.png",
+    "ai_default": {
+      "big": 7,
+      "rich": 91,
+      "chill": 98,
+      "food": 15
+    },
+    "ai_note": "海边散步接一杯咖啡，商场更像长廊上的休息站。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lohas",
+    "city": "hk",
+    "name_zh": "康城商场",
+    "name_en": "The LOHAS",
+    "district": "日出康城",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "日出康城康城路1号",
+    "location": {
+      "lat": 22.294503,
+      "lon": 114.270608
+    },
+    "aliases": [
+      "The LOHAS康城",
+      "The LOHAS 康城",
+      "康城商場"
+    ],
+    "logo_url": "/logos/hk/lohas.png",
+    "ai_default": {
+      "big": 75,
+      "rich": 73,
+      "chill": 86,
+      "food": 61
+    },
+    "ai_note": "冰场旁边看人练习，一家大小能把整个下午安排满。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sheung_tak",
+    "city": "hk",
+    "name_zh": "尚德商场",
+    "name_en": "TKO Spot",
+    "district": "将军澳",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "将军澳唐明街2号",
+    "location": {
+      "lat": 22.311035,
+      "lon": 114.258836
+    },
+    "aliases": [
+      "尚德广场"
+    ],
+    "logo_url": "/logos/hk/sheung_tak.png",
+    "ai_default": {
+      "big": 30,
+      "rich": 10,
+      "chill": 31,
+      "food": 11
+    },
+    "ai_note": "士多、快餐和社区服务扎堆，街坊办事不用绕远路。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_choi_ming",
+    "city": "hk",
+    "name_zh": "彩明商场",
+    "name_en": "Choi Ming Shopping Centre",
+    "district": "调景岭",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "调景岭彩明街1号",
+    "location": {
+      "lat": 22.306857,
+      "lon": 114.252399
+    },
+    "aliases": [
+      "彩明商場"
+    ],
+    "logo_url": "/logos/hk/choi_ming.png",
+    "ai_default": {
+      "big": 22,
+      "rich": 13,
+      "chill": 41,
+      "food": 16
+    },
+    "ai_note": "上楼吃饭下楼买菜，逛完还有力气赶地铁。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_metro_town",
+    "city": "hk",
+    "name_zh": "都会駅",
+    "name_en": "Metro Town",
+    "district": "调景岭",
+    "region": "新界",
+    "campus": "港科大周边",
+    "address": "调景岭景岭路8号",
+    "location": {
+      "lat": 22.304672,
+      "lon": 114.251971
+    },
+    "aliases": [
+      "都會駅"
+    ],
+    "logo_url": "/logos/hk/metro_town.png",
+    "ai_default": {
+      "big": 20,
+      "rich": 49,
+      "chill": 82,
+      "food": 10
+    },
+    "ai_note": "转车间隙吃点东西就能走，路线短到不用研究楼层图。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_telford",
+    "city": "hk",
+    "name_zh": "德福广场",
+    "name_en": "Telford Plaza",
+    "district": "九龙湾",
+    "region": "九龙",
+    "address": "九龙湾伟业街33号",
+    "location": {
+      "lat": 22.321509,
+      "lon": 114.213146
+    },
+    "aliases": [
+      "德福廣場"
+    ],
+    "logo_url": "/logos/hk/telford.png",
+    "ai_default": {
+      "big": 94,
+      "rich": 76,
+      "chill": 30,
+      "food": 96
+    },
+    "ai_note": "从地铁走到二期，明明只想吃饭却经过了半条购物街。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_amoy",
+    "city": "hk",
+    "name_zh": "淘大商场",
+    "name_en": "Amoy Plaza",
+    "district": "九龙湾",
+    "region": "九龙",
+    "address": "九龙湾牛头角道77号",
+    "location": {
+      "lat": 22.324091,
+      "lon": 114.216428
+    },
+    "aliases": [
+      "淘大商場"
+    ],
+    "logo_url": "/logos/hk/amoy.png",
+    "ai_default": {
+      "big": 57,
+      "rich": 26,
+      "chill": 15,
+      "food": 87
+    },
+    "ai_note": "拐角密集小店多，找吃的比找同行的朋友容易。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_laguna",
+    "city": "hk",
+    "name_zh": "丽港城商场",
+    "name_en": "Laguna Plaza",
+    "district": "蓝田",
+    "region": "九龙",
+    "address": "蓝田茶果岭道88号",
+    "location": {
+      "lat": 22.306903,
+      "lon": 114.22804
+    },
+    "aliases": [
+      "麗港城商場"
+    ],
+    "logo_url": "/logos/hk/laguna.png",
+    "ai_default": {
+      "big": 39,
+      "rich": 39,
+      "chill": 73,
+      "food": 25
+    },
+    "ai_note": "社区客在熟门熟路地买东西，外来人也很快能摸清方向。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_kai_tin",
+    "city": "hk",
+    "name_zh": "启田商场",
+    "name_en": "Kai Tin Shopping Centre",
+    "district": "蓝田",
+    "region": "九龙",
+    "address": "蓝田启田道50号",
+    "location": {
+      "lat": 22.30867,
+      "lon": 114.234941
+    },
+    "aliases": [
+      "啓田商場"
+    ],
+    "logo_url": "/logos/hk/kai_tin.png",
+    "ai_default": {
+      "big": 44,
+      "rich": 20,
+      "chill": 36,
+      "food": 36
+    },
+    "ai_note": "日常用品和街坊口味都管够，晚饭前最能感到社区脉搏。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_domain",
+    "city": "hk",
+    "name_zh": "大本型",
+    "name_en": "Domain",
+    "district": "油塘",
+    "region": "九龙",
+    "address": "油塘高超道38号",
+    "location": {
+      "lat": 22.296225,
+      "lon": 114.238623
+    },
+    "logo_url": "/logos/hk/domain.png",
+    "ai_default": {
+      "big": 71,
+      "rich": 36,
+      "chill": 83,
+      "food": 53
+    },
+    "ai_note": "地铁出来一路逛，亲子客不少，走道倒还留得宽。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lei_yue_mun",
+    "city": "hk",
+    "name_zh": "鲤鱼门广场",
+    "name_en": "Lei Yue Mun Plaza",
+    "district": "油塘",
+    "region": "九龙",
+    "address": "油塘鲤鱼门道80号",
+    "location": {
+      "lat": 22.297137,
+      "lon": 114.239167
+    },
+    "aliases": [
+      "鯉魚門廣場"
+    ],
+    "logo_url": "/logos/hk/lei_yue_mun.png",
+    "ai_default": {
+      "big": 28,
+      "rich": 9,
+      "chill": 25,
+      "food": 29
+    },
+    "ai_note": "买点水果再吃碗面，属于附近居民的日常中转站。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_moko",
+    "city": "hk",
+    "name_zh": "新世纪广场",
+    "name_en": "MOKO",
+    "district": "旺角东",
+    "region": "九龙",
+    "address": "旺角东太子道西193号",
+    "location": {
+      "lat": 22.323364,
+      "lon": 114.172536
+    },
+    "aliases": [
+      "旺角东MOKO",
+      "新世紀廣場"
+    ],
+    "logo_url": "/logos/hk/moko.png",
+    "ai_default": {
+      "big": 88,
+      "rich": 83,
+      "chill": 43,
+      "food": 83
+    },
+    "ai_note": "火车站上盖的家庭聚会据点，周末找位需要一点耐性。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_the_one",
+    "city": "hk",
+    "name_zh": "The ONE",
+    "name_en": "The ONE",
+    "district": "尖沙咀",
+    "region": "九龙",
+    "address": "尖沙咀弥敦道100号",
+    "location": {
+      "lat": 22.299822,
+      "lon": 114.172566
+    },
+    "aliases": [
+      "The One"
+    ],
+    "logo_url": "/logos/hk/the_one.png",
+    "ai_default": {
+      "big": 49,
+      "rich": 85,
+      "chill": 27,
+      "food": 57
+    },
+    "ai_note": "餐厅藏在高楼层，找吃的过程中电梯比双腿更忙。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_miraplace",
+    "city": "hk",
+    "name_zh": "美丽华广场",
+    "name_en": "Mira Place",
+    "district": "尖沙咀",
+    "region": "九龙",
+    "address": "尖沙咀弥敦道132号",
+    "location": {
+      "lat": 22.300671,
+      "lon": 114.172187
+    },
+    "aliases": [
+      "美丽华商场",
+      "美麗華廣場一期"
+    ],
+    "logo_url": "/logos/hk/miraplace.png",
+    "ai_default": {
+      "big": 68,
+      "rich": 88,
+      "chill": 59,
+      "food": 78
+    },
+    "ai_note": "弥敦道逛累了进来躲一会儿，很容易再逛一栋。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lok_fu",
+    "city": "hk",
+    "name_zh": "乐富广场",
+    "name_en": "Lok Fu Place",
+    "district": "乐富",
+    "region": "九龙",
+    "address": "乐富联合道198号",
+    "location": {
+      "lat": 22.337407,
+      "lon": 114.187455
+    },
+    "aliases": [
+      "樂富廣場"
+    ],
+    "logo_url": "/logos/hk/lok_fu.png",
+    "ai_default": {
+      "big": 78,
+      "rich": 29,
+      "chill": 81,
+      "food": 55
+    },
+    "ai_note": "街市、百货和户外空间凑在一块，买菜也能顺便遛娃。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_wts",
+    "city": "hk",
+    "name_zh": "黄大仙中心",
+    "name_en": "Temple Mall",
+    "district": "黄大仙",
+    "region": "九龙",
+    "address": "黄大仙龙翔道136号",
+    "location": {
+      "lat": 22.342129,
+      "lon": 114.191824
+    },
+    "aliases": [
+      "黃大仙中心北館"
+    ],
+    "logo_url": "/logos/hk/wts.png",
+    "ai_default": {
+      "big": 60,
+      "rich": 38,
+      "chill": 37,
+      "food": 52
+    },
+    "ai_note": "拜完神来吃饭和街坊买餸的人流，在这里正好碰上。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_island_beverley",
+    "city": "hk",
+    "name_zh": "金百利商场",
+    "name_en": "Island Beverley",
+    "district": "铜锣湾",
+    "region": "港岛",
+    "address": "铜锣湾记利佐治街1号",
+    "location": {
+      "lat": 22.280514,
+      "lon": 114.18487
+    },
+    "aliases": [
+      "金百利"
+    ],
+    "logo_url": "/logos/hk/island_beverley.png",
+    "ai_default": {
+      "big": 4,
+      "rich": 67,
+      "chill": 13,
+      "food": 2
+    },
+    "ai_note": "一间间小店挨着逛，店主的选款比商场导览更重要。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sogo",
+    "city": "hk",
+    "name_zh": "崇光百货",
+    "name_en": "SOGO",
+    "district": "铜锣湾",
+    "region": "港岛",
+    "address": "铜锣湾轩尼诗道555号",
+    "location": {
+      "lat": 22.280315,
+      "lon": 114.184462
+    },
+    "aliases": [
+      "铜锣湾SOGO",
+      "铜锣湾崇光",
+      "崇光百貨-銅鑼灣"
+    ],
+    "logo_url": "/logos/hk/sogo.png",
+    "ai_default": {
+      "big": 81,
+      "rich": 92,
+      "chill": 3,
+      "food": 20
+    },
+    "ai_note": "化妆品柜台和限时折扣一联手，扶梯口就开始排队。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_citygate",
+    "city": "hk",
+    "name_zh": "东荟城名店仓",
+    "name_en": "Citygate Outlets",
+    "district": "东涌",
+    "region": "新界",
+    "address": "东涌达东路18号",
+    "location": {
+      "lat": 22.289914,
+      "lon": 113.939915
+    },
+    "logo_url": "/logos/hk/citygate.png",
+    "ai_default": {
+      "big": 93,
+      "rich": 80,
+      "chill": 21,
+      "food": 60
+    },
+    "ai_note": "行李箱跟折扣牌一样常见，进店之前先算一下行李额度。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_maritime_square",
+    "city": "hk",
+    "name_zh": "青衣城",
+    "name_en": "Maritime Square",
+    "district": "青衣",
+    "region": "新界",
+    "address": "青衣青敬路33号",
+    "location": {
+      "lat": 22.36005,
+      "lon": 114.106952
+    },
+    "logo_url": "/logos/hk/maritime_square.png",
+    "ai_default": {
+      "big": 77,
+      "rich": 65,
+      "chill": 57,
+      "food": 67
+    },
+    "ai_note": "转车的人步速很快，去看电影的那一拨就悠闲得多。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_metroplaza",
+    "city": "hk",
+    "name_zh": "新都会广场",
+    "name_en": "Metroplaza",
+    "district": "葵芳",
+    "region": "新界",
+    "address": "葵芳兴芳路223号",
+    "location": {
+      "lat": 22.357483,
+      "lon": 114.12672
+    },
+    "aliases": [
+      "新都會廣場"
+    ],
+    "logo_url": "/logos/hk/metroplaza.png",
+    "ai_default": {
+      "big": 84,
+      "rich": 72,
+      "chill": 89,
+      "food": 77
+    },
+    "ai_note": "商场顶上的露天空地，是吃完饭不想马上回家的好理由。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_citywalk",
+    "city": "hk",
+    "name_zh": "荃新天地",
+    "name_en": "Citywalk",
+    "district": "荃湾",
+    "region": "新界",
+    "address": "荃湾杨屋道1号",
+    "location": {
+      "lat": 22.370176,
+      "lon": 114.113685
+    },
+    "logo_url": "/logos/hk/citywalk.png",
+    "ai_default": {
+      "big": 73,
+      "rich": 56,
+      "chill": 75,
+      "food": 75
+    },
+    "ai_note": "穿过户外广场再钻进冷气，天气舒服时特别适合慢慢走。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_yoho",
+    "city": "hk",
+    "name_zh": "形点",
+    "name_en": "YOHO MALL",
+    "district": "元朗",
+    "region": "新界",
+    "address": "元朗元龙街9号",
+    "location": {
+      "lat": 22.443536,
+      "lon": 114.036955
+    },
+    "aliases": [
+      "形點 I"
+    ],
+    "logo_url": "/logos/hk/yoho.png",
+    "ai_default": {
+      "big": 98,
+      "rich": 84,
+      "chill": 49,
+      "food": 97
+    },
+    "ai_note": "分区大得像在换地图，逛之前先和朋友对好是哪一边。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_uptown",
+    "city": "hk",
+    "name_zh": "新达广场",
+    "name_en": "Uptown Plaza",
+    "district": "大埔墟",
+    "region": "新界",
+    "address": "大埔墟南运路9号",
+    "location": {
+      "lat": 22.443868,
+      "lon": 114.169142
+    },
+    "aliases": [
+      "新達廣場"
+    ],
+    "logo_url": "/logos/hk/uptown.png",
+    "ai_default": {
+      "big": 33,
+      "rich": 42,
+      "chill": 34,
+      "food": 23
+    },
+    "ai_note": "火车站出来先穿过一波通勤客，再决定晚饭买什么。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tai_po",
+    "city": "hk",
+    "name_zh": "大埔超级城",
+    "name_en": "Tai Po Mega Mall",
+    "district": "大埔",
+    "region": "新界",
+    "address": "大埔安邦路3号",
+    "location": {
+      "lat": 22.452862,
+      "lon": 114.171065
+    },
+    "aliases": [
+      "大埔超級城"
+    ],
+    "logo_url": "/logos/hk/tai_po.png",
+    "ai_default": {
+      "big": 89,
+      "rich": 53,
+      "chill": 65,
+      "food": 80
+    },
+    "ai_note": "顺着不同分区一路走，找同一家餐厅也能有好几条路线。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_whampoa",
+    "city": "hk",
+    "name_zh": "黄埔天地",
+    "name_en": "The Whampoa",
+    "district": "红磡",
+    "region": "九龙",
+    "address": "红磡黄埔花园",
+    "location": {
+      "lat": 22.306007,
+      "lon": 114.190966
+    },
+    "aliases": [
+      "黄埔新天地",
+      "黃埔天地"
+    ],
+    "logo_url": "/logos/hk/whampoa.png",
+    "ai_default": {
+      "big": 92,
+      "rich": 66,
+      "chill": 66,
+      "food": 95
+    },
+    "ai_note": "大船是集合地标，真正的选择困难发生在一栋栋美食商场之间。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_metropolis",
+    "city": "hk",
+    "name_zh": "置富都会",
+    "name_en": "Fortune Metropolis",
+    "district": "红磡",
+    "region": "九龙",
+    "address": "红磡都会道6号",
+    "location": {
+      "lat": 22.301908,
+      "lon": 114.183474
+    },
+    "aliases": [
+      "置富都會"
+    ],
+    "logo_url": "/logos/hk/metropolis.png",
+    "ai_default": {
+      "big": 43,
+      "rich": 45,
+      "chill": 39,
+      "food": 30
+    },
+    "ai_note": "看演唱会前先来垫肚子，散场后才知道走廊能装多少人。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_ho_man_tin",
+    "city": "hk",
+    "name_zh": "何文田广场",
+    "name_en": "Ho Man Tin Plaza",
+    "district": "何文田",
+    "region": "九龙",
+    "address": "何文田佛光街80号",
+    "location": {
+      "lat": 22.316212,
+      "lon": 114.181834
+    },
+    "aliases": [
+      "何文田廣場"
+    ],
+    "logo_url": "/logos/hk/ho_man_tin.png",
+    "ai_default": {
+      "big": 18,
+      "rich": 14,
+      "chill": 62,
+      "food": 14
+    },
+    "ai_note": "楼上楼下都是熟客，吃完碗面就能把生活琐事办完。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_pioneer",
+    "city": "hk",
+    "name_zh": "始创中心",
+    "name_en": "Pioneer Centre",
+    "district": "旺角",
+    "region": "九龙",
+    "address": "旺角弥敦道750号",
+    "location": {
+      "lat": 22.322768,
+      "lon": 114.169022
+    },
+    "aliases": [
+      "始創中心"
+    ],
+    "logo_url": "/logos/hk/pioneer.png",
+    "ai_default": {
+      "big": 52,
+      "rich": 40,
+      "chill": 26,
+      "food": 45
+    },
+    "ai_note": "从运动用品看到数码配件，最后通常在楼上找张餐桌。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_allied",
+    "city": "hk",
+    "name_zh": "联合广场",
+    "name_en": "Allied Plaza",
+    "district": "太子",
+    "region": "九龙",
+    "address": "太子弥敦道760号",
+    "location": {
+      "lat": 22.3235,
+      "lon": 114.168828
+    },
+    "aliases": [
+      "聯合廣場"
+    ],
+    "logo_url": "/logos/hk/allied.png",
+    "ai_default": {
+      "big": 5,
+      "rich": 28,
+      "chill": 6,
+      "food": 3
+    },
+    "ai_note": "小店紧密排开，想淘平价新衣得准备好多拐几个弯。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sai_ying",
+    "city": "hk",
+    "name_zh": "西宝城",
+    "name_en": "The Westwood",
+    "district": "石塘咀",
+    "region": "港岛",
+    "address": "石塘咀卑路乍街8号",
+    "location": {
+      "lat": 22.285195,
+      "lon": 114.133024
+    },
+    "aliases": [
+      "西寶城"
+    ],
+    "logo_url": "/logos/hk/sai_ying.png",
+    "ai_default": {
+      "big": 21,
+      "rich": 55,
+      "chill": 71,
+      "food": 38
+    },
+    "ai_note": "午饭时跟大学生一起排队，错开课间又是安静的街坊场。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_aberdeen",
+    "city": "hk",
+    "name_zh": "香港仔中心",
+    "name_en": "Aberdeen Centre",
+    "district": "香港仔",
+    "region": "港岛",
+    "address": "香港仔南宁街",
+    "location": {
+      "lat": 22.248508,
+      "lon": 114.154145
+    },
+    "logo_url": "/logos/hk/aberdeen.png",
+    "ai_default": {
+      "big": 67,
+      "rich": 32,
+      "chill": 23,
+      "food": 58
+    },
+    "ai_note": "铺面散在几座楼里，跟着本地人走最容易找到好吃的。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_harbour_north",
+    "city": "hk",
+    "name_zh": "北角汇",
+    "name_en": "Harbour North",
+    "district": "北角",
+    "region": "港岛",
+    "address": "北角北角邨里1号",
+    "location": {
+      "lat": 22.292858,
+      "lon": 114.199262
+    },
+    "aliases": [
+      "北角匯一期"
+    ],
+    "logo_url": "/logos/hk/harbour_north.png",
+    "ai_default": {
+      "big": 56,
+      "rich": 82,
+      "chill": 94,
+      "food": 70
+    },
+    "ai_note": "沿海几段商业慢慢走，约人吃饭先说清楚在哪一期。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_paradise",
+    "city": "hk",
+    "name_zh": "杏花新城",
+    "name_en": "Paradise Mall",
+    "district": "杏花邨",
+    "region": "港岛",
+    "address": "杏花邨盛泰道100号",
+    "location": {
+      "lat": 22.277242,
+      "lon": 114.239517
+    },
+    "logo_url": "/logos/hk/paradise.png",
+    "ai_default": {
+      "big": 48,
+      "rich": 52,
+      "chill": 85,
+      "food": 43
+    },
+    "ai_note": "下车就能买到晚饭材料，散步逛店两不误。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_siu_sai",
+    "city": "hk",
+    "name_zh": "小西湾广场",
+    "name_en": "Siu Sai Wan Plaza",
+    "district": "小西湾",
+    "region": "港岛",
+    "address": "小西湾小西湾邨",
+    "location": {
+      "lat": 22.262663,
+      "lon": 114.248757
+    },
+    "aliases": [
+      "小西灣廣場"
+    ],
+    "logo_url": "/logos/hk/siu_sai.png",
+    "ai_default": {
+      "big": 25,
+      "rich": 5,
+      "chill": 45,
+      "food": 18
+    },
+    "ai_note": "街市带着熟悉的招呼声，饭前半小时是一天最热闹的时候。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_island_resort",
+    "city": "hk",
+    "name_zh": "蓝湾广场",
+    "name_en": "Island Resort Mall",
+    "district": "小西湾",
+    "region": "港岛",
+    "address": "小西湾小西湾道28号",
+    "location": {
+      "lat": 22.266184,
+      "lon": 114.250738
+    },
+    "aliases": [
+      "藍灣廣場"
+    ],
+    "logo_url": "/logos/hk/island_resort.png",
+    "ai_default": {
+      "big": 38,
+      "rich": 60,
+      "chill": 92,
+      "food": 26
+    },
+    "ai_note": "社区配套刚好够用，买完东西还可以沿海边慢慢走。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lucky",
+    "city": "hk",
+    "name_zh": "好运中心",
+    "name_en": "Lucky Plaza",
+    "district": "沙田",
+    "region": "新界",
+    "address": "沙田横壆街1-15号",
+    "location": {
+      "lat": 22.383128,
+      "lon": 114.190702
+    },
+    "aliases": [
+      "好運中心"
+    ],
+    "logo_url": "/logos/hk/lucky.png",
+    "ai_default": {
+      "big": 14,
+      "rich": 24,
+      "chill": 17,
+      "food": 13
+    },
+    "ai_note": "穿过天桥就到，几排小铺藏着比连锁店更有趣的发现。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_mostown",
+    "city": "hk",
+    "name_zh": "新港城中心",
+    "name_en": "MOSTown",
+    "district": "马鞍山",
+    "region": "新界",
+    "address": "马鞍山西沙路628号",
+    "location": {
+      "lat": 22.425003,
+      "lon": 114.229996
+    },
+    "aliases": [
+      "新港城",
+      "(新港城中心)"
+    ],
+    "logo_url": "/logos/hk/mostown.png",
+    "ai_default": {
+      "big": 82,
+      "rich": 54,
+      "chill": 60,
+      "food": 72
+    },
+    "ai_note": "从车站直达一大片餐饮和零售，约齐一家人最省解释。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_ma_on_shan",
+    "city": "hk",
+    "name_zh": "马鞍山广场",
+    "name_en": "Ma On Shan Plaza",
+    "district": "马鞍山",
+    "region": "新界",
+    "address": "马鞍山西沙路608号",
+    "location": {
+      "lat": 22.4255,
+      "lon": 114.231356
+    },
+    "aliases": [
+      "馬鞍山廣場"
+    ],
+    "logo_url": "/logos/hk/ma_on_shan.png",
+    "ai_default": {
+      "big": 47,
+      "rich": 34,
+      "chill": 77,
+      "food": 32
+    },
+    "ai_note": "在连通的商场群里安静一点，街坊用餐和日常采购都方便。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_v_city",
+    "city": "hk",
+    "name_zh": "V city",
+    "name_en": "V city",
+    "district": "屯门",
+    "region": "新界",
+    "address": "屯门乡事会路83号",
+    "location": {
+      "lat": 22.39568,
+      "lon": 113.974026
+    },
+    "aliases": [
+      "V City"
+    ],
+    "logo_url": "/logos/hk/v_city.png",
+    "ai_default": {
+      "big": 64,
+      "rich": 75,
+      "chill": 20,
+      "food": 62
+    },
+    "ai_note": "转车顺便挑件衣服，晚高峰要和赶车的人同频移动。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tsuen_wan",
+    "city": "hk",
+    "name_zh": "荃湾广场",
+    "name_en": "Tsuen Wan Plaza",
+    "district": "荃湾",
+    "region": "新界",
+    "address": "荃湾大坝街4-30号",
+    "location": {
+      "lat": 22.370897,
+      "lon": 114.111238
+    },
+    "aliases": [
+      "荃灣廣場"
+    ],
+    "logo_url": "/logos/hk/tsuen_wan.png",
+    "ai_default": {
+      "big": 79,
+      "rich": 69,
+      "chill": 70,
+      "food": 81
+    },
+    "ai_note": "家庭餐厅和户外玩乐区轮流上场，带娃也能把一顿饭吃完。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_the_wai",
+    "city": "hk",
+    "name_zh": "围方",
+    "name_en": "The Wai",
+    "district": "大围",
+    "region": "新界",
+    "address": "大围车公庙路18号",
+    "location": {
+      "lat": 22.373033,
+      "lon": 114.179593
+    },
+    "aliases": [
+      "大围围方",
+      "圍方"
+    ],
+    "logo_url": "/logos/hk/the_wai.png",
+    "ai_default": {
+      "big": 91,
+      "rich": 79,
+      "chill": 74,
+      "food": 88
+    },
+    "ai_note": "火车站上盖一路逛到餐厅层，朋友还没到就已经看饿了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sun_chui",
+    "city": "hk",
+    "name_zh": "新翠商场",
+    "name_en": "Sun Chui Shopping Centre",
+    "district": "大围",
+    "region": "新界",
+    "address": "大围翠田街2号",
+    "location": {
+      "lat": 22.369204,
+      "lon": 114.181166
+    },
+    "aliases": [
+      "新翠商場"
+    ],
+    "logo_url": "/logos/hk/sun_chui.png",
+    "ai_default": {
+      "big": 9,
+      "rich": 6,
+      "chill": 46,
+      "food": 9
+    },
+    "ai_note": "买完日用品去熟悉的茶餐厅报到，街坊消费主打一个顺手。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_shatin_centre",
+    "city": "hk",
+    "name_zh": "沙田中心",
+    "name_en": "Shatin Centre",
+    "district": "沙田",
+    "region": "新界",
+    "address": "沙田横壆街2-16号",
+    "location": {
+      "lat": 22.382668,
+      "lon": 114.189954
+    },
+    "logo_url": "/logos/hk/shatin_centre.png",
+    "ai_default": {
+      "big": 26,
+      "rich": 35,
+      "chill": 33,
+      "food": 35
+    },
+    "ai_note": "沿天桥过来淘小铺，逛累了也能找到一顿简单的晚饭。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tai_wo",
+    "city": "hk",
+    "name_zh": "太和广场",
+    "name_en": "Tai Wo Plaza",
+    "district": "太和",
+    "region": "新界",
+    "address": "太和太和邨",
+    "location": {
+      "lat": 22.450504,
+      "lon": 114.161214
+    },
+    "aliases": [
+      "太和廣場"
+    ],
+    "logo_url": "/logos/hk/tai_wo.png",
+    "ai_default": {
+      "big": 55,
+      "rich": 33,
+      "chill": 40,
+      "food": 48
+    },
+    "ai_note": "穿过车站就是日常生活，午饭和采买都能就近解决。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_sheung_shui",
+    "city": "hk",
+    "name_zh": "上水广场",
+    "name_en": "Landmark North",
+    "district": "上水",
+    "region": "新界",
+    "address": "上水龙琛路39号",
+    "location": {
+      "lat": 22.50254,
+      "lon": 114.127834
+    },
+    "aliases": [
+      "上水廣場"
+    ],
+    "logo_url": "/logos/hk/sheung_shui.png",
+    "ai_default": {
+      "big": 69,
+      "rich": 64,
+      "chill": 14,
+      "food": 44
+    },
+    "ai_note": "一到周末拉杆箱跟购物袋齐上阵，赶车要多留几分钟。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_metropolis_plaza",
+    "city": "hk",
+    "name_zh": "新都广场",
+    "name_en": "Metropolis Plaza",
+    "district": "上水",
+    "region": "新界",
+    "address": "上水龙运街8号",
+    "location": {
+      "lat": 22.50208,
+      "lon": 114.129156
+    },
+    "aliases": [
+      "新都廣場"
+    ],
+    "logo_url": "/logos/hk/metropolis_plaza.png",
+    "ai_default": {
+      "big": 31,
+      "rich": 41,
+      "chill": 53,
+      "food": 28
+    },
+    "ai_note": "散在几层的街坊店铺，逛起来比车站附近的人潮自在。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_fanling",
+    "city": "hk",
+    "name_zh": "粉岭中心",
+    "name_en": "Fanling Centre",
+    "district": "粉岭",
+    "region": "新界",
+    "address": "粉岭新运路33号",
+    "location": {
+      "lat": 22.490958,
+      "lon": 114.141045
+    },
+    "aliases": [
+      "粉嶺中心"
+    ],
+    "logo_url": "/logos/hk/fanling.png",
+    "ai_default": {
+      "big": 24,
+      "rich": 27,
+      "chill": 51,
+      "food": 24
+    },
+    "ai_note": "家常饭馆和小铺排成一圈，挑好晚饭再走过天桥回家。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_fanling_town",
+    "city": "hk",
+    "name_zh": "粉岭名都",
+    "name_en": "Fanling Town Centre",
+    "district": "粉岭",
+    "region": "新界",
+    "address": "粉岭粉岭车站路18号",
+    "location": {
+      "lat": 22.492411,
+      "lon": 114.139363
+    },
+    "aliases": [
+      "粉嶺名都"
+    ],
+    "logo_url": "/logos/hk/fanling_town.png",
+    "ai_default": {
+      "big": 15,
+      "rich": 22,
+      "chill": 24,
+      "food": 6
+    },
+    "ai_note": "等车的空档刚好绕一圈，几乎每条路都有人步履匆匆。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_t_town",
+    "city": "hk",
+    "name_zh": "T Town",
+    "name_en": "T Town",
+    "district": "天水围",
+    "region": "新界",
+    "address": "天水围天华路",
+    "location": {
+      "lat": 22.462434,
+      "lon": 113.99784
+    },
+    "aliases": [
+      "T Town North"
+    ],
+    "logo_url": "/logos/hk/t_town.png",
+    "ai_default": {
+      "big": 63,
+      "rich": 30,
+      "chill": 69,
+      "food": 65
+    },
+    "ai_note": "分成南北两边逛，买菜和约饭能各自找到主场。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tin_yiu",
+    "city": "hk",
+    "name_zh": "天耀广场",
+    "name_en": "Tin Yiu Plaza",
+    "district": "天水围",
+    "region": "新界",
+    "address": "天水围天耀邨",
+    "location": {
+      "lat": 22.451459,
+      "lon": 114.002614
+    },
+    "aliases": [
+      "天耀廣場"
+    ],
+    "logo_url": "/logos/hk/tin_yiu.png",
+    "ai_default": {
+      "big": 11,
+      "rich": 4,
+      "chill": 32,
+      "food": 12
+    },
+    "ai_note": "不到饭点已经有人排队买外卖，附近居民走几步就到。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_yuen_long",
+    "city": "hk",
+    "name_zh": "元朗千色汇",
+    "name_en": "KOLOUR Yuen Long",
+    "district": "元朗",
+    "region": "新界",
+    "address": "元朗教育路1号",
+    "location": {
+      "lat": 22.442626,
+      "lon": 114.028408
+    },
+    "aliases": [
+      "元朗千色匯"
+    ],
+    "logo_url": "/logos/hk/yuen_long.png",
+    "ai_default": {
+      "big": 42,
+      "rich": 44,
+      "chill": 42,
+      "food": 34
+    },
+    "ai_note": "逛的是生活百货，拎回家的总比清单上多两样。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_leung_king",
+    "city": "hk",
+    "name_zh": "良景广场",
+    "name_en": "Leung King Plaza",
+    "district": "屯门",
+    "region": "新界",
+    "address": "屯门田景路31号",
+    "location": {
+      "lat": 22.406367,
+      "lon": 113.962793
+    },
+    "aliases": [
+      "良景廣場"
+    ],
+    "logo_url": "/logos/hk/leung_king.png",
+    "ai_default": {
+      "big": 37,
+      "rich": 11,
+      "chill": 56,
+      "food": 27
+    },
+    "ai_note": "从轻铁下来买菜再医肚，日常路线短得很安心。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_trend",
+    "city": "hk",
+    "name_zh": "屯门时代广场",
+    "name_en": "Trend Plaza",
+    "district": "屯门",
+    "region": "新界",
+    "address": "屯门屯合街2号",
+    "location": {
+      "lat": 22.39319,
+      "lon": 113.975729
+    },
+    "aliases": [
+      "屯門時代廣場"
+    ],
+    "logo_url": "/logos/hk/trend.png",
+    "ai_default": {
+      "big": 45,
+      "rich": 46,
+      "chill": 28,
+      "food": 39
+    },
+    "ai_note": "和旁边几个大场连着走，顺路逛着逛着就多喝一杯。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_dpark",
+    "city": "hk",
+    "name_zh": "愉景新城",
+    "name_en": "D·PARK",
+    "district": "荃湾",
+    "region": "新界",
+    "address": "荃湾青山公路荃湾段398号",
+    "location": {
+      "lat": 22.376261,
+      "lon": 114.111517
+    },
+    "logo_url": "/logos/hk/dpark.png",
+    "ai_default": {
+      "big": 85,
+      "rich": 57,
+      "chill": 88,
+      "food": 68
+    },
+    "ai_note": "小朋友玩得乐不思蜀，大人最先找的是能坐下的咖啡店。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_tsuen_fung",
+    "city": "hk",
+    "name_zh": "荃丰中心",
+    "name_en": "Tsuen Fung Centre",
+    "district": "荃湾",
+    "region": "新界",
+    "address": "荃湾西楼角路138-168号",
+    "location": {
+      "lat": 22.372092,
+      "lon": 114.119122
+    },
+    "aliases": [
+      "荃豐中心"
+    ],
+    "logo_url": "/logos/hk/tsuen_fung.png",
+    "ai_default": {
+      "big": 8,
+      "rich": 17,
+      "chill": 8,
+      "food": 21
+    },
+    "ai_note": "细铺密密排开，弯腰看橱窗时记得给身后的人让个位。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_cheung_fat",
+    "city": "hk",
+    "name_zh": "长发广场",
+    "name_en": "Cheung Fat Plaza",
+    "district": "青衣",
+    "region": "新界",
+    "address": "青衣长发邨",
+    "location": {
+      "lat": 22.362432,
+      "lon": 114.103174
+    },
+    "aliases": [
+      "長發廣場"
+    ],
+    "logo_url": "/logos/hk/cheung_fat.png",
+    "ai_default": {
+      "big": 36,
+      "rich": 19,
+      "chill": 48,
+      "food": 40
+    },
+    "ai_note": "街坊一路熟门熟路买齐三餐，外来客可以从小吃开始。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_d2",
+    "city": "hk",
+    "name_zh": "D2 Place",
+    "name_en": "D2 Place",
+    "district": "荔枝角",
+    "region": "九龙",
+    "address": "荔枝角长义街9号",
+    "location": {
+      "lat": 22.336113,
+      "lon": 114.148869
+    },
+    "aliases": [
+      "D2 Place One"
+    ],
+    "logo_url": "/logos/hk/d2.png",
+    "ai_default": {
+      "big": 41,
+      "rich": 70,
+      "chill": 76,
+      "food": 51
+    },
+    "ai_note": "从周末市集逛到楼上的餐厅，买了手作还要再来一份甜点。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_v_walk",
+    "city": "hk",
+    "name_zh": "V Walk",
+    "name_en": "V Walk",
+    "district": "南昌",
+    "region": "九龙",
+    "address": "南昌深旺道28号",
+    "location": {
+      "lat": 22.326894,
+      "lon": 114.153812
+    },
+    "logo_url": "/logos/hk/v_walk.png",
+    "ai_default": {
+      "big": 59,
+      "rich": 71,
+      "chill": 78,
+      "food": 63
+    },
+    "ai_note": "一出闸有得吃又有得逛，短暂停留也能走得很从容。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_hing_wah",
+    "city": "hk",
+    "name_zh": "兴华广场",
+    "name_en": "Hing Wah Plaza",
+    "district": "柴湾",
+    "region": "港岛",
+    "address": "柴湾环翠道11号",
+    "location": {
+      "lat": 22.262415,
+      "lon": 114.236096
+    },
+    "aliases": [
+      "興華廣場"
+    ],
+    "logo_url": "/logos/hk/hing_wah.png",
+    "ai_default": {
+      "big": 12,
+      "rich": 8,
+      "chill": 52,
+      "food": 19
+    },
+    "ai_note": "跟着居民走几步就找到家常饭，不用特意做攻略。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "hk_lei_tung",
+    "city": "hk",
+    "name_zh": "利东商场",
+    "name_en": "Lei Tung Commercial Centre",
+    "district": "鸭脷洲",
+    "region": "港岛",
+    "address": "鸭脷洲利东邨",
+    "location": {
+      "lat": 22.241067,
+      "lon": 114.155834
+    },
+    "aliases": [
+      "利東商場一期"
+    ],
+    "logo_url": "/logos/hk/lei_tung.png",
+    "ai_default": {
+      "big": 19,
+      "rich": 12,
+      "chill": 63,
+      "food": 17
+    },
+    "ai_note": "逛完街市上楼吃个饭，岛上的生活节奏刚刚好。",
     "updated_at": "2026-12-29"
   }
 ]

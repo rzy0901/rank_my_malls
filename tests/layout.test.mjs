@@ -26,23 +26,29 @@ function check(points, width, height) {
 for (const city of ['hk', 'sz']) {
   const ms = malls(city)
   test(city + ' dataset keys, unique identifiers, percentiles and PNGs', () => {
-    assert.ok(ms.length >= 25 && ms.length <= 30)
+    assert.ok(ms.length >= 100)
     assert.equal(new Set(ms.map((m) => m.id)).size, ms.length)
     for (const m of ms) {
       assert.equal(m.city, city)
+      assert.ok(m.address && m.region)
+      if (city === 'hk') {
+        assert.ok(m.location.lat > 22.1 && m.location.lat < 22.6)
+        assert.ok(m.location.lon > 113.8 && m.location.lon < 114.5)
+      }
+      if (m.amapId) assert.match(m.amapId, /^B[A-Z0-9]{9}$/)
       assert.ok(m.ai_note && m.name_zh && m.name_en && m.district)
       assert.ok(m.logo_url.startsWith('/logos/' + city + '/'))
       assert.equal(readFileSync('public' + m.logo_url).toString('ascii', 1, 4), 'PNG')
     }
-    for (const d of ['rich', 'big', 'chill'])
+    for (const d of ['rich', 'big', 'chill', 'food'])
       assert.deepEqual(
         ms.map((m) => m.ai_default[d]).sort((a, b) => a - b),
         ms.map((_, i) => Math.round((i * 100) / (ms.length - 1))),
       )
   })
-  test(city + ' all six ordered 2D pairs with pinned cards', () => {
-    for (const x of ['rich', 'big', 'chill'])
-      for (const y of ['rich', 'big', 'chill'])
+  test(city + ' all twelve ordered 2D pairs with pinned cards', () => {
+    for (const x of ['rich', 'big', 'chill', 'food'])
+      for (const y of ['rich', 'big', 'chill', 'food'])
         if (x !== y)
           for (const [w, h] of sizes) {
             const input = ms.map((m, i) => ({

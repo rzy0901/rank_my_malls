@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
-import { X, RotateCcw, Trash2, Plus, Download, MapPin, Info, Sparkles, Check } from 'lucide-react'
-import { type Dimension, type Mall, type PointMall, type Scores, base, uid } from '../lib/model'
+import { X, RotateCcw, Trash2, Plus, Download, Info, Sparkles, Check, EyeOff } from 'lucide-react'
+import { type Dimension, type Mall, type PointMall, type Scores, builtins, uid } from '../lib/model'
+import { MapLinks } from './MapLinks'
 import { useLogo, swatch, initial } from './Badge'
 
 export function Modal({
@@ -91,6 +92,7 @@ export function Details({
   close,
   edit,
   reset,
+  hide,
   remove,
 }: {
   m: PointMall
@@ -98,6 +100,7 @@ export function Details({
   close: () => void
   edit: (s: Scores) => void
   reset: () => void
+  hide: () => void
   remove: () => void
 }) {
   const [ask, confirm] = useState(false)
@@ -115,12 +118,7 @@ export function Details({
           <X />
         </button>
       </div>
-      {m.district && (
-        <div className="district">
-          <MapPin size={14} />
-          {m.district}
-        </div>
-      )}
+      <MapLinks mall={m} />
       {!m.custom && (
         <div className="note">
           <b>
@@ -145,6 +143,10 @@ export function Details({
         <RotateCcw />
         {m.custom ? '恢复添加时的评分' : '恢复该商场 AI 默认值'}
       </button>
+      <button className="btn w-full" onClick={hide}>
+        <EyeOff />
+        在记忆版暂时隐藏
+      </button>
       {m.custom && (
         <button className="danger btn w-full" onClick={() => (ask ? remove() : confirm(true))}>
           <Trash2 />
@@ -156,17 +158,20 @@ export function Details({
 }
 export function AddMall({
   city,
+  initialName,
   dims,
   existing,
   add,
 }: {
   city: string
+  initialName: string
   dims: Dimension[]
   existing: Mall[]
   add: (m: Mall) => void
 }) {
-  const [name, setName] = useState(''),
+  const [name, setName] = useState(initialName),
     [english, setEn] = useState(''),
+    [address, setAddress] = useState(''),
     [district, setDistrict] = useState('')
   const [score, set] = useState<Scores>(() => Object.fromEntries(dims.map((d) => [d.id, 50])))
   const exists = existing.some((m) => m.name_zh.toLowerCase() === name.trim().toLowerCase())
@@ -182,6 +187,7 @@ export function AddMall({
           name_zh: name.trim(),
           name_en: english.trim(),
           district: district.trim(),
+          address: address.trim(),
           logo_url: '',
           ai_default: score,
           ai_note: '',
@@ -225,6 +231,16 @@ export function AddMall({
           />
         </label>
       </div>
+      <label>
+        地图地址
+        <input
+          className="field"
+          maxLength={80}
+          placeholder="选填，街道和门牌号能帮助地图定位"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+        />
+      </label>
       <div className="sliders">
         {dims.map((d) => (
           <Slider key={d.id} dim={d} value={score[d.id]} set={(v) => set({ ...score, [d.id]: v })} />
@@ -242,11 +258,18 @@ export function Dimensions({
   dims,
   add,
   remove,
+  axes,
+  choose,
+  target,
 }: {
   dims: Dimension[]
-  add: (d: Dimension) => void
+  axes: string[]
+  choose: (slot: number, d: Dimension) => void
+  target: number
+  add: (d: Dimension, slot: number) => void
   remove: (id: string) => void
 }) {
+  const [slot, setSlot] = useState(target)
   const [name, set] = useState(''),
     [low, setLow] = useState(''),
     [high, setHigh] = useState('')
@@ -259,6 +282,29 @@ export function Dimensions({
     !dims.some((d) => d.name === name.trim())
   return (
     <>
+      <div className="axis-editor">
+        {axes.map((id, i) => (
+          <label key={i}>
+            {'XYZ'[i]} 轴
+            <select
+              aria-label={'设置' + 'XYZ'[i] + '轴'}
+              value={id}
+              onChange={(e) =>
+                choose(
+                  i,
+                  dims.find((d) => d.id === e.target.value)!,
+                )
+              }
+            >
+              {dims.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
       <div className="dimlist">
         {dims.map((d) => (
           <div key={d.id}>
@@ -266,7 +312,7 @@ export function Dimensions({
             <span>
               {d.low} ↔ {d.high}
             </span>
-            {!base.includes(d) && (
+            {!builtins.includes(d) && (
               <button
                 aria-label={'删除' + d.name}
                 className="danger icon"
@@ -286,7 +332,7 @@ export function Dimensions({
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          if (valid) add({ id: uid('dim'), name: name.trim(), low: low.trim(), high: high.trim() })
+          if (valid) add({ id: uid('dim'), name: name.trim(), low: low.trim(), high: high.trim() }, slot)
         }}
       >
         <label>
@@ -297,7 +343,7 @@ export function Dimensions({
             onChange={(e) => set(e.target.value)}
             required
             maxLength={6}
-            placeholder="例如：美食"
+            placeholder="例如：交通"
           />
         </label>
         <div className="pair">
@@ -305,7 +351,7 @@ export function Dimensions({
             0 分
             <input
               className="field"
-              placeholder="选择少"
+              placeholder="不便"
               required
               maxLength={9}
               value={low}
@@ -316,7 +362,7 @@ export function Dimensions({
             100 分
             <input
               className="field"
-              placeholder="选择多"
+              placeholder="直达"
               required
               maxLength={9}
               value={high}
@@ -324,9 +370,15 @@ export function Dimensions({
             />
           </label>
         </div>
-        <p className="fine">
-          新维度会放到 X 轴，初始分为 50，香港和深圳都能用。自定义评分不计入 AI 共识度。
-        </p>
+        <div className="slot">
+          放到哪一轴？
+          {[0, 1, 2].map((i) => (
+            <button key={i} type="button" aria-pressed={slot === i} onClick={() => setSlot(i)}>
+              {'XYZ'[i]} 轴
+            </button>
+          ))}
+        </div>
+        <p className="fine">初始分为 50，香港和深圳都能用。自定义评分不计入 AI 共识度。</p>
         <button className="btn primary w-full" disabled={!valid}>
           <Plus />
           添加维度
@@ -368,19 +420,20 @@ export function Help({ json }: { json: () => void }) {
         >
           深圳前海管理局
         </a>
-        等公开介绍。体量、消费门槛和逛街舒适度由 AI 估计，在每个城市内分别按排名换算为 0 到 100
-        分，并非实测客流或价格。图标为简化示意。
+        等公开介绍。体量、消费门槛、逛街舒适度和美食由 AI 估计，在每个城市内分别按排名换算为 0 到 100
+        分。美食侧重餐饮选择的丰富程度、特色和就餐便利性，分数不代表口味或食品安全评价。图标为简化示意。
       </p>
       <p>
         共识度 = 100% −
-        本城所有默认商场三项分数的平均绝对差值（百分点）。未修改的商场按一致计算。分歧最大取三项平均差最高的商场。
+        本城记忆版已选默认商场的体量、消费和舒适度的平均绝对差值（百分点）。未修改的商场按一致计算。美食、自定义维度和自建商场不参与对比，分歧最大取三项平均差最高的商场。
       </p>
       <h3>
         <Check />
         你的数据留在本机
       </h3>
       <p>
-        修改自动存入记忆版。换设备或网址时，可导出 JSON 后在新设备上导入。合并仅补充缺失的记录，保留本机已有评分。文件不会上传。
+        修改自动存入记忆版。换设备或网址时，可导出 JSON
+        后在新设备上导入。合并仅补充缺失的记录，保留本机已有评分。文件不会上传。
       </p>
       <button onClick={json} className="btn w-full">
         <Download />

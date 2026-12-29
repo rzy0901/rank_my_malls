@@ -2,14 +2,14 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 async function start(p: Page) {
   await p.goto('./')
-  await expect(p.locator('svg[data-plot] [data-box]')).toHaveCount(28)
+  await expect(p.locator('svg[data-plot] [data-box]')).toHaveCount(100)
 }
 async function axis(p: Page, i: number, name: string) {
   const a = p.locator('.axis').nth(i)
   await a.locator('.axisbtn').click()
   await a.locator('.axisoptions b').getByText(name, { exact: true }).click()
 }
-async function layout(p: Page, min = 28) {
+async function layout(p: Page, min = 100) {
   const data = await p.evaluate(() => {
     const rects = Array.from(document.querySelectorAll('[data-box]')).map((el) =>
       el.getBoundingClientRect(),
@@ -51,7 +51,7 @@ test('software projection on small WebViews keeps the chart visible beside slide
   await expect(p.locator('aside')).toBeVisible()
   await layout(p)
   await p.getByText('3D', { exact: true }).click()
-  await expect(p.locator('[data-drop]')).toHaveCount(28)
+  await expect(p.locator('[data-drop]')).toHaveCount(100)
   await expect(p.locator('.surface canvas')).toHaveCount(0)
   await layout(p)
   await p.locator('aside input').first().press('End')
@@ -59,9 +59,10 @@ test('software projection on small WebViews keeps the chart visible beside slide
   await layout(p)
   await p.locator('aside .icon').click()
   const before = await p.locator('[data-mall=hk_elements]').getAttribute('transform')
-  await p.mouse.move(45, 230)
+  const surface = await center(p, '.surface')
+  await p.mouse.move(surface.x - 80, surface.y - 28)
   await p.mouse.down()
-  await p.mouse.move(180, 301, { steps: 15 })
+  await p.mouse.move(surface.x + 55, surface.y + 43, { steps: 15 })
   await p.mouse.up()
   await expect(p.locator('[data-mall=hk_elements]')).not.toHaveAttribute('transform', before!)
   await layout(p)
@@ -91,6 +92,13 @@ test('2D all ordered axes and implicit swaps in both cities', async ({ page: p }
       [0, '舒适度', 'chill', 'rich'],
       [1, '体量', 'chill', 'big'],
       [1, '舒适度', 'big', 'chill'],
+      [1, '消费', 'big', 'rich'],
+      [0, '美食', '选择多', 'rich'],
+      [1, '美食', 'rich', '选择多'],
+      [0, '舒适度', 'chill', '选择多'],
+      [0, '美食', '选择多', 'chill'],
+      [1, '体量', '选择多', 'big'],
+      [1, '美食', 'big', '选择多'],
       [1, '消费', 'big', 'rich'],
     ] as const) {
       await axis(p, i, name)
@@ -126,12 +134,12 @@ test('drag changes selected dimensions only, restores defaults, JSON and persist
   expect(record.rich).toBe(original.rich)
   await expect(p.locator('.worst')).toContainText('又一城')
   await p.reload()
-  await p.locator('.versions button').last().click()
+  await p.locator('.versions button').nth(1).click()
   await p.locator(selector).click()
   await expect(p.locator('aside output').first()).toHaveText(String(record.big))
   await p.locator('.versions button').first().click()
   await expect(p.locator('aside output').first()).toHaveText(String(original.big))
-  await p.locator('.versions button').last().click()
+  await p.locator('.versions button').nth(1).click()
   const [file] = await Promise.all([p.waitForEvent('download'), p.locator('.json').click()])
   expect(JSON.parse(readFileSync(await file.path(), 'utf8')).memory[id]).toEqual(record)
   await p.getByText('恢复该商场 AI 默认值').click()
@@ -143,19 +151,19 @@ test('3D rotate, inspect every rendered frame, camera shortcuts, zoom, slider an
 }) => {
   await start(p)
   await p.getByText('3D', { exact: true }).click()
-  await expect(p.locator('[data-drop]')).toHaveCount(28)
+  await expect(p.locator('[data-drop]')).toHaveCount(100)
   await p.waitForTimeout(900)
   await p.evaluate(() => {
     const stats = { frames: 0, overlap: 0, min: 100, moves: new Set<number>() }
     Object.assign(window, { stats })
     function tick() {
-      const boxes = Array.from(document.querySelectorAll('[data-box]')).map((el) =>
+      const boxes = Array.from(document.querySelectorAll('[data-box],[data-axis]')).map((el) =>
         el.getBoundingClientRect(),
       )
       if (!boxes.length) return
       stats.frames++
-      stats.moves.add(Math.round(boxes[0].x))
-      stats.min = Math.min(stats.min, boxes.length)
+      stats.moves.add(Math.round(boxes[6].x))
+      stats.min = Math.min(stats.min, boxes.length - 6)
       for (const [i, a] of boxes.entries())
         for (const b of boxes.slice(i + 1))
           if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) stats.overlap++
@@ -181,7 +189,7 @@ test('3D rotate, inspect every rendered frame, camera shortcuts, zoom, slider an
   })
   console.log('Orbit metrics', stats)
   expect(stats.overlap).toBe(0)
-  expect(stats.min).toBe(28)
+  expect(stats.min).toBe(100)
   expect(stats.moves).toBeGreaterThan(8)
   await p.mouse.move(c.x, c.y)
   await p.mouse.wheel(0, -90)
@@ -193,7 +201,7 @@ test('3D rotate, inspect every rendered frame, camera shortcuts, zoom, slider an
   await expect(p.locator('[data-projection]')).toHaveCount(3)
   const range = p.locator('aside input').nth(2)
   await range.press('Home')
-  await expect(p.locator('aside output').last()).toHaveText('0')
+  await expect(p.locator('aside output').nth(2)).toHaveText('0')
   await layout(p)
   await p.locator('aside .icon').click()
   await png(p)
@@ -207,19 +215,19 @@ test('custom mall and dimension persist separately, edit and delete', async ({ p
   await expect(p.locator('aside .avatar')).toHaveText('测')
   await p.locator('aside .icon').click()
   await p.getByLabel('管理维度').click()
-  for (const [i, v] of ['美食', '很少', '超多'].entries()) await p.locator('dialog input').nth(i).fill(v)
+  for (const [i, v] of ['交通', '不便', '直达'].entries()) await p.locator('dialog input').nth(i).fill(v)
   await p.getByText('添加维度', { exact: true }).click()
-  await expect(p.locator('[data-axis=axis1]')).toHaveText('超多')
+  await expect(p.locator('[data-axis=axis1]')).toHaveText('直达')
   await p.locator('[data-mall^=hk_local]').click()
   await p.locator('aside input').last().press('End')
   await p.reload()
-  await p.locator('.versions button').last().click()
+  await p.locator('.versions button').nth(1).click()
   await p.locator('.finder input').fill('测试中心')
   await p.locator('.finder input').press('Enter')
   await expect(p.locator('aside output').last()).toHaveText('100')
   await p.getByText('删除这家商场').click()
   await p.getByText('再次点击确认删除').click()
-  await expect(p.locator('[data-box]')).toHaveCount(28)
+  await expect(p.locator('[data-box]')).toHaveCount(100)
 })
 test('transfer JSON between browsers, reject invalid data and preserve local records', async ({
   page: p,
@@ -239,11 +247,12 @@ test('transfer JSON between browsers, reject invalid data and preserve local rec
     await other.locator('[data-mall=hk_elements]').click()
     await other.locator('aside input').first().press('End')
     await other.locator('.helpbtn').click()
+    await other.getByText('导出与换设备', { exact: false }).first().click()
     const input = other.locator('input[type=file]')
     await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
     await expect(other.locator('dialog')).toContainText('无法读取')
     await input.setInputFiles(await file.path())
-    await other.getByText('确认合并').click()
+    await other.getByRole('button', { name: '确认合并', exact: true }).click()
     await expect(other.locator('aside output').first()).toHaveText('100')
     await other.locator('[data-mall=hk_airside]').click()
     await expect(other.locator('aside output').first()).toHaveText('0')
@@ -255,7 +264,7 @@ test('missing and invalid PNGs display a bilingual badge', async ({ page: p }) =
   await p.route('**/logos/hk/festival_walk.png', (r) => r.fulfill({ status: 404 }))
   await p.route('**/logos/hk/elements.png', (r) => r.fulfill({ contentType: 'image/png', body: 'bad' }))
   await start(p)
-  await expect(p.locator('[data-mall] image')).toHaveCount(26)
+  await expect(p.locator('[data-mall] image')).toHaveCount(98)
   await expect(p.locator('[data-mall=hk_festival_walk]')).toContainText('Festival Walk')
   await expect(p.locator('[data-mall=hk_elements]')).toContainText('圆方')
 })
@@ -284,7 +293,7 @@ test.describe(
       await touch('touchStart', [a])
       await touch('touchMove', [{ x: a.x - 64, y: a.y - 42 }])
       await touch('touchEnd', [])
-      await expect(p.locator('.versions button').last()).toHaveAttribute('aria-pressed', 'true')
+      await expect(p.locator('.versions button').nth(1)).toHaveAttribute('aria-pressed', 'true')
       await expect(p.locator('.worst')).toContainText('AIRSIDE')
       await touch('touchStart', [
         { x: 80, y: 390 },
@@ -301,7 +310,7 @@ test.describe(
       await expect(p.locator('aside')).toBeVisible()
       await p.locator('aside .icon').tap()
       await p.getByText('3D', { exact: true }).tap()
-      await expect(p.locator('[data-drop]')).toHaveCount(28)
+      await expect(p.locator('[data-drop]')).toHaveCount(100)
       await p.waitForTimeout(750)
       const before = await p.locator(card).getAttribute('transform')
       await touch('touchStart', [{ x: 142, y: 282 }])
@@ -311,6 +320,10 @@ test.describe(
       }
       await touch('touchEnd', [])
       await expect(p.locator(card)).not.toHaveAttribute('transform', before!)
+      for (const mode of ['俯视', '正视', '等轴测']) {
+        await p.getByText(mode, { exact: true }).tap()
+        await layout(p)
+      }
       await p.locator('.head-actions .primary').tap()
       await expect(p.locator('.preview')).toBeVisible()
       expect(

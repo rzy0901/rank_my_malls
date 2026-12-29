@@ -62,6 +62,15 @@ export function pack(
   retries = 2,
 ): Label[] {
   if (!labels.length) return []
+  // Start near a feasible scale on very small screens instead of repeatedly
+  // solving an impossible packing and jumping straight to a coarse grid.
+  const demand = labels.reduce((n, l) => n + (l.w + gap) * (l.h + gap), 0)
+  const freeArea = width * height - guards.reduce((n, g) => n + g.w * g.h, 0)
+  if (retries === 2 && labels.length > 8 && demand > freeArea * 0.79) {
+    const scale = Math.sqrt(Math.max(0.02, (freeArea * 0.72) / demand))
+    labels = labels.map((l) => (l.id === pin ? l : { ...l, w: l.w * scale, h: l.h * scale }))
+    gap = Math.max(1.6, gap * scale)
+  }
   const targets = labels.map((p) => bounded({ ...p }, width, height))
   const pinned = targets.find((p) => p.id === pin)
   // A spring pass distributes the correction over both cards and leaves the dragged one fixed.
@@ -100,7 +109,7 @@ export function pack(
     if (t === pinned) continue
     const free = nearest(t, occupied, width, height, gap)
     if (!free) {
-      if (retries && labels.length < 60)
+      if (retries && labels.length <= 160)
         return pack(
           labels.map((l) => (l.id === pin ? l : { ...l, w: l.w * 0.93, h: l.h * 0.93 })),
           width,
@@ -110,10 +119,56 @@ export function pack(
           Math.max(2, gap - 1),
           retries - 1,
         )
-      return grid(labels, width, height, guards, pin)
+      return improve(grid(labels, width, height, guards, pin), labels, width, height, guards, pin, gap)
     }
     occupied.push(free)
     out.push(free)
+  }
+  return improve(out, labels, width, height, guards, pin, gap)
+}
+// A greedy final placement can send the last few labels far from their anchors.
+// Trade places only when it shortens both leaders in aggregate and remains collision-free.
+function improve(
+  out: Label[],
+  labels: Label[],
+  width: number,
+  height: number,
+  guards: Box[],
+  pin: string | undefined,
+  gap: number,
+) {
+  const byId = new Map(labels.map((l) => [l.id, l]))
+  const refs = out.map((l) => byId.get(l.id)!)
+  const fits = (p: Label, other: Label) => {
+    if (p.w > other.w && (other.x < p.w / 2 || other.x > width - p.w / 2)) return false
+    if (p.h > other.h && (other.y < p.h / 2 || other.y > height - p.h / 2)) return false
+    if (p.w <= other.w && p.h <= other.h) return true
+    const b = { ...p, x: other.x, y: other.y }
+    return (
+      !guards.some((g) => overlap(g, b, 1.5)) &&
+      !out.some((v) => v !== p && v !== other && overlap(v, b, Math.min(gap, 2.5)))
+    )
+  }
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i],
+        p = refs[i]
+      if (a.id === pin) continue
+      for (let j = i + 1; j < out.length; j++) {
+        const b = out[j],
+          q = refs[j]
+        const saving = (a.x - b.x) * (q.x - p.x) + (a.y - b.y) * (q.y - p.y)
+        if (saving < 4 || b.id === pin || !fits(a, b) || !fits(b, a)) continue
+        const { x, y } = a
+        a.x = b.x
+        a.y = b.y
+        b.x = x
+        b.y = y
+        changed = true
+      }
+    }
+    if (!changed) break
   }
   return out
 }
@@ -121,8 +176,9 @@ export function pack(
 function grid(labels: Label[], width: number, height: number, guards: Box[], pin?: string) {
   const mw = Math.max(...labels.map((l) => l.w)),
     mh = Math.max(...labels.map((l) => l.h))
-  const pinned = labels.find((l) => l.id === pin)
-  const order = labels.filter((l) => l !== pinned).sort((a, b) => a.y - b.y)
+  const focus = labels.find((l) => l.id === pin)
+  const pinned = focus && bounded({ ...focus }, width, height)
+  const order = labels.filter((l) => l !== focus).sort((a, b) => a.y - b.y)
   for (let i = 0; i < 80; i++) {
     const scale = 0.94 ** i,
       w = (mw + 4) * scale,
@@ -134,8 +190,7 @@ function grid(labels: Label[], width: number, height: number, guards: Box[], pin
     for (let row = 0; row < rows; row++)
       for (let col = 0; col < cols; col++) {
         const pt = { x: ((col + 0.5) * width) / cols, y: ((row + 0.5) * height) / rows, w, h }
-        if ((!pinned || !overlap(pt, pinned)) && (i > 16 || !guards.some((g) => overlap(pt, g))))
-          slots.push(pt)
+        if ((!pinned || !overlap(pt, pinned)) && !guards.some((g) => overlap(pt, g))) slots.push(pt)
       }
     if (slots.length < order.length) continue
     const out = order.map((l) => {

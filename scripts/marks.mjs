@@ -109,8 +109,20 @@ for (const city of ['hk', 'sz']) {
   for (const m of JSON.parse(readFileSync('src/data/malls/' + city + '.json'))) {
     const target = 'public' + m.logo_url
     if (existsSync(target)) continue
-    const mark = marks[m.id.slice(3)]
-    if (!mark) continue
+    const palette = [
+      '#127a74',
+      '#ba4155',
+      '#197297',
+      '#8664aa',
+      '#ca6f29',
+      '#128a59',
+      '#355CB2',
+      '#A3884C',
+      '#303149',
+      '#bb546a',
+    ]
+    const color = palette[[...m.id].reduce((v, c) => v + c.charCodeAt(0), 0) % palette.length]
+    const mark = marks[m.id.slice(3)] || tile(color, [...m.name_zh][0].toUpperCase(), 20)
     const url = await page.evaluate(async (mark) => {
       const c = document.createElement('canvas')
       c.width = c.height = 180

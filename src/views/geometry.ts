@@ -1,6 +1,7 @@
 import { pack, clamp, type Label, type Pt, type Box } from '../lib/layout'
 import { type Dimension, type PointMall } from '../lib/model'
-export type Space = { w: number; h: number }
+export type Space = { w: number; h: number; density?: number }
+export type PlotBuilder = (s: Space) => Plot
 export type Frame = Pt & { k: number }
 export type End = Label & { word: string }
 export type Anchor = Pt & { mall: PointMall; raw?: Pt; foot?: Pt; guides?: Pt[] }
@@ -15,9 +16,10 @@ export type Plot = {
 export const initial = { x: 0, y: 0, k: 1 }
 export function measure(s: Space) {
   const { w, h } = s
-  const compact = w < 760 || h < 395
-  const small = w < 510 || h < 325
-  const micro = small && w * h < 128000
+  const available = (w * h) / Math.max(1, s.density ?? 1)
+  const compact = w < 760 || h < 395 || available < 10100
+  const small = w < 510 || h < 325 || available < 5600
+  const micro = available < 3450
   return {
     compact,
     small,
@@ -70,8 +72,9 @@ export function plane(s: Space, f: Frame, dims: Dimension[], malls: PointMall[])
   }
   const font = small ? 18 : compact ? 23 : clamp(h * 0.056, 28, 38)
   const ends = [dims[0].low, dims[0].high, dims[1].high, dims[1].low].map((word, i) => {
-    const width = Math.min(wordSize(word, font) + 6, w * (small ? 0.23 : 0.2)),
-      height = font * 1.2
+    // WebKit's heavy Latin font metrics extend past the usual 1.2em line box.
+    const width = Math.min(wordSize(word, font) * 1.1 + 6, w * (small ? 0.23 : 0.2)),
+      height = font * 1.58
     const x = i < 2 ? (i === 0 ? width / 2 + 5 : w - width / 2 - 5) : cx
     const y = i < 2 ? cy : i === 2 ? height / 2 + 1 : h - height / 2 - 1
     return { word, id: 'axis' + i, x, y, w: width, h: height }
@@ -93,7 +96,7 @@ export function cardSize(m: PointMall, s: Space) {
   const duplicate = m.name_zh.toLowerCase() === m.name_en.toLowerCase()
   const title = wordSize(m.name_zh, compact ? 11.5 : 13)
   const sub = wordSize(m.name_en, 9.5)
-  if (micro) return { w: clamp(19 + wordSize(m.name_zh, 9.5), 49, 72), h: 23 }
+  if (micro) return { w: clamp(19 + wordSize(m.name_zh, 10), 43, 76), h: 21 }
   const w = small
     ? Math.min(92, Math.max(59, 22 + title))
     : compact
@@ -101,7 +104,7 @@ export function cardSize(m: PointMall, s: Space) {
       : clamp(Math.max(title, duplicate ? 0 : sub) + 61, 102, 146)
   return { w: Math.round(w), h: small ? 30 : compact ? 36 : 46 }
 }
-export function position(plot: Plot, s: Space, pin?: string, offset?: Pt, other: Box[] = []) {
+export function position(plot: Plot, s: Space, pin?: string, offset?: Pt, active?: string) {
   const { w, h } = s
   const byId = new Map(plot.anchors.map((a) => [a.mall.id, a]))
   const labels = plot.anchors
@@ -123,16 +126,37 @@ export function position(plot: Plot, s: Space, pin?: string, offset?: Pt, other:
       }
       return { id: a.mall.id, ...size, x, y }
     })
-  const guards = [...plot.ends, ...other].filter((e) => e.x >= 0 && e.x <= w && e.y >= 0 && e.y <= h)
+  const guards: Box[] = plot.ends.filter((e) => e.x >= 0 && e.x <= w && e.y >= 0 && e.y <= h)
+  const tip = measure(s).small ? 10 : 16
+  for (const line of plot.axis) {
+    for (const p of line) guards.push({ ...p, w: tip, h: tip })
+  }
+  const center =
+    plot.axis.length === 3 ? { x: w / 2, y: h / 2 } : { x: plot.axis[1][0].x, y: plot.axis[0][0].y }
+  if (w * h > 90000) guards.push({ ...center, w: tip * 1.6, h: tip * 1.6 })
   // Leave room for the SVG outline and shadow, including on fractional CSS pixels.
   const inset = <T extends Pt>(p: T) => ({ ...p, x: p.x - 2, y: p.y - 2 })
+  const items = labels.map(inset)
+  const protectedArea = guards.map(inset)
+  // Keep the selected name legible when opening the drawer leaves very little room.
+  const index = items.findIndex((l) => l.id === active)
+  const focus: Label[] = []
+  if (!pin && index !== -1 && measure(s).micro) {
+    const [a] = items.splice(index, 1)
+    const scale = Math.min(1.32, (w - 12) / a.w)
+    const [b] = pack([{ ...a, w: a.w * scale, h: a.h * scale }], w - 4, h - 4, protectedArea, undefined, 3)
+    protectedArea.push(b)
+    focus.push(b)
+  }
   const packed = pack(
-    labels.map(inset),
+    items,
     w - 4,
     h - 4,
-    guards.map(inset),
+    protectedArea,
     pin,
-    measure(s).small ? 3 : 6,
-  ).map((p) => ({ ...p, x: p.x + 2, y: p.y + 2 }))
+    measure(s).micro ? 2.5 : measure(s).small ? 3 : 6,
+  )
+    .concat(focus)
+    .map((p) => ({ ...p, x: p.x + 2, y: p.y + 2 }))
   return packed.map((label) => ({ label, anchor: byId.get(label.id)! }))
 }

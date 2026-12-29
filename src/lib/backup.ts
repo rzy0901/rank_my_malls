@@ -1,4 +1,4 @@
-import { base, catalog, cities, type Profile, type Scores } from './model'
+import { base, builtins, catalog, cities, validOrder, type Profile, type Scores } from './model'
 import type { Survey } from './survey'
 
 function check(ok: unknown): asserts ok {
@@ -19,13 +19,16 @@ export function mergeBackup(raw: string, current: Profile) {
     malls: [...current.malls],
     memory: { ...current.memory },
     extra: { ...current.extra },
+    selection: { ...current.selection },
+    order: [...current.order],
   }
-  const keys = new Map<string, string>()
+  const keys = new Map<string, string>([['food', 'food']])
   let added = 0
-  for (const { id, name, low, high } of input.dimensions) {
+  for (const { id, name: original, low, high } of input.dimensions) {
+    const name = original === '美食' ? '我的美食' : original
     check(typeof id === 'string' && /^dim_[a-z0-9_]+$/.test(id))
     check(label(name, 6) && label(low, 9) && label(high, 9) && low !== high)
-    const same = [...base, ...merged.dimensions].find((d) => d.id === id || d.name === name)
+    const same = [...builtins, ...merged.dimensions].find((d) => d.id === id || d.name === name)
     if (same) {
       if (same.low === low && same.high === high && same.id.startsWith('dim_')) keys.set(id, same.id)
       continue
@@ -51,6 +54,7 @@ export function mergeBackup(raw: string, current: Profile) {
     check(typeof m.id === 'string' && m.id.startsWith(m.city + '_local_') && /^[a-z0-9_]+$/.test(m.id))
     check(label(m.name_zh, 20) && (m.name_en === '' || label(m.name_en, 40)))
     check((m.district === '' || label(m.district, 20)) && basic(m.ai_default))
+    check(!m.address || label(m.address, 80))
     if (
       [...catalog, ...merged.malls].some(
         (k) => k.id === m.id || (k.city === m.city && k.name_zh === m.name_zh),
@@ -64,6 +68,7 @@ export function mergeBackup(raw: string, current: Profile) {
       name_zh: m.name_zh,
       name_en: m.name_en,
       district: m.district,
+      address: m.address || '',
       ai_default: { big, rich, chill, ...extraValues(m.ai_default) },
       custom: true,
       logo_url: '',
@@ -90,6 +95,20 @@ export function mergeBackup(raw: string, current: Profile) {
     const next = { ...extraValues(saved), ...prev }
     if (Object.keys(next).length > Object.keys(prev).length) {
       merged.extra[id] = next
+      added++
+    }
+  }
+  for (const city of cities) {
+    const ids = input.selection?.[city.id]
+    if (!Array.isArray(ids) || merged.selection[city.id]) continue
+    const valid = new Set([...catalog, ...merged.malls].filter((m) => m.city === city.id).map((m) => m.id))
+    merged.selection[city.id] = [...new Set(ids.filter((id) => valid.has(id)))]
+    added++
+  }
+  if (!merged.order.length && Array.isArray(input.order)) {
+    const order = input.order.map((k) => keys.get(k) ?? k)
+    if (validOrder(order, [...builtins, ...merged.dimensions])) {
+      merged.order = order
       added++
     }
   }

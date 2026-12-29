@@ -11,7 +11,7 @@ import {
 import { Maximize, Minimize, Minus, Plus, Scan, Hand, Rotate3D } from 'lucide-react'
 import { type Dimension, type PointMall, type Scores, limit, tiers, colors } from '../lib/model'
 import { type Pt, clamp } from '../lib/layout'
-import { initial, plane, measure, type Frame, type Space } from './geometry'
+import { initial, plane, measure, type Frame, type Space, type PlotBuilder } from './geometry'
 import { Layer } from './Layer'
 import type { Actions, View } from './Scene'
 const Scene = lazy(() => import('./Scene'))
@@ -25,6 +25,7 @@ type Drag = {
   multi: boolean
 }
 export type BoardProps = {
+  capture: React.RefObject<PlotBuilder | null>
   malls: PointMall[]
   dims: Dimension[]
   three: boolean
@@ -46,6 +47,7 @@ function zoomFrame(f: Frame, k: number, p: Pt, s: Space): Frame {
 const distance = ([a, b]: Pt[]) => Math.hypot(a.x - b.x, a.y - b.y)
 const middle = ([a, b]: Pt[]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 export function Board({
+  capture,
   malls,
   dims,
   three,
@@ -69,6 +71,14 @@ export function Board({
     () => (!three && space.w > 100 && space.h > 100 ? plane(space, frame, dims, malls) : null),
     [space, three, frame, dims, malls],
   )
+  useLayoutEffect(() => {
+    if (!plot) return
+    capture.current = (s) =>
+      plane(s, { k: frame.k, x: (frame.x * s.w) / space.w, y: (frame.y * s.h) / space.h }, dims, malls)
+    return () => {
+      capture.current = null
+    }
+  }, [plot, space, frame, dims, malls, capture])
   useLayoutEffect(() => {
     if (!surface) return
     const resize = () => {
@@ -214,7 +224,14 @@ export function Board({
         {plot && <Layer {...layer} plot={plot} />}
         {three && surface && space.w > 100 && space.h > 100 && (
           <Suspense fallback={<div className="loading">正在展开三维罗盘…</div>}>
-            <Scene {...layer} surface={surface} actions={actions} onZoom={setZoom} malls={malls} />
+            <Scene
+              {...layer}
+              capture={capture}
+              surface={surface}
+              actions={actions}
+              onZoom={setZoom}
+              malls={malls}
+            />
           </Suspense>
         )}
       </div>

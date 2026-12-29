@@ -33,7 +33,12 @@ export function Layer({
   onHover,
 }: LayerProps) {
   const { w, h } = space
-  const cards = useMemo(() => position(plot, space, pin, offset), [plot, space, pin, offset])
+  const density = plot.anchors.filter((a) => a.x >= 0 && a.x <= w && a.y >= 0 && a.y <= h).length
+  const labels = useMemo(() => ({ ...space, density }), [space, density])
+  const cards = useMemo(
+    () => position(plot, labels, pin, offset, active),
+    [plot, labels, pin, offset, active],
+  )
   const selected = pin || hover || active
   const { small } = measure(space)
   const lineWidth = three ? 1.35 : small ? 1.55 : 2.15
@@ -76,30 +81,9 @@ export function Layer({
             strokeWidth={lineWidth}
           />
         ))}
-        {plot.ends.map((e) => (
-          <text
-            key={e.id}
-            data-axis={e.id}
-            x={e.x}
-            y={e.y + e.h * 0.26}
-            fontWeight="900"
-            letterSpacing={e.h * -0.035}
-            fontSize={e.h / 1.2}
-            textAnchor="middle"
-            fill="#101216"
-            stroke="white"
-            strokeWidth="5"
-            paintOrder="stroke"
-            {...(wordSize(e.word, e.h / 1.2) > e.w
-              ? { textLength: e.w, lengthAdjust: 'spacingAndGlyphs' }
-              : {})}
-          >
-            {e.word}
-          </text>
-        ))}
         {cards.map(({ anchor: a, label: b }) => {
           const lit = b.id === selected
-          const color = lit ? '#285cff' : '#98a4b5'
+          const color = lit ? '#285cff' : three && density > 55 ? '#b3bdca' : '#98a4b5'
           const raw = a.raw ?? a
           const displaced = Math.abs(a.x - b.x) > b.w / 2 || Math.abs(a.y - b.y) > b.h / 2
           return (
@@ -135,6 +119,31 @@ export function Layer({
             </g>
           )
         })}
+        <g pointerEvents="none">
+          {plot.ends.map((e) => (
+            <g key={e.id}>
+              <rect x={e.x - e.w / 2 - 1} y={e.y - e.h / 2} width={e.w + 2} height={e.h} fill="#fff" />
+              <text
+                data-axis={e.id}
+                x={e.x}
+                y={e.y + e.h * 0.245}
+                fontWeight="900"
+                letterSpacing={e.h * -0.026}
+                fontSize={e.h / 1.58}
+                textAnchor="middle"
+                fill="#101216"
+                stroke="white"
+                strokeWidth="5"
+                paintOrder="stroke"
+                {...(wordSize(e.word, e.h / 1.58) * 1.08 > e.w - 4
+                  ? { textLength: e.w - 4, lengthAdjust: 'spacingAndGlyphs' }
+                  : {})}
+              >
+                {e.word}
+              </text>
+            </g>
+          ))}
+        </g>
         <g
           onKeyDown={(e) => {
             const id = (e.target as Element).closest('[data-mall]')?.getAttribute('data-mall')
@@ -151,7 +160,7 @@ export function Layer({
             <Badge
               key={label.id}
               label={label}
-              space={space}
+              space={labels}
               mall={anchor.mall}
               active={label.id === selected}
               changed={changed.has(label.id)}

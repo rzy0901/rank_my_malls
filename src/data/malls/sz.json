@@ -5,11 +5,16 @@
     "name_zh": "深圳湾万象城",
     "name_en": "MixC Shenzhen Bay",
     "district": "南山·后海",
+    "region": "南山",
+    "address": "南山区科苑南路2888号",
+    "amapId": "B02F38ZQUM",
+    "featured": true,
     "logo_url": "/logos/sz/mixc_bay.png",
     "ai_default": {
-      "big": 56,
+      "big": 65,
       "rich": 100,
-      "chill": 89
+      "chill": 95,
+      "food": 74
     },
     "ai_note": "看完人才公园的日落再来逛橱窗，风景和价签都很有冲击力。",
     "updated_at": "2026-12-29"
@@ -20,11 +25,16 @@
     "name_zh": "万象天地",
     "name_en": "MixC World",
     "district": "南山·高新园",
+    "region": "南山",
+    "address": "南山区深南大道9668号",
+    "amapId": "B0FFF540NK",
+    "featured": true,
     "logo_url": "/logos/sz/mixc_world.png",
     "ai_default": {
-      "big": 70,
-      "rich": 89,
-      "chill": 41
+      "big": 79,
+      "rich": 97,
+      "chill": 31,
+      "food": 98
     },
     "ai_note": "从大象一路逛到里巷，潮牌浓度和周末人流一起拉满。",
     "updated_at": "2026-12-29"
@@ -35,11 +45,16 @@
     "name_zh": "深业上城",
     "name_en": "UpperHills",
     "district": "福田·莲花山",
+    "region": "福田",
+    "address": "福田区皇岗路5001号",
+    "amapId": "B02F38RA75",
+    "featured": true,
     "logo_url": "/logos/sz/upperhills.png",
     "ai_default": {
-      "big": 81,
-      "rich": 81,
-      "chill": 85
+      "big": 90,
+      "rich": 94,
+      "chill": 93,
+      "food": 93
     },
     "ai_note": "彩色小镇拍完照，走天桥去公园才是隐藏的下半场。",
     "updated_at": "2026-12-29"
@@ -50,14 +65,23 @@
     "name_zh": "壹方城",
     "name_en": "Uniwalk",
     "district": "宝安中心",
+    "region": "宝安",
+    "address": "宝安区新湖路99号",
+    "featured": true,
+    "aliases": [
+      "宝安壹方城",
+      "前海壹方城"
+    ],
     "logo_url": "/logos/sz/uniwalk.png",
     "ai_default": {
       "big": 100,
-      "rich": 59,
-      "chill": 19
+      "rich": 80,
+      "chill": 8,
+      "food": 100
     },
     "ai_note": "中庭开阔也架不住饭点的人，找一家店先确认在哪个区。",
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-29",
+    "amapId": "B0FFIRU7K1"
   },
   {
     "id": "sz_one_avenue",
@@ -65,11 +89,16 @@
     "name_zh": "卓悦中心",
     "name_en": "One Avenue",
     "district": "福田·岗厦",
+    "region": "福田",
+    "address": "福田区福华一路348号",
+    "amapId": "B0FFL71RMY",
+    "featured": true,
     "logo_url": "/logos/sz/one_avenue.png",
     "ai_default": {
-      "big": 89,
-      "rich": 74,
-      "chill": 56
+      "big": 95,
+      "rich": 90,
+      "chill": 57,
+      "food": 96
     },
     "ai_note": "地上街区适合饭后散步，地下通道则考验方向感。",
     "updated_at": "2026-12-29"
@@ -80,11 +109,20 @@
     "name_zh": "星河 COCO Park",
     "name_en": "COCO Park",
     "district": "福田·购物公园",
+    "region": "福田",
+    "address": "福田区福华三路269号",
+    "amapId": "B0HBMHLQ5G",
+    "featured": true,
+    "aliases": [
+      "福田星河COCO Park",
+      "购物公园"
+    ],
     "logo_url": "/logos/sz/coco_park.png",
     "ai_default": {
-      "big": 48,
-      "rich": 63,
-      "chill": 26
+      "big": 52,
+      "rich": 85,
+      "chill": 12,
+      "food": 95
     },
     "ai_note": "白天逛店晚上微醺，越靠近酒吧街越难安静聊天。",
     "updated_at": "2026-12-29"
@@ -95,11 +133,16 @@
     "name_zh": "K11 ECOAST",
     "name_en": "K11 Ecoast",
     "district": "南山·太子湾",
+    "region": "南山",
+    "address": "南山区太子湾路56号",
+    "amapId": "B0I1NCDQF9",
+    "featured": true,
     "logo_url": "/logos/sz/k11_ecoast.png",
     "ai_default": {
-      "big": 63,
-      "rich": 93,
-      "chill": 100
+      "big": 72,
+      "rich": 98,
+      "chill": 100,
+      "food": 78
     },
     "ai_note": "看展走到海滨长廊，吹一阵风连赶船都显得浪漫。",
     "updated_at": "2026-12-29"
@@ -110,11 +153,19 @@
     "name_zh": "罗湖万象城",
     "name_en": "The MixC",
     "district": "罗湖·大剧院",
+    "region": "罗湖",
+    "address": "罗湖区宝安南路1881号",
+    "amapId": "B02F30AAQI",
+    "featured": true,
+    "aliases": [
+      "深圳万象城"
+    ],
     "logo_url": "/logos/sz/luohu_mixc.png",
     "ai_default": {
-      "big": 78,
-      "rich": 96,
-      "chill": 63
+      "big": 88,
+      "rich": 99,
+      "chill": 67,
+      "food": 82
     },
     "ai_note": "老牌奢场依旧镇得住场子，冰场边倒很有烟火气。",
     "updated_at": "2026-12-29"
@@ -125,11 +176,16 @@
     "name_zh": "京基百纳空间",
     "name_en": "KK Mall",
     "district": "罗湖·大剧院",
+    "region": "罗湖",
+    "address": "罗湖区深南东路5016号",
+    "amapId": "B02F37WKV4",
+    "featured": true,
     "logo_url": "/logos/sz/kkmall.png",
     "ai_default": {
-      "big": 37,
-      "rich": 78,
-      "chill": 74
+      "big": 36,
+      "rich": 92,
+      "chill": 79,
+      "food": 48
     },
     "ai_note": "紧邻地标高楼，绕一圈买衣服看电影不费腿。",
     "updated_at": "2026-12-29"
@@ -137,17 +193,26 @@
   {
     "id": "sz_kkone",
     "city": "sz",
-    "name_zh": "京基滨河时代",
+    "name_zh": "KK ONE",
     "name_en": "KK ONE",
     "district": "福田·下沙",
+    "region": "福田",
+    "address": "福田区滨河大道9289号",
+    "featured": true,
+    "aliases": [
+      "KKONE购物中心",
+      "京基滨河时代"
+    ],
     "logo_url": "/logos/sz/kkone.png",
     "ai_default": {
-      "big": 33,
-      "rich": 41,
-      "chill": 37
+      "big": 29,
+      "rich": 47,
+      "chill": 22,
+      "food": 59
     },
     "ai_note": "下沙年轻人的饭堂，工作日晚饭也能吃出周末气氛。",
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-29",
+    "amapId": "B0FFL3QBAW"
   },
   {
     "id": "sz_kingglory",
@@ -155,11 +220,16 @@
     "name_zh": "金光华广场",
     "name_en": "King Glory Plaza",
     "district": "罗湖·国贸",
+    "region": "罗湖",
+    "address": "罗湖区人民南路2028号",
+    "amapId": "B02F37V5IR",
+    "featured": true,
     "logo_url": "/logos/sz/kingglory.png",
     "ai_default": {
-      "big": 44,
-      "rich": 52,
-      "chill": 30
+      "big": 45,
+      "rich": 69,
+      "chill": 17,
+      "food": 42
     },
     "ai_note": "从地铁直达的老朋友，过关后约饭总有人提名这里。",
     "updated_at": "2026-12-29"
@@ -170,14 +240,22 @@
     "name_zh": "海岸城",
     "name_en": "Coastal City",
     "district": "南山·后海",
+    "region": "南山",
+    "address": "南山区文心五路33号",
+    "featured": true,
+    "aliases": [
+      "南山海岸城"
+    ],
     "logo_url": "/logos/sz/coastal_city.png",
     "ai_default": {
-      "big": 74,
-      "rich": 48,
-      "chill": 15
+      "big": 83,
+      "rich": 62,
+      "chill": 5,
+      "food": 94
     },
     "ai_note": "二楼步行街四通八达，碰上饭点每家门口都在叫号。",
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-29",
+    "amapId": "B02F37TR93"
   },
   {
     "id": "sz_sea_world",
@@ -185,11 +263,16 @@
     "name_zh": "海上世界",
     "name_en": "Sea World",
     "district": "南山·蛇口",
+    "region": "南山",
+    "address": "南山区蛇口望海路1128号",
+    "amapId": "B02F302560",
+    "featured": true,
     "logo_url": "/logos/sz/sea_world.png",
     "ai_default": {
-      "big": 59,
-      "rich": 67,
-      "chill": 81
+      "big": 68,
+      "rich": 87,
+      "chill": 89,
+      "food": 92
     },
     "ai_note": "围着明华轮散步再找家露天餐厅，慢慢吃到夜景亮灯。",
     "updated_at": "2026-12-29"
@@ -200,11 +283,16 @@
     "name_zh": "欢乐海岸",
     "name_en": "OCT Harbour",
     "district": "南山·华侨城",
+    "region": "南山",
+    "address": "南山区滨海大道2008号",
+    "amapId": "B02F38J6TZ",
+    "featured": true,
     "logo_url": "/logos/sz/oct_bay.png",
     "ai_default": {
-      "big": 93,
-      "rich": 70,
-      "chill": 96
+      "big": 96,
+      "rich": 89,
+      "chill": 99,
+      "food": 89
     },
     "ai_note": "水边绕一大圈才发现，今天最值得逛的是商店外面。",
     "updated_at": "2026-12-29"
@@ -215,11 +303,16 @@
     "name_zh": "益田假日广场",
     "name_en": "Yitian Holiday Plaza",
     "district": "南山·世界之窗",
+    "region": "南山",
+    "address": "南山区深南大道9028号",
+    "amapId": "B02F37TRST",
+    "featured": true,
     "logo_url": "/logos/sz/yitian.png",
     "ai_default": {
-      "big": 52,
-      "rich": 85,
-      "chill": 59
+      "big": 59,
+      "rich": 96,
+      "chill": 61,
+      "food": 63
     },
     "ai_note": "窗外是景区的人山人海，里面喝杯咖啡反而清静。",
     "updated_at": "2026-12-29"
@@ -230,11 +323,16 @@
     "name_zh": "来福士广场",
     "name_en": "Raffles City",
     "district": "南山·南油",
+    "region": "南山",
+    "address": "南山区南海大道2163号",
+    "amapId": "B0FFK9RVHY",
+    "featured": true,
     "logo_url": "/logos/sz/raffles.png",
     "ai_default": {
-      "big": 30,
-      "rich": 44,
-      "chill": 70
+      "big": 24,
+      "rich": 54,
+      "chill": 77,
+      "food": 51
     },
     "ai_note": "店铺好找、绕路不多，平日下班顺路吃饭很省心。",
     "updated_at": "2026-12-29"
@@ -245,11 +343,16 @@
     "name_zh": "壹方天地",
     "name_en": "Uniworld",
     "district": "龙华·龙华街道",
+    "region": "龙华",
+    "address": "龙华区人民路4022号",
+    "amapId": "B0FFG9SLY5",
+    "featured": true,
     "logo_url": "/logos/sz/uniworld.png",
     "ai_default": {
-      "big": 96,
-      "rich": 30,
-      "chill": 48
+      "big": 99,
+      "rich": 21,
+      "chill": 40,
+      "food": 99
     },
     "ai_note": "从一个区走到下一个区，本来只想买奶茶却逛完半天。",
     "updated_at": "2026-12-29"
@@ -260,11 +363,19 @@
     "name_zh": "大仟里",
     "name_en": "Maxland",
     "district": "宝安·坪洲",
+    "region": "宝安",
+    "address": "宝安区海城路3号",
+    "amapId": "B0IGMRC0PF",
+    "featured": true,
+    "aliases": [
+      "宝安大仟里"
+    ],
     "logo_url": "/logos/sz/maxland.png",
     "ai_default": {
-      "big": 67,
-      "rich": 22,
-      "chill": 33
+      "big": 76,
+      "rich": 9,
+      "chill": 18,
+      "food": 85
     },
     "ai_note": "地铁出来吃喝玩乐全包，周末亲子客把电梯排满。",
     "updated_at": "2026-12-29"
@@ -275,11 +386,16 @@
     "name_zh": "东海缤纷天地",
     "name_en": "East Pacific Mall",
     "district": "福田·车公庙",
+    "region": "福田",
+    "address": "福田区深南大道7888号",
+    "amapId": "B0FFH0IIEL",
+    "featured": true,
     "logo_url": "/logos/sz/eastpacific.png",
     "ai_default": {
-      "big": 11,
-      "rich": 37,
-      "chill": 67
+      "big": 17,
+      "rich": 36,
+      "chill": 69,
+      "food": 25
     },
     "ai_note": "藏在写字楼之间的小天地，错开工作餐就好走许多。",
     "updated_at": "2026-12-29"
@@ -290,11 +406,16 @@
     "name_zh": "连城新天地",
     "name_en": "Link City",
     "district": "福田·会展中心",
+    "region": "福田",
+    "address": "福田区福华路会展中心站至购物公园站",
+    "amapId": "B0FFF5W5HH",
+    "featured": true,
     "logo_url": "/logos/sz/linkcity.png",
     "ai_default": {
-      "big": 26,
-      "rich": 11,
-      "chill": 11
+      "big": 14,
+      "rich": 3,
+      "chill": 3,
+      "food": 79
     },
     "ai_note": "地下长街躲雨一流，逆着通勤人潮走得有点技术。",
     "updated_at": "2026-12-29"
@@ -305,11 +426,16 @@
     "name_zh": "罗湖商业城",
     "name_en": "Luohu Commercial City",
     "district": "罗湖口岸",
+    "region": "罗湖",
+    "address": "罗湖区广场路25号",
+    "amapId": "B02F37VRWV",
+    "featured": true,
     "logo_url": "/logos/sz/luohu_city.png",
     "ai_default": {
-      "big": 19,
-      "rich": 7,
-      "chill": 7
+      "big": 4,
+      "rich": 2,
+      "chill": 2,
+      "food": 5
     },
     "ai_note": "小档口从裁缝排到皮具，刚出关就得切换到讲价模式。",
     "updated_at": "2026-12-29"
@@ -317,14 +443,23 @@
   {
     "id": "sz_maoye",
     "city": "sz",
-    "name_zh": "茂业天地",
+    "name_zh": "华强北茂业天地",
     "name_en": "Maoye Mall",
     "district": "福田·华强北",
+    "region": "福田",
+    "address": "福田区华强北路东方时代广场",
+    "amapId": "B02F37WK5B",
+    "featured": true,
+    "aliases": [
+      "华强北茂业百货",
+      "茂业天地"
+    ],
     "logo_url": "/logos/sz/maoye.png",
     "ai_default": {
-      "big": 41,
-      "rich": 15,
-      "chill": 22
+      "big": 39,
+      "rich": 6,
+      "chill": 11,
+      "food": 15
     },
     "ai_note": "老百货按层慢慢淘，碰上促销日扶梯口尤其热闹。",
     "updated_at": "2026-12-29"
@@ -335,11 +470,16 @@
     "name_zh": "赛格电子市场",
     "name_en": "SEG Electronics",
     "district": "福田·华强北",
+    "region": "福田",
+    "address": "福田区华强北路1002号",
+    "amapId": "B02F38ZS3U",
+    "featured": true,
     "logo_url": "/logos/sz/seg.png",
     "ai_default": {
-      "big": 22,
-      "rich": 4,
-      "chill": 0
+      "big": 7,
+      "rich": 1,
+      "chill": 0,
+      "food": 1
     },
     "ai_note": "柜台挨着柜台，几步路就能凑齐一套电脑配件。",
     "updated_at": "2026-12-29"
@@ -350,14 +490,19 @@
     "name_zh": "东门町广场",
     "name_en": "Dongmen Town",
     "district": "罗湖·东门",
+    "region": "罗湖",
+    "address": "罗湖区人民北路1001-2号",
+    "featured": true,
     "logo_url": "/logos/sz/dongmen.png",
     "ai_default": {
-      "big": 0,
+      "big": 1,
       "rich": 0,
-      "chill": 4
+      "chill": 1,
+      "food": 87
     },
     "ai_note": "举着小吃穿过人群，预算压力比通行压力小得多。",
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-29",
+    "amapId": "B02F37UMAT"
   },
   {
     "id": "sz_cococity",
@@ -365,11 +510,19 @@
     "name_zh": "星河龙华 COCO City",
     "name_en": "COCO City",
     "district": "龙华·白石龙",
+    "region": "龙华",
+    "address": "龙华区龙华大道1002号",
+    "amapId": "B0FFFQ1HT3",
+    "featured": true,
+    "aliases": [
+      "星河COCO City民治店"
+    ],
     "logo_url": "/logos/sz/cococity.png",
     "ai_default": {
-      "big": 15,
-      "rich": 19,
-      "chill": 52
+      "big": 48,
+      "rich": 8,
+      "chill": 45,
+      "food": 58
     },
     "ai_note": "住附近会常来的社区场，买杯饮料再去超市刚好。",
     "updated_at": "2026-12-29"
@@ -380,11 +533,16 @@
     "name_zh": "汇港购物中心",
     "name_en": "Gateway One",
     "district": "南山·蛇口",
+    "region": "南山",
+    "address": "南山区工业三路1号",
+    "amapId": "B0FFI99Y4E",
+    "featured": true,
     "logo_url": "/logos/sz/garden.png",
     "ai_default": {
-      "big": 4,
-      "rich": 56,
-      "chill": 93
+      "big": 27,
+      "rich": 77,
+      "chill": 98,
+      "food": 31
     },
     "ai_note": "从地铁站走出来喝杯咖啡，比船边少几分喧闹。",
     "updated_at": "2026-12-29"
@@ -395,11 +553,16 @@
     "name_zh": "海雅缤纷城",
     "name_en": "Haiya Mega Mall",
     "district": "宝安·新安",
+    "region": "宝安",
+    "address": "宝安区建安一路99号",
+    "amapId": "B0FFFDQGPV",
+    "featured": true,
     "logo_url": "/logos/sz/haiya.png",
     "ai_default": {
-      "big": 85,
-      "rich": 26,
-      "chill": 44
+      "big": 93,
+      "rich": 16,
+      "chill": 33,
+      "food": 77
     },
     "ai_note": "从看剧到聚餐都能安排，逛全场记得穿双好走的鞋。",
     "updated_at": "2026-12-29"
@@ -407,16 +570,1433 @@
   {
     "id": "sz_central_walk",
     "city": "sz",
-    "name_zh": "怡景中心城",
-    "name_en": "Central Walk",
+    "name_zh": "领展中心城",
+    "name_en": "Link CentralWalk",
     "district": "福田·会展中心",
+    "region": "福田",
+    "address": "福田区福华一路3号",
+    "amapId": "B02F37TPHK",
+    "featured": true,
+    "aliases": [
+      "怡景中心城",
+      "Central Walk"
+    ],
     "logo_url": "/logos/sz/central_walk.png",
     "ai_default": {
-      "big": 7,
-      "rich": 33,
-      "chill": 78
+      "big": 46,
+      "rich": 27,
+      "chill": 84,
+      "food": 53
     },
     "ai_note": "趁写字楼还没下班去下沉广场，能偷到一段悠闲午后。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_tanglang",
+    "city": "sz",
+    "name_zh": "塘朗城",
+    "name_en": "Tanglang City",
+    "district": "南山·塘朗",
+    "region": "南山",
+    "address": "南山区留仙大道3333号",
+    "campus": "南科大周边",
+    "amapId": "B0FFKTT2DP",
+    "aliases": [
+      "塘朗城广场",
+      "塘朗站"
+    ],
+    "logo_url": "/logos/sz/tanglang.png",
+    "ai_default": {
+      "big": 38,
+      "rich": 42,
+      "chill": 32,
+      "food": 65
+    },
+    "ai_note": "南科大同学过天桥就能集合，吃饭、唱歌和补零食一趟搞定。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_baoneng",
+    "city": "sz",
+    "name_zh": "宝能环球汇",
+    "name_en": "Baoneng Global Mall",
+    "district": "南山·塘朗宝能城",
+    "region": "南山",
+    "address": "南山区留仙大道3288号",
+    "campus": "南科大周边",
+    "amapId": "B0G0LCIOCQ",
+    "aliases": [
+      "宝能环球汇西丽店",
+      "宝能城",
+      "塘朗站"
+    ],
+    "logo_url": "/logos/sz/baoneng.png",
+    "ai_default": {
+      "big": 77,
+      "rich": 68,
+      "chill": 88,
+      "food": 72
+    },
+    "ai_note": "宝能城里绕一圈再挑餐厅，空间够大，饭点也能慢慢走。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_xili_rainbow",
+    "city": "sz",
+    "name_zh": "西丽天虹",
+    "name_en": "Rainbow Xili",
+    "district": "南山·西丽",
+    "region": "南山",
+    "address": "南山区留仙大道1380号",
+    "campus": "南科大周边",
+    "amapId": "B02F37SNGW",
+    "logo_url": "/logos/sz/xili_rainbow.png",
+    "ai_default": {
+      "big": 6,
+      "rich": 10,
+      "chill": 21,
+      "food": 16
+    },
+    "ai_note": "宿舍日用品快用完时的救星，拎着大袋回学校才想起买多了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_holiday_lane",
+    "city": "sz",
+    "name_zh": "益田假日里",
+    "name_en": "Yitian Holiday Lane",
+    "district": "南山·大学城",
+    "region": "南山",
+    "address": "南山区留仙大道4168号",
+    "campus": "南科大周边",
+    "amapId": "B0FFKYACVH",
+    "aliases": [
+      "众冠益田假日里",
+      "众冠时代广场"
+    ],
+    "logo_url": "/logos/sz/holiday_lane.png",
+    "ai_default": {
+      "big": 44,
+      "rich": 58,
+      "chill": 58,
+      "food": 69
+    },
+    "ai_note": "结束一天实验来吃顿饭，碰上同学的概率比偶遇空桌还高。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_cloud_vanke",
+    "city": "sz",
+    "name_zh": "云城万科里",
+    "name_en": "Vanke Mall Cloud City",
+    "district": "南山·留仙洞",
+    "region": "南山",
+    "address": "南山区打石一路万科云城",
+    "campus": "南科大周边",
+    "logo_url": "/logos/sz/cloud_vanke.png",
+    "ai_default": {
+      "big": 62,
+      "rich": 61,
+      "chill": 80,
+      "food": 54
+    },
+    "ai_note": "写字楼之间藏着不少吃饭的地方，错过午高峰就很自在。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_fangda",
+    "city": "sz",
+    "name_zh": "方大城购物中心",
+    "name_en": "Fangda City",
+    "district": "南山·龙珠",
+    "region": "南山",
+    "address": "南山区龙珠四路方大城",
+    "logo_url": "/logos/sz/fangda.png",
+    "ai_default": {
+      "big": 41,
+      "rich": 55,
+      "chill": 87,
+      "food": 34
+    },
+    "ai_note": "周边住户和上班族轮着来，下午的空档适合一个人吃饭。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_shirble",
+    "city": "sz",
+    "name_zh": "岁宝龙珠店",
+    "name_en": "Shirble Plaza",
+    "district": "南山·龙珠",
+    "region": "南山",
+    "address": "南山区龙珠大道33号",
+    "amapId": "B02F37WLEB",
+    "logo_url": "/logos/sz/shirble.png",
+    "ai_default": {
+      "big": 2,
+      "rich": 13,
+      "chill": 55,
+      "food": 9
+    },
+    "ai_note": "不靠打卡装置，靠家门口能买齐一周的必需品。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_bingo",
+    "city": "sz",
+    "name_zh": "缤果空间",
+    "name_en": "Bingo Space",
+    "district": "龙华·深圳北站",
+    "region": "龙华",
+    "address": "龙华区民塘路深圳北站东广场",
+    "campus": "南科大周边",
+    "aliases": [
+      "深圳北站缤果空间"
+    ],
+    "logo_url": "/logos/sz/bingo.png",
+    "ai_default": {
+      "big": 12,
+      "rich": 31,
+      "chill": 15,
+      "food": 38
+    },
+    "ai_note": "见缝插针挑一份快餐，吃完记得给进站安检留时间。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_swan",
+    "city": "sz",
+    "name_zh": "华侨城创意园",
+    "name_en": "OCT-LOFT",
+    "district": "南山·华侨城",
+    "region": "南山",
+    "address": "南山区锦绣北街8号",
+    "amapId": "B02F37UD4F",
+    "aliases": [
+      "华侨城创意文化园"
+    ],
+    "logo_url": "/logos/sz/swan.png",
+    "ai_default": {
+      "big": 60,
+      "rich": 75,
+      "chill": 96,
+      "food": 43
+    },
+    "ai_note": "小店散在旧厂房里，买不买东西都适合拿相机走一圈。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_garden_city",
+    "city": "sz",
+    "name_zh": "花园城中心",
+    "name_en": "Garden City",
+    "district": "南山·蛇口",
+    "region": "南山",
+    "address": "南山区南海大道1090号",
+    "amapId": "B0FFI1NRV5",
+    "aliases": [
+      "招商花园城"
+    ],
+    "logo_url": "/logos/sz/garden_city.png",
+    "ai_default": {
+      "big": 51,
+      "rich": 46,
+      "chill": 70,
+      "food": 39
+    },
+    "ai_note": "超市和家庭餐厅撑起周末，逛完还有体力去附近散步。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_huanlesong",
+    "city": "sz",
+    "name_zh": "南山欢乐颂",
+    "name_en": "Fun²",
+    "district": "南山·南头",
+    "region": "南山",
+    "address": "南山区南新路3030号",
+    "amapId": "B02F37WOAU",
+    "logo_url": "/logos/sz/huanlesong.png",
+    "ai_default": {
+      "big": 28,
+      "rich": 23,
+      "chill": 29,
+      "food": 32
+    },
+    "ai_note": "老街区里的生活补给点，晚饭时间比下午茶更有存在感。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_rpark",
+    "city": "sz",
+    "name_zh": "深圳湾睿印",
+    "name_en": "RAIL IN",
+    "district": "南山·深圳湾",
+    "region": "南山",
+    "address": "南山区白石三道与深湾二路交会处",
+    "amapId": "B0JG2HBC0O",
+    "logo_url": "/logos/sz/rpark.png",
+    "ai_default": {
+      "big": 40,
+      "rich": 91,
+      "chill": 94,
+      "food": 57
+    },
+    "ai_note": "户外绿意和海风把节奏拉慢，喝杯咖啡比赶场购物更舒服。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_mixc_qianhai",
+    "city": "sz",
+    "name_zh": "万象前海",
+    "name_en": "MixC Qianhai",
+    "district": "南山·桂湾",
+    "region": "南山",
+    "address": "南山区桂湾四路169号",
+    "amapId": "B0HUY5T7RT",
+    "logo_url": "/logos/sz/mixc_qianhai.png",
+    "ai_default": {
+      "big": 80,
+      "rich": 93,
+      "chill": 91,
+      "food": 62
+    },
+    "ai_note": "光线明亮，路线大方，工作日下午尤其适合安静逛店。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_uniway",
+    "city": "sz",
+    "name_zh": "前海壹方汇",
+    "name_en": "Uniway",
+    "district": "南山·桂湾",
+    "region": "南山",
+    "address": "南山区听海大道5059号",
+    "logo_url": "/logos/sz/uniway.png",
+    "ai_default": {
+      "big": 55,
+      "rich": 82,
+      "chill": 82,
+      "food": 52
+    },
+    "ai_note": "从地铁出来就能接上开放街区，边吃边走很顺路。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0J6B5UREG"
+  },
+  {
+    "id": "sz_hongshan",
+    "city": "sz",
+    "name_zh": "红山6979",
+    "name_en": "Hongshan 6979",
+    "district": "龙华·红山",
+    "region": "龙华",
+    "address": "龙华区红木街红山站旁",
+    "logo_url": "/logos/sz/hongshan.png",
+    "ai_default": {
+      "big": 92,
+      "rich": 70,
+      "chill": 72,
+      "food": 88
+    },
+    "ai_note": "餐厅和剧场散在独栋之间，约饭最好发具体的门牌号。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_rainbow_hq",
+    "city": "sz",
+    "name_zh": "龙华天虹购物中心",
+    "name_en": "Rainbow Longhua",
+    "district": "龙华·红山",
+    "region": "龙华",
+    "address": "龙华区龙华人民路2020号",
+    "amapId": "B0HBLZ9LFM",
+    "aliases": [
+      "龙华九方",
+      "九方购物中心龙华店"
+    ],
+    "logo_url": "/logos/sz/rainbow_hq.png",
+    "ai_default": {
+      "big": 63,
+      "rich": 28,
+      "chill": 42,
+      "food": 46
+    },
+    "ai_note": "家用和餐饮都好找，推购物车的客人比拿相机的多。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_ico",
+    "city": "sz",
+    "name_zh": "龙华星河 iCO",
+    "name_en": "Galaxy iCO",
+    "district": "龙华·龙华广场",
+    "region": "龙华",
+    "address": "龙华区东环二路112号",
+    "amapId": "B0G2TX94ZO",
+    "logo_url": "/logos/sz/ico.png",
+    "ai_default": {
+      "big": 43,
+      "rich": 49,
+      "chill": 37,
+      "food": 55
+    },
+    "ai_note": "逛完公园再来吃饭，刚好赶上附近一家人都出门。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_zuoling",
+    "city": "sz",
+    "name_zh": "佐阾香颂",
+    "name_en": "Zollife Xiangsong",
+    "district": "龙华·民治",
+    "region": "龙华",
+    "address": "龙华区民治大道795号",
+    "logo_url": "/logos/sz/zuoling.png",
+    "ai_default": {
+      "big": 0,
+      "rich": 20,
+      "chill": 59,
+      "food": 28
+    },
+    "ai_note": "小而够用的邻里商业，晚饭后走两步买点甜的。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_mh",
+    "city": "sz",
+    "name_zh": "观澜湖新城",
+    "name_en": "MH Mall",
+    "district": "龙华·观澜",
+    "region": "龙华",
+    "address": "龙华区高尔夫大道8号",
+    "amapId": "B0FFFDNINF",
+    "logo_url": "/logos/sz/mh.png",
+    "ai_default": {
+      "big": 94,
+      "rich": 84,
+      "chill": 90,
+      "food": 67
+    },
+    "ai_note": "开阔的户外街区适合慢慢晃，带娃放电比逛专柜更合适。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_injoy",
+    "city": "sz",
+    "name_zh": "卓悦汇",
+    "name_en": "In Joy",
+    "district": "福田·上梅林",
+    "region": "福田",
+    "address": "福田区中康路126号",
+    "amapId": "B0G2MNV7E4",
+    "logo_url": "/logos/sz/injoy.png",
+    "ai_default": {
+      "big": 78,
+      "rich": 64,
+      "chill": 14,
+      "food": 91
+    },
+    "ai_note": "地铁一到饭点就把人送进来，选餐厅先看等位号码。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_wongtee",
+    "city": "sz",
+    "name_zh": "皇庭广场",
+    "name_en": "Wongtee Plaza",
+    "district": "福田·会展中心",
+    "region": "福田",
+    "address": "福田区福华三路118号",
+    "amapId": "B02F38MI0C",
+    "logo_url": "/logos/sz/wongtee.png",
+    "ai_default": {
+      "big": 75,
+      "rich": 81,
+      "chill": 43,
+      "food": 86
+    },
+    "ai_note": "商圈正中间的聚餐备选，走地下通道时别错过岔口。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_third_space",
+    "city": "sz",
+    "name_zh": "福田星河第三空间",
+    "name_en": "Third Space",
+    "district": "福田·彩田",
+    "region": "福田",
+    "address": "福田区彩田南路3069号",
+    "amapId": "B0L26ME9NK",
+    "logo_url": "/logos/sz/third_space.png",
+    "ai_default": {
+      "big": 34,
+      "rich": 95,
+      "chill": 97,
+      "food": 4
+    },
+    "ai_note": "家居展厅越看越宽敞，回家才发现客厅有点小。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_incity",
+    "city": "sz",
+    "name_zh": "印力中心",
+    "name_en": "SCP Plaza",
+    "district": "福田·农林",
+    "region": "福田",
+    "address": "福田区农林路69号",
+    "amapId": "B02F38MHGS",
+    "aliases": [
+      "深国投广场"
+    ],
+    "logo_url": "/logos/sz/incity.png",
+    "ai_default": {
+      "big": 54,
+      "rich": 72,
+      "chill": 64,
+      "food": 41
+    },
+    "ai_note": "街坊买菜和午休白领的路线交汇，错峰时最舒服。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_joycity",
+    "city": "sz",
+    "name_zh": "深圳大悦城",
+    "name_en": "Joy City",
+    "district": "宝安·灵芝",
+    "region": "宝安",
+    "address": "宝安区创业二路与前进一路交会处",
+    "amapId": "B0IRR7HSKB",
+    "logo_url": "/logos/sz/joycity.png",
+    "ai_default": {
+      "big": 97,
+      "rich": 79,
+      "chill": 44,
+      "food": 90
+    },
+    "ai_note": "大中庭连着层层店铺，临时进来躲雨很容易逛到天黑。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_haiya_bao",
+    "city": "sz",
+    "name_zh": "宝安天虹",
+    "name_en": "Rainbow Bao'an",
+    "district": "宝安·新安",
+    "region": "宝安",
+    "address": "宝安区创业一路1018号",
+    "amapId": "B02F305A3N",
+    "logo_url": "/logos/sz/haiya_bao.png",
+    "ai_default": {
+      "big": 13,
+      "rich": 11,
+      "chill": 35,
+      "food": 14
+    },
+    "ai_note": "老百货式的按层购物，赶时间买几件衣服很直接。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_longgang_vanke",
+    "city": "sz",
+    "name_zh": "龙岗万科广场",
+    "name_en": "Vanke Plaza",
+    "district": "龙岗·龙城",
+    "region": "龙岗",
+    "address": "龙岗区龙翔大道7188号",
+    "amapId": "B0LKV53USQ",
+    "logo_url": "/logos/sz/longgang_vanke.png",
+    "ai_default": {
+      "big": 89,
+      "rich": 63,
+      "chill": 34,
+      "food": 84
+    },
+    "ai_note": "从正餐到看电影都能解决，周末基本是全家出动。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_coco_park_lg",
+    "city": "sz",
+    "name_zh": "龙岗星河 COCO Park",
+    "name_en": "COCO Park Longgang",
+    "district": "龙岗·爱联",
+    "region": "龙岗",
+    "address": "龙岗区爱南路666号",
+    "amapId": "B02F38M8MV",
+    "logo_url": "/logos/sz/coco_park_lg.png",
+    "ai_default": {
+      "big": 82,
+      "rich": 60,
+      "chill": 66,
+      "food": 70
+    },
+    "ai_note": "餐厅和日常零售安排得齐，活动散场时热闹值上一个档。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_buji",
+    "city": "sz",
+    "name_zh": "布吉万象汇",
+    "name_en": "MixC One Buji",
+    "district": "龙岗·布吉",
+    "region": "龙岗",
+    "address": "龙岗区翔鸽路2号",
+    "amapId": "B0FFHT5MX7",
+    "logo_url": "/logos/sz/buji.png",
+    "ai_default": {
+      "big": 81,
+      "rich": 51,
+      "chill": 16,
+      "food": 76
+    },
+    "ai_note": "周边居民下班直奔饭点，排队的奶茶店能当路标。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_mixc_food",
+    "city": "sz",
+    "name_zh": "万象食家",
+    "name_en": "MixC Foodie",
+    "district": "罗湖·笋岗",
+    "region": "罗湖",
+    "address": "罗湖区梅园路71号",
+    "logo_url": "/logos/sz/mixc_food.png",
+    "ai_default": {
+      "big": 70,
+      "rich": 78,
+      "chill": 65,
+      "food": 97
+    },
+    "ai_note": "从生鲜逛到甜品，胃口跟着楼层打开，空着肚子来最合适。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0G23K7W60"
+  },
+  {
+    "id": "sz_kktime",
+    "city": "sz",
+    "name_zh": "京基水贝广场",
+    "name_en": "KK TIME",
+    "district": "罗湖·水贝",
+    "region": "罗湖",
+    "address": "罗湖区水贝二路81号",
+    "amapId": "B0H1ZA5R5Y",
+    "aliases": [
+      "KKTIME"
+    ],
+    "logo_url": "/logos/sz/kktime.png",
+    "ai_default": {
+      "big": 64,
+      "rich": 74,
+      "chill": 74,
+      "food": 60
+    },
+    "ai_note": "看完珠宝进来喝点东西，歇脚时又顺手安排了一顿正餐。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_sun",
+    "city": "sz",
+    "name_zh": "太阳百货",
+    "name_en": "Sun Plaza",
+    "district": "罗湖·东门",
+    "region": "罗湖",
+    "address": "罗湖区解放路2001号",
+    "amapId": "B02F305397",
+    "logo_url": "/logos/sz/sun.png",
+    "ai_default": {
+      "big": 20,
+      "rich": 29,
+      "chill": 7,
+      "food": 19
+    },
+    "ai_note": "东门逛热了就钻进老百货，休息完还能继续扫街。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_carrianna",
+    "city": "sz",
+    "name_zh": "佳宁娜广场",
+    "name_en": "Carrianna Square",
+    "district": "罗湖·国贸",
+    "region": "罗湖",
+    "address": "罗湖区人民南路2002号",
+    "amapId": "B02F306RCJ",
+    "logo_url": "/logos/sz/carrianna.png",
+    "ai_default": {
+      "big": 3,
+      "rich": 35,
+      "chill": 39,
+      "food": 22
+    },
+    "ai_note": "茶楼和老铺比潮牌抢眼，一盅两件就能坐掉半个上午。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_dongmen_maoye",
+    "city": "sz",
+    "name_zh": "东门茂业百货",
+    "name_en": "Maoye Dongmen",
+    "district": "罗湖·东门",
+    "region": "罗湖",
+    "address": "罗湖区东门中路2047号",
+    "amapId": "B02F30A48K",
+    "logo_url": "/logos/sz/dongmen_maoye.png",
+    "ai_default": {
+      "big": 49,
+      "rich": 53,
+      "chill": 10,
+      "food": 12
+    },
+    "ai_note": "换季来淘衣服最对路，出门又是密密麻麻的小吃街。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_shuiwei_square",
+    "city": "sz",
+    "name_zh": "福田卓悦 INTOWN",
+    "name_en": "INTOWN",
+    "district": "福田·金田路",
+    "region": "福田",
+    "address": "福田区金田路2030号",
+    "amapId": "B02F38ST5Y",
+    "logo_url": "/logos/sz/shuiwei_square.png",
+    "ai_default": {
+      "big": 19,
+      "rich": 66,
+      "chill": 19,
+      "food": 66
+    },
+    "ai_note": "上班族的午餐选择题，过了饭点才有空间慢慢讨论答案。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_mingtong",
+    "city": "sz",
+    "name_zh": "明通化妆品市场",
+    "name_en": "Mingtong Cosmetics Market",
+    "district": "福田·华强北",
+    "region": "福田",
+    "address": "福田区华发北路23号",
+    "logo_url": "/logos/sz/mingtong.png",
+    "ai_default": {
+      "big": 11,
+      "rich": 18,
+      "chill": 6,
+      "food": 0
+    },
+    "ai_note": "小推车和批发袋穿梭不停，来买一瓶面霜也要先记好档口。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_cfuture",
+    "city": "sz",
+    "name_zh": "中洲湾",
+    "name_en": "C Future City",
+    "district": "福田·下沙",
+    "region": "福田",
+    "address": "福田区滨河大道9283号",
+    "amapId": "B0GRMU1CG9",
+    "logo_url": "/logos/sz/cfuture.png",
+    "ai_default": {
+      "big": 57,
+      "rich": 88,
+      "chill": 85,
+      "food": 56
+    },
+    "ai_note": "看完数字艺术展再去楼下找吃的，光影装置很容易留住脚步。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_rainbow_bay",
+    "city": "sz",
+    "name_zh": "佐阾虹湾",
+    "name_en": "Zollife Hongwan",
+    "district": "福田·梅林",
+    "region": "福田",
+    "address": "福田区北环大道6098号",
+    "amapId": "B0FFH0OZ91",
+    "logo_url": "/logos/sz/rainbow_bay.png",
+    "ai_default": {
+      "big": 26,
+      "rich": 34,
+      "chill": 51,
+      "food": 33
+    },
+    "ai_note": "住附近会反复来吃的几家店，比专程打卡的理由更实在。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_link_hills",
+    "city": "sz",
+    "name_zh": "中航城君尚",
+    "name_en": "AVIC Center",
+    "district": "福田·华强北",
+    "region": "福田",
+    "address": "福田区中航路1号",
+    "aliases": [
+      "九方购物中心",
+      "华强北九方",
+      "中航城天虹"
+    ],
+    "logo_url": "/logos/sz/link_hills.png",
+    "ai_default": {
+      "big": 74,
+      "rich": 83,
+      "chill": 75,
+      "food": 61
+    },
+    "ai_note": "同在华强北，换到百货这边节奏一下子柔和不少。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0FFLOJ55K"
+  },
+  {
+    "id": "sz_huaqiang",
+    "city": "sz",
+    "name_zh": "华强电子世界",
+    "name_en": "HQ Electronics",
+    "district": "福田·华强北",
+    "region": "福田",
+    "address": "福田区华强路站A出口",
+    "amapId": "B02F305YEV",
+    "logo_url": "/logos/sz/huaqiang.png",
+    "ai_default": {
+      "big": 37,
+      "rich": 4,
+      "chill": 4,
+      "food": 2
+    },
+    "ai_note": "密密麻麻的元件和摊位，没列采购单的话容易迷失方向。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_xixiang",
+    "city": "sz",
+    "name_zh": "西乡天虹",
+    "name_en": "Rainbow Xixiang",
+    "district": "宝安·西乡",
+    "region": "宝安",
+    "address": "宝安区新湖路476号",
+    "amapId": "B02F38SJID",
+    "logo_url": "/logos/sz/xixiang.png",
+    "ai_default": {
+      "big": 31,
+      "rich": 22,
+      "chill": 23,
+      "food": 30
+    },
+    "ai_note": "下地铁带一份晚饭回家，超市里可能还会顺便买上明天的。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_xinsha",
+    "city": "sz",
+    "name_zh": "新沙天虹",
+    "name_en": "Rainbow Xinsha",
+    "district": "宝安·沙井",
+    "region": "宝安",
+    "address": "宝安区西环路2105号",
+    "amapId": "B0FFJR91V9",
+    "logo_url": "/logos/sz/xinsha.png",
+    "ai_default": {
+      "big": 73,
+      "rich": 37,
+      "chill": 48,
+      "food": 44
+    },
+    "ai_note": "街坊一家人各逛各的，最后约好在餐饮层碰头。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_baoan_wanda",
+    "city": "sz",
+    "name_zh": "宝安万达广场",
+    "name_en": "Wanda Plaza Bao'an",
+    "district": "宝安·新安",
+    "region": "宝安",
+    "address": "宝安区宝民一路256号",
+    "logo_url": "/logos/sz/baoan_wanda.png",
+    "ai_default": {
+      "big": 71,
+      "rich": 38,
+      "chill": 27,
+      "food": 64
+    },
+    "ai_note": "聚餐、看电影和遛娃无缝衔接，周末电梯总比想象中忙。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_shajing",
+    "city": "sz",
+    "name_zh": "沙井京基百纳",
+    "name_en": "Kingkey Banner",
+    "district": "宝安·沙井",
+    "region": "宝安",
+    "address": "宝安区沙井路168号",
+    "amapId": "B0FFFP6T6E",
+    "logo_url": "/logos/sz/shajing.png",
+    "ai_default": {
+      "big": 86,
+      "rich": 45,
+      "chill": 36,
+      "food": 47
+    },
+    "ai_note": "大餐小吃都有，随便走一层就能凑齐一桌人的口味。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_fuyong",
+    "city": "sz",
+    "name_zh": "福永天虹",
+    "name_en": "Rainbow Fuyong",
+    "district": "宝安·福永",
+    "region": "宝安",
+    "address": "宝安区兴华路2号",
+    "amapId": "B0FFLM6TJW",
+    "logo_url": "/logos/sz/fuyong.png",
+    "ai_default": {
+      "big": 23,
+      "rich": 19,
+      "chill": 53,
+      "food": 17
+    },
+    "ai_note": "附近上班族来补日用，顺便上楼把晚饭也解决了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_bantian",
+    "city": "sz",
+    "name_zh": "坂田天虹",
+    "name_en": "Rainbow Bantian",
+    "district": "龙岗·坂田",
+    "region": "龙岗",
+    "address": "龙岗区吉华路696号",
+    "amapId": "B0FFFFPPJV",
+    "logo_url": "/logos/sz/bantian.png",
+    "ai_default": {
+      "big": 21,
+      "rich": 24,
+      "chill": 20,
+      "food": 27
+    },
+    "ai_note": "买东西讲效率，逛一层顺手解决两三件家里的小事。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_vanke_bantian",
+    "city": "sz",
+    "name_zh": "坂田万科广场",
+    "name_en": "Vanke Plaza Bantian",
+    "district": "龙岗·坂田",
+    "region": "龙岗",
+    "address": "龙岗区东坡街3号",
+    "logo_url": "/logos/sz/vanke_bantian.png",
+    "ai_default": {
+      "big": 84,
+      "rich": 67,
+      "chill": 60,
+      "food": 75
+    },
+    "ai_note": "周边园区一下班，餐饮楼层就进入今天的主场。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0M14C17C0"
+  },
+  {
+    "id": "sz_longgang_wanda",
+    "city": "sz",
+    "name_zh": "龙岗万达广场",
+    "name_en": "Wanda Plaza Longgang",
+    "district": "龙岗·平湖",
+    "region": "龙岗",
+    "address": "龙岗区华南二道1号",
+    "amapId": "B0GDVC8H1H",
+    "logo_url": "/logos/sz/longgang_wanda.png",
+    "ai_default": {
+      "big": 98,
+      "rich": 44,
+      "chill": 38,
+      "food": 81
+    },
+    "ai_note": "室内街景一路逛到腿软，电影开场前最好多留点找路时间。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_one_mall",
+    "city": "sz",
+    "name_zh": "壹海城",
+    "name_en": "One Mall",
+    "district": "盐田·海山",
+    "region": "盐田",
+    "address": "盐田区海景二路1025号",
+    "amapId": "B02F38OY2J",
+    "logo_url": "/logos/sz/one_mall.png",
+    "ai_default": {
+      "big": 53,
+      "rich": 73,
+      "chill": 92,
+      "food": 49
+    },
+    "ai_note": "吃饱就能去海边走走，晚霞是这里最有吸引力的饭后甜点。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_outlets",
+    "city": "sz",
+    "name_zh": "大梅沙奥特莱斯",
+    "name_en": "Dameisha Outlets",
+    "district": "盐田·大梅沙",
+    "region": "盐田",
+    "address": "盐田区环梅路1号",
+    "amapId": "B02F38IBY7",
+    "aliases": [
+      "大梅沙8号仓"
+    ],
+    "logo_url": "/logos/sz/outlets.png",
+    "ai_default": {
+      "big": 67,
+      "rich": 71,
+      "chill": 81,
+      "food": 8
+    },
+    "ai_note": "街区里慢慢找折扣，假日碰上海边客流要早点规划回程。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_guangming",
+    "city": "sz",
+    "name_zh": "光明大仟里",
+    "name_en": "Maxland Guangming",
+    "district": "光明·公明",
+    "region": "光明",
+    "address": "光明区松白路4699号",
+    "amapId": "B0G0MZLT3M",
+    "logo_url": "/logos/sz/guangming.png",
+    "ai_default": {
+      "big": 87,
+      "rich": 40,
+      "chill": 28,
+      "food": 73
+    },
+    "ai_note": "从奶茶到火锅都能安排，年轻人和家庭客各有各的快乐。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_pingshan",
+    "city": "sz",
+    "name_zh": "坪山益田假日世界",
+    "name_en": "Yitian Holiday World",
+    "district": "坪山·坪山围",
+    "region": "坪山",
+    "address": "坪山区深汕路168号",
+    "logo_url": "/logos/sz/pingshan.png",
+    "ai_default": {
+      "big": 66,
+      "rich": 33,
+      "chill": 62,
+      "food": 35
+    },
+    "ai_note": "逛完一圈刚好到饭点，附近家庭临时聚餐很容易达成共识。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0FFHSARCR"
+  },
+  {
+    "id": "sz_dapeng",
+    "city": "sz",
+    "name_zh": "大鹏佳兆业广场",
+    "name_en": "Kaisa Plaza Dapeng",
+    "district": "大鹏·大鹏街道",
+    "region": "大鹏",
+    "address": "大鹏新区岭南路67号",
+    "logo_url": "/logos/sz/dapeng.png",
+    "ai_default": {
+      "big": 22,
+      "rich": 32,
+      "chill": 76,
+      "food": 24
+    },
+    "ai_note": "去海边前买点补给，回来时再找家有冷气的店歇一歇。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0FFJ1MMCR"
+  },
+  {
+    "id": "sz_qianhai_intown",
+    "city": "sz",
+    "name_zh": "前海卓悦 INTOWN",
+    "name_en": "INTOWN Qianhai",
+    "district": "南山·桂湾",
+    "region": "南山",
+    "address": "南山区梦海大道5033号",
+    "logo_url": "/logos/sz/qianhai_intown.png",
+    "ai_default": {
+      "big": 25,
+      "rich": 65,
+      "chill": 78,
+      "food": 37
+    },
+    "ai_note": "午饭时人潮随着写字楼电梯涌来，下午茶时间便安静许多。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_hop",
+    "city": "sz",
+    "name_zh": "前海 HOP 天地",
+    "name_en": "HOP World",
+    "district": "宝安·宝安中心",
+    "region": "宝安",
+    "address": "宝安区兴华一路19号",
+    "amapId": "B0GU4SSMPE",
+    "logo_url": "/logos/sz/hop.png",
+    "ai_default": {
+      "big": 35,
+      "rich": 52,
+      "chill": 73,
+      "food": 45
+    },
+    "ai_note": "附近白领有自己的饭点默契，来晚一点就能省下排队时间。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_oh_bay",
+    "city": "sz",
+    "name_zh": "欢乐港湾",
+    "name_en": "OH Bay",
+    "district": "宝安·宝安中心",
+    "region": "宝安",
+    "address": "宝安区海天路欢乐港湾",
+    "amapId": "B0GDFSX0T6",
+    "logo_url": "/logos/sz/oh_bay.png",
+    "ai_default": {
+      "big": 91,
+      "rich": 86,
+      "chill": 86,
+      "food": 83
+    },
+    "ai_note": "看摩天轮和沿海散步的人很多，等晚霞时刚好排一桌晚饭。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_kaisa_buji",
+    "city": "sz",
+    "name_zh": "布吉佳兆业广场",
+    "name_en": "Kaisa Plaza Buji",
+    "district": "龙岗·布吉",
+    "region": "龙岗",
+    "address": "龙岗区龙岗大道1号",
+    "logo_url": "/logos/sz/kaisa_buji.png",
+    "ai_default": {
+      "big": 30,
+      "rich": 25,
+      "chill": 25,
+      "food": 29
+    },
+    "ai_note": "下了地铁就能歇歇脚，简餐和奶茶都在顺路的位置。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_outlet8",
+    "city": "sz",
+    "name_zh": "龙华8号仓",
+    "name_en": "Outlets 8",
+    "district": "龙华·民治",
+    "region": "龙华",
+    "address": "龙华区华南路51号",
+    "amapId": "B0FFLF7OAT",
+    "aliases": [
+      "深圳8号仓"
+    ],
+    "logo_url": "/logos/sz/outlet8.png",
+    "ai_default": {
+      "big": 58,
+      "rich": 59,
+      "chill": 46,
+      "food": 10
+    },
+    "ai_note": "试完运动鞋还能接着找折扣，吃饭通常是逛累了的备选项。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_longping",
+    "city": "sz",
+    "name_zh": "龙坪天虹",
+    "name_en": "Rainbow Longping",
+    "district": "坪山·财富城",
+    "region": "坪山",
+    "address": "坪山区和强路8号财富城一期",
+    "logo_url": "/logos/sz/longping.png",
+    "ai_default": {
+      "big": 32,
+      "rich": 26,
+      "chill": 71,
+      "food": 26
+    },
+    "ai_note": "超市购物加一顿家庭晚饭，家附近的周末就这样安排好了。",
+    "updated_at": "2026-12-29",
+    "amapId": "B0H2NUFM2M"
+  },
+  {
+    "id": "sz_miraland",
+    "city": "sz",
+    "name_zh": "光明蓝鲸世界",
+    "name_en": "Mira Land",
+    "district": "光明·凤凰城",
+    "region": "光明",
+    "address": "光明区观光路与光明大道交会处",
+    "amapId": "B0H2YZXGY3",
+    "logo_url": "/logos/sz/miraland.png",
+    "ai_default": {
+      "big": 61,
+      "rich": 48,
+      "chill": 68,
+      "food": 68
+    },
+    "ai_note": "地铁口的餐厅一层接一层，去公园之前也可以先吃饱。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_gm_wanda",
+    "city": "sz",
+    "name_zh": "光明万达广场",
+    "name_en": "Wanda Plaza Guangming",
+    "district": "光明·凤凰城",
+    "region": "光明",
+    "address": "光明区光明大道6号",
+    "amapId": "B0HRHA2SI3",
+    "logo_url": "/logos/sz/gm_wanda.png",
+    "ai_default": {
+      "big": 85,
+      "rich": 43,
+      "chill": 63,
+      "food": 71
+    },
+    "ai_note": "一家大小从午饭玩到电影散场，一不小心又该点晚饭了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_guanlan",
+    "city": "sz",
+    "name_zh": "观澜佳纷天地",
+    "name_en": "Guanlan Joy World",
+    "district": "龙华·福城",
+    "region": "龙华",
+    "address": "龙华区福城街道福水路3号",
+    "logo_url": "/logos/sz/guanlan.png",
+    "ai_default": {
+      "big": 10,
+      "rich": 14,
+      "chill": 56,
+      "food": 21
+    },
+    "ai_note": "楼下能吃饭也能带娃，最适合不想专门出远门的周末。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_buji_town",
+    "city": "sz",
+    "name_zh": "布吉天虹",
+    "name_en": "Rainbow Buji",
+    "district": "龙岗·布吉",
+    "region": "龙岗",
+    "address": "龙岗区中兴路38号",
+    "amapId": "B0FFJ6PQ99",
+    "logo_url": "/logos/sz/buji_town.png",
+    "ai_default": {
+      "big": 8,
+      "rich": 17,
+      "chill": 30,
+      "food": 11
+    },
+    "ai_note": "下班后顺道买点家用品，常逛的楼层闭眼都找得到。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_dafen",
+    "city": "sz",
+    "name_zh": "大芬沃尔玛",
+    "name_en": "Walmart Dafen",
+    "district": "龙岗·大芬",
+    "region": "龙岗",
+    "address": "龙岗区龙岗大道2502号",
+    "amapId": "B02F37SPPV",
+    "logo_url": "/logos/sz/dafen.png",
+    "ai_default": {
+      "big": 5,
+      "rich": 7,
+      "chill": 24,
+      "food": 6
+    },
+    "ai_note": "从油画村出来顺便补货，购物车比刚才的画框还难搬。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_hin",
+    "city": "sz",
+    "name_zh": "麟恒中心广场",
+    "name_en": "Linheng Central Plaza",
+    "district": "龙岗·横岗",
+    "region": "龙岗",
+    "address": "龙岗区横岗埔厦路8号",
+    "logo_url": "/logos/sz/hin.png",
+    "ai_default": {
+      "big": 42,
+      "rich": 30,
+      "chill": 54,
+      "food": 40
+    },
+    "ai_note": "横岗街坊聚餐的常见选项，吃完还可以慢慢逛家居小店。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_minzhi",
+    "city": "sz",
+    "name_zh": "民治天虹",
+    "name_en": "Rainbow Minzhi",
+    "district": "龙华·民治",
+    "region": "龙华",
+    "address": "龙华区民治大道58号",
+    "amapId": "B02F37VM96",
+    "logo_url": "/logos/sz/minzhi.png",
+    "ai_default": {
+      "big": 9,
+      "rich": 12,
+      "chill": 41,
+      "food": 13
+    },
+    "ai_note": "日用品和换季衣服一站解决，走到收银台才发现买多了。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_sungang",
+    "city": "sz",
+    "name_zh": "笋岗文具玩具礼品城",
+    "name_en": "Sungang Stationery Market",
+    "district": "罗湖·笋岗",
+    "region": "罗湖",
+    "address": "罗湖区宝安北路2033号",
+    "amapId": "B0HAS58XHY",
+    "logo_url": "/logos/sz/sungang.png",
+    "ai_default": {
+      "big": 33,
+      "rich": 5,
+      "chill": 9,
+      "food": 3
+    },
+    "ai_note": "从贴纸看到大箱玩具，同行的小朋友和大人都走不动路。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_eastgate",
+    "city": "sz",
+    "name_zh": "东门天虹",
+    "name_en": "Rainbow Dongmen",
+    "district": "罗湖·东门",
+    "region": "罗湖",
+    "address": "罗湖区新园路17号",
+    "amapId": "B02F37T3GT",
+    "logo_url": "/logos/sz/eastgate.png",
+    "ai_default": {
+      "big": 16,
+      "rich": 15,
+      "chill": 13,
+      "food": 7
+    },
+    "ai_note": "挤过步行街来吹冷气，再上楼看看换季衣服的折扣。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_kingkey",
+    "city": "sz",
+    "name_zh": "南山京基百纳广场",
+    "name_en": "Kingkey Banner Nanshan",
+    "district": "南山·白石洲",
+    "region": "南山",
+    "address": "南山区深圳湾二路与白石路交会处",
+    "amapId": "B02F37UIZK",
+    "logo_url": "/logos/sz/kingkey.png",
+    "ai_default": {
+      "big": 47,
+      "rich": 56,
+      "chill": 49,
+      "food": 36
+    },
+    "ai_note": "亲子店与家庭餐馆相互配合，坐下来就容易聊满一个下午。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_all_city",
+    "city": "sz",
+    "name_zh": "宝能·all city",
+    "name_en": "All City",
+    "district": "南山·后海",
+    "region": "南山",
+    "address": "南山区中心路2233号",
+    "amapId": "B02F38SSXS",
+    "aliases": [
+      "后海宝能城"
+    ],
+    "logo_url": "/logos/sz/all_city.png",
+    "ai_default": {
+      "big": 69,
+      "rich": 76,
+      "chill": 52,
+      "food": 80
+    },
+    "ai_note": "地铁口散步吃饭都方便，附近住户把餐饮层当成第二个厨房。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_sunshine",
+    "city": "sz",
+    "name_zh": "南山茂业百货",
+    "name_en": "Maoye Nanshan",
+    "district": "南山·南山书城",
+    "region": "南山",
+    "address": "南山区海德二道288号",
+    "amapId": "B02F37W645",
+    "logo_url": "/logos/sz/sunshine.png",
+    "ai_default": {
+      "big": 15,
+      "rich": 41,
+      "chill": 47,
+      "food": 20
+    },
+    "ai_note": "看完书过来补给一顿，顺手还能买点家里缺的小东西。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_book",
+    "city": "sz",
+    "name_zh": "深圳书城中心城",
+    "name_en": "Shenzhen Book City",
+    "district": "福田·莲花山",
+    "region": "福田",
+    "address": "福田区福中一路2014号",
+    "amapId": "B02F37UAK7",
+    "logo_url": "/logos/sz/book.png",
+    "ai_default": {
+      "big": 56,
+      "rich": 39,
+      "chill": 83,
+      "food": 18
+    },
+    "ai_note": "先在书架间兜一圈，再去咖啡店认真研究刚买的新书。",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "id": "sz_space1234",
+    "city": "sz",
+    "name_zh": "华润1234space",
+    "name_en": "1234space",
+    "district": "罗湖·老街",
+    "region": "罗湖",
+    "address": "罗湖区建设路3018号",
+    "logo_url": "/logos/sz/space1234.png",
+    "ai_default": {
+      "big": 18,
+      "rich": 57,
+      "chill": 26,
+      "food": 23
+    },
+    "ai_note": "从老街站出来换个环境逛潮店，楼上的甜品适合中场休息。",
     "updated_at": "2026-12-29"
   }
 ]

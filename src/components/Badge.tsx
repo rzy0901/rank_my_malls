@@ -3,7 +3,7 @@ import { type Dimension, type Mall, type PointMall, colors, tier } from '../lib/
 import { wordSize, measure, type Space, cardSize } from '../views/geometry'
 import type { Label } from '../lib/layout'
 const cache = new Map<string, Promise<string>>()
-function logoData(url: string) {
+export function logoData(url: string) {
   if (!cache.has(url))
     cache.set(
       url,
@@ -72,11 +72,11 @@ export const Badge = memo(function Badge({
     scale = label.h / h
   const logo = !!src || mall.custom
   const size = micro ? 12 : small ? 15 : compact ? 21 : 28
-  const left = logo ? (small ? 4 : compact ? 7 : 10) : 0
+  const left = logo ? (micro ? 2 : small ? 4 : compact ? 7 : 10) : 0
   const sub = (!compact || !logo) && mall.name_zh.toLowerCase() !== mall.name_en.toLowerCase()
-  const tx = logo ? left + size + (small ? 3 : compact ? 5 : 9) : w / 2
+  const tx = logo ? left + size + (micro ? 1.5 : small ? 3 : compact ? 5 : 9) : w / 2
   const max = logo ? w - tx - (small ? 5 : 12) : w - 15
-  const fs = micro ? 9.5 : small ? 10.5 : compact ? 11.5 : 13
+  const fs = micro ? 10 : small ? 11 : compact ? 12 : 13
   const subtitle = small ? 7 : compact ? 8 : 9.5
   const color = colors[tier(mall.score[dim.id])]
   return (

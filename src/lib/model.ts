@@ -7,6 +7,13 @@ export type Mall = {
   name_zh: string
   name_en: string
   district: string
+  region?: string
+  campus?: string
+  featured?: boolean
+  address?: string
+  aliases?: string[]
+  location?: { lat: number; lon: number }
+  amapId?: string
   logo_url: string
   ai_default: Scores
   ai_note: string
@@ -20,6 +27,13 @@ export const base: Dimension[] = [
   { id: 'rich', name: '消费', low: 'cheap', high: 'rich' },
   { id: 'chill', name: '舒适度', low: 'chaotic', high: 'chill' },
 ]
+export const builtins: Dimension[] = [...base, { id: 'food', name: '美食', low: '选择少', high: '选择多' }]
+export function matches(m: Mall, value: string) {
+  const normalize = (s: string) => s.toLowerCase().replace(/[\s·-]/g, '')
+  return normalize(
+    [m.name_zh, m.name_en, m.district, m.address, m.region, m.campus, ...(m.aliases || [])].join(' '),
+  ).includes(normalize(value))
+}
 export const catalog = Object.values(
   import.meta.glob<Mall[]>('../data/malls/*.json', { import: 'default', eager: true }),
 ).flat()
@@ -29,8 +43,26 @@ export type Profile = {
   extra: Record<string, Scores>
   dimensions: Dimension[]
   malls: Mall[]
+  selection: Record<string, string[]>
+  order: string[]
 }
-export const empty = (): Profile => ({ memory: {}, extra: {}, dimensions: [], malls: [] })
+export const empty = (): Profile => ({
+  memory: {},
+  extra: {},
+  dimensions: [],
+  malls: [],
+  selection: {},
+  order: [],
+})
+export function validOrder(order: string[], dims: Dimension[]) {
+  return (
+    order.length === 3 && new Set(order).size === 3 && order.every((id) => dims.some((d) => d.id === id))
+  )
+}
+export function include(p: Profile, m: Mall) {
+  const ids = p.selection[m.city]
+  return ids && !ids.includes(m.id) ? { ...p, selection: { ...p.selection, [m.city]: [...ids, m.id] } } : p
+}
 export const limit = (v: number, min = 0, max = 100) => Math.min(max, Math.max(min, v))
 export function reassign(axes: string[], slot: number, value: string) {
   const next = [...axes],
@@ -46,6 +78,7 @@ export function scores(m: Mall, p: Profile, personal: boolean): Scores {
     big: saved?.big ?? defaults.big,
     rich: saved?.rich ?? defaults.rich,
     chill: saved?.chill ?? defaults.chill,
+    food: (personal ? p.extra[m.id]?.food : undefined) ?? defaults.food ?? 50,
     ...Object.fromEntries(
       p.dimensions.map((d) => [d.id, personal ? (p.extra[m.id]?.[d.id] ?? defaults[d.id] ?? 50) : 50]),
     ),
@@ -53,12 +86,13 @@ export function scores(m: Mall, p: Profile, personal: boolean): Scores {
 }
 export function edit(p: Profile, m: Mall, change: Scores) {
   const current = { ...scores(m, p, true), ...change }
-  const { big, rich, chill, ...rest } = current
+  const { big, rich, chill } = current
   const extra = { ...p.extra },
     memory = { ...p.memory }
   if (Object.keys(change).some((k) => base.some((d) => d.id === k)))
     memory[m.id] = { big, rich, chill, updatedAt: new Date().toISOString() }
-  if (Object.keys(rest).length) extra[m.id] = rest
+  const rest = Object.fromEntries(Object.entries(change).filter(([k]) => !base.some((d) => d.id === k)))
+  if (Object.keys(rest).length) extra[m.id] = { ...extra[m.id], ...rest }
   return { ...p, memory, extra }
 }
 export function reset(p: Profile, id: string) {
@@ -67,6 +101,19 @@ export function reset(p: Profile, id: string) {
   delete extra[id]
   delete memory[id]
   return { ...p, memory, extra }
+}
+export function resetCity(p: Profile, city: string) {
+  const other = <T>(v: Record<string, T>) =>
+    Object.fromEntries(Object.entries(v).filter(([id]) => !id.startsWith(city + '_')))
+  const selection = { ...p.selection }
+  delete selection[city]
+  return {
+    ...p,
+    memory: other(p.memory),
+    extra: other(p.extra),
+    selection,
+    malls: p.malls.filter((m) => m.city !== city),
+  }
 }
 export function stats(malls: Mall[], p: Profile) {
   let distance = 0,
@@ -84,7 +131,7 @@ export function stats(malls: Mall[], p: Profile) {
       max = delta
     }
   }
-  return { worst, changed, percent: +(100 - distance / Math.max(all.length, 1)).toFixed(2) }
+  return { worst, changed, percent: all.length ? +(100 - distance / all.length).toFixed(2) : null }
 }
 export function uid(prefix: string) {
   return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8)
@@ -93,6 +140,7 @@ export const tiers: Record<string, string[]> = {
   big: ['迷你', '适中', '大型'],
   rich: ['亲民', '适中', '高端'],
   chill: ['拥挤', '适中', '松弛'],
+  food: ['选择少', '适中', '选择多'],
 }
 export const colors = ['#ff7665', '#f8b537', '#25bf94']
 export const tier = (s: number) => (s < 34 ? 0 : s < 67 ? 1 : 2)
